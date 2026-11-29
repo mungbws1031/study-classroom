@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코딩은 언제 처음 생겼고, 프로그램은 어떻게 돌아갈까?</title>
+<style>
+:root{--ink:#1d1d1f;--muted:#4a4a4a;--r:14px;--y:#ffd43b;--blue:#1864ab;--green:#2b8a3e;--orange:#c2410c;--purple:#5f3dc4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);font-size:17px;line-height:1.7;word-break:keep-all;
+  background:#f4f9ff radial-gradient(#d3e3f3 1.1px,transparent 1.3px) 0 0/16px 16px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.em{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+code,.mono{font-family:Consolas,"D2Coding","Courier New",monospace}
+header.hero{background:#74c0fc;border-bottom:4px solid #222;padding:30px 0 26px}
+header.hero h1{margin:0;font-size:clamp(27px,5vw,42px);line-height:1.3;letter-spacing:-1px}
+header.hero h1 span{background:#222;color:#ffd43b;padding:0 10px;border-radius:8px}
+header.hero p.sub{margin:8px 0 0;font-size:18px}
+.herogrid{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;margin-top:18px}
+.herogrid svg{width:150px;height:auto}
+.answer{background:#fff;border:3px solid #222;border-radius:var(--r);box-shadow:5px 5px 0 #222;padding:14px 18px}
+.answer b.t{display:inline-block;background:#ffd43b;border:2px solid #222;border-radius:8px;padding:0 8px;margin-bottom:6px}
+.answer ol{margin:4px 0 0;padding-left:22px}
+nav.toc{position:sticky;top:0;z-index:30;background:#fff;border-bottom:3px solid #222}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;align-items:center}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:#222;font-size:14px;font-weight:700;border:2px solid #222;border-radius:999px;padding:3px 11px;background:#e7f5ff}
+nav.toc a:hover{background:#ffd43b}
+#allStop{flex:0 0 auto;margin-left:auto;position:sticky;right:0;box-shadow:-10px 0 8px #fff}
+button{font:inherit;font-size:15px;font-weight:700;border:2.5px solid #222;background:#fff;border-radius:10px;padding:6px 13px;cursor:pointer;color:#222}
+button:hover{background:#fff3bf}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #f08c00;outline-offset:2px}
+select{font:inherit;font-size:16px;padding:6px;border:2.5px solid #222;border-radius:10px;background:#fff}
+.sec{padding:38px 0 8px;scroll-margin-top:52px}
+.sec-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#222;color:#fff;border-radius:12px;padding:10px 16px;transform:rotate(-.4deg)}
+.sec-head .no{background:#ffd43b;color:#222;font-weight:900;border-radius:8px;padding:1px 10px;font-size:16px}
+.sec-head h2{margin:0;font-size:clamp(20px,3.2vw,28px);line-height:1.3}
+.lead{margin:14px 2px 0;font-size:18px}
+h3{font-size:21px;margin:26px 0 8px;line-height:1.4}
+h3 .yr{display:inline-block;background:#1864ab;color:#fff;border-radius:8px;padding:0 9px;margin-right:6px;font-size:17px}
+.card{background:#fff;border:3px solid #222;border-radius:var(--r);padding:14px 16px;margin:16px 0}
+.card h4{margin:0 0 6px;font-size:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.bot{display:flex;gap:12px;align-items:flex-start;margin:16px 0}
+.bot svg{width:58px;height:70px;flex:0 0 auto}
+.bot .say{position:relative;background:#fff;border:2.5px solid #222;border-radius:16px;padding:8px 14px;flex:1}
+.bot .say::before{content:"";position:absolute;left:-14px;top:18px;border:7px solid transparent;border-right-color:#222}
+.bot .say b.n{display:block;font-size:13px;color:#1864ab}
+.fig{position:relative;background:#fff;border:3px solid #222;border-radius:var(--r);box-shadow:5px 5px 0 #222;padding:16px;margin:18px 0}
+.fig .ft{font-weight:900;font-size:18px;margin:0 0 8px;padding-right:110px}
+.stopbtn{position:absolute;top:10px;right:10px;font-size:13px;padding:3px 10px}
+.limit{font-size:14.5px;color:#7a3e00;background:#fff4e6;border:2px dashed #e8590c;border-radius:10px;padding:6px 10px;margin-top:10px}
+.note{background:#fff4e6;border:3px dashed #e8590c;border-radius:var(--r);padding:12px 16px;margin:18px 0}
+.note b.t{color:#c2410c}
+.note ul{margin:6px 0 0;padding-left:20px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.msg{background:#e7f5ff;border:2.5px solid #222;border-radius:12px;padding:10px 14px;min-height:54px;font-size:16.5px}
+.msg.bad{background:#ffe3e3}.msg.good{background:#d3f9d8}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:#fff}
+th,td{border:2px solid #222;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#fff3bf}
+.tag{display:inline-block;font-size:13px;font-weight:800;border:2px solid #222;border-radius:999px;padding:0 9px;background:#fff9db}
+.tag.ok{background:#d3f9d8}.tag.maybe{background:#fff3bf}.tag.no{background:#ffe3e3}
+/* 세 가지 '최초' */
+.firsts .c{background:#fff;border:3px solid #222;border-radius:var(--r);padding:12px 14px;box-shadow:4px 4px 0 #222}
+.firsts .c .y{font-size:30px;font-weight:900;line-height:1.1}
+.firsts .c .q{font-size:14px;color:var(--muted);font-weight:700}
+.firsts .c:nth-child(1){border-top:12px solid #e8590c}.firsts .c:nth-child(2){border-top:12px solid #7048e8}.firsts .c:nth-child(3){border-top:12px solid #1971c2}
+/* 라면 순서 */
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.steps button{font-weight:700}
+.plist{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:6px;min-height:40px}
+.plist li{background:#e7f5ff;border:2px solid #222;border-radius:10px;padding:4px 10px;font-weight:700}
+.plist li span{display:inline-block;min-width:26px;color:#1864ab}
+/* 자카르 */
+.jq{display:grid;grid-template-columns:auto auto 1fr;gap:18px;align-items:center}
+.pcard{background:#f1d9a8;border:3px solid #6b4b16;border-radius:6px;padding:10px;display:grid;grid-template-columns:repeat(8,30px);gap:6px}
+.pcard button{width:30px;height:30px;border-radius:50%;padding:0;border:2px dashed #8a6420;background:#f1d9a8}
+.pcard button[aria-pressed="true"]{background:#2b1d06;border:2px solid #2b1d06}
+.pcard button.reading{box-shadow:0 0 0 3px #f08c00}
+.cloth{display:grid;width:max-content;grid-template-columns:repeat(8,26px);gap:2px;background:#ced4da;border:3px solid #222;padding:4px;border-radius:4px}
+.cloth i{display:block;width:26px;height:26px;background:repeating-linear-gradient(90deg,#f8f9fa 0 4px,#dee2e6 4px 6px)}
+.cloth i.on{background:repeating-linear-gradient(0deg,#d6336c 0 4px,#a61e4d 4px 6px)}
+.cloth i.hide{visibility:hidden}
+.arrowbig{font-size:34px;font-weight:900}
+/* 연표 */
+.tl{list-style:none;padding:0;margin:14px 0;border-left:5px solid #222;margin-left:10px}
+.tl li{position:relative;padding:4px 0 12px 22px}
+.tl li::before{content:"";position:absolute;left:-12px;top:10px;width:16px;height:16px;border-radius:50%;background:#ffd43b;border:3px solid #222}
+.tl li b.y{display:inline-block;min-width:64px;font-size:18px;color:#1864ab}
+/* 전구 */
+.bulbs{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:10px 0}
+.bulb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px}
+.bulb .lamp{width:40px;height:40px;border-radius:50%;background:#dee2e6;border:3px solid #222;display:grid;place-items:center;font-weight:900;font-size:18px}
+.bulb[aria-pressed="true"] .lamp{background:#ffd43b;box-shadow:0 0 14px 4px #ffe066}
+.bulb small{font-size:13px;color:var(--muted);font-weight:700}
+.big{font-size:28px;font-weight:900;color:#1864ab}
+/* CPU */
+.cpuwrap{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.mem{width:100%;border-collapse:collapse;font-size:15px}
+.mem td,.mem th{padding:4px 7px}
+.mem td.addr{font-weight:900;text-align:center;width:44px;background:#f1f3f5}
+.mem td.bin{font-family:Consolas,"Courier New",monospace;letter-spacing:1px;white-space:nowrap}
+.mem tr.pc td.addr{background:#ffd43b}
+.mem tr.fetch td{background:#fff3bf}
+.mem tr.data td{background:#d0ebff}
+.mem tr.empty td{color:#5c636a}
+.cpu{background:#343a40;color:#fff;border:3px solid #222;border-radius:14px;padding:12px}
+.cpu h4{margin:0 0 8px;color:#ffd43b}
+.reg{display:grid;grid-template-columns:110px 1fr;gap:6px;align-items:center;margin-bottom:6px}
+.reg span{font-size:14px;color:#dee2e6;font-weight:700}
+.reg output{display:block;background:#fff;color:#222;border-radius:8px;padding:3px 9px;font-weight:900;font-family:Consolas,"Courier New",monospace;min-height:30px}
+.phases{display:flex;gap:6px;margin:8px 0}
+.phases b{flex:1;text-align:center;border:2px solid #868e96;border-radius:8px;padding:3px 0;font-size:14px;color:#ced4da}
+.phases b.on{background:#ffd43b;color:#222;border-color:#ffd43b}
+.screen{background:#0b2e13;color:#69db7c;font-family:Consolas,"Courier New",monospace;font-size:20px;border:3px solid #868e96;border-radius:8px;padding:6px 10px;min-height:44px}
+.flash{animation:flash .6s}
+@keyframes flash{0%{box-shadow:0 0 0 0 #ffd43b}50%{box-shadow:0 0 0 6px #ffd43b}100%{box-shadow:0 0 0 0 #ffd43b}}
+/* 번역 층 */
+.layers{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.layer{border:3px solid #222;border-radius:12px;padding:8px 14px;background:#fff;transition:opacity .4s,transform .4s}
+.layer.l1{background:#e5dbff}.layer.l2{background:#fff3bf}.layer.l3{background:#d3f9d8}
+.layer.hidden{opacity:.12;transform:translateY(-6px)}
+.layer pre{margin:4px 0 0;font-size:16px;white-space:pre-wrap;font-family:Consolas,"Courier New",monospace}
+.layer .lt{font-weight:900;font-size:15px}
+.down{text-align:center;font-weight:900;font-size:15px;color:#495057}
+/* 로봇 게임 */
+.game{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.board{display:grid;grid-template-columns:repeat(5,56px);grid-template-rows:repeat(5,56px);gap:3px;background:#222;border:3px solid #222;border-radius:8px;position:relative}
+.board .cell{background:#e9f5db;display:grid;place-items:center;font-size:28px}
+.board .cell.wall{background:#868e96 repeating-linear-gradient(45deg,#868e96 0 6px,#6c757d 6px 12px)}
+.robot{position:absolute;width:56px;height:56px;display:grid;place-items:center;font-size:30px;transition:left .35s,top .35s;left:0;top:0;pointer-events:none}
+.robot .dir{position:absolute;inset:0;transition:transform .3s}
+.robot .dir::after{content:"";position:absolute;left:50%;top:-2px;margin-left:-8px;border:8px solid transparent;border-bottom:12px solid #e03131}
+.robot.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.blocks{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;background:#f8f9fa;border:2.5px dashed #868e96;border-radius:10px;padding:6px}
+.blocks span{border:2px solid #222;border-radius:8px;padding:2px 9px;font-weight:800;font-size:15px;background:#d0ebff}
+.blocks span.loop{background:#ffd8a8}
+.blocks span.now{outline:3px solid #f08c00;background:#ffd43b}
+/* 조건·변수 */
+.codebox{font-family:Consolas,"D2Coding","Courier New",monospace;background:#212529;color:#f8f9fa;border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.8}
+.codebox div{border-radius:6px;padding:0 6px}
+.codebox div.hl{background:#ffd43b;color:#222;font-weight:700}
+.codebox div.dim{opacity:.4}
+.road{position:relative;height:84px;background:#dee2e6;border:3px solid #222;border-radius:10px;overflow:hidden}
+.road .zebra{position:absolute;left:40%;width:22%;top:0;bottom:0;background:repeating-linear-gradient(90deg,#fff 0 12px,#dee2e6 12px 24px)}
+.road .kid{position:absolute;left:6%;top:16px;font-size:38px;transition:left 1.6s ease-in-out}
+.road.go .kid{left:76%}
+.road .light{position:absolute;right:8px;top:8px;font-size:34px}
+.varbox{display:inline-flex;flex-direction:column;align-items:center;border:3px solid #222;border-radius:8px;background:#ffec99;min-width:110px;padding:4px 10px;margin-right:12px}
+.varbox b{font-size:14px}.varbox output{font-size:34px;font-weight:900}
+/* 버그 찾기 */
+.bugcode button{display:block;width:100%;text-align:left;font-family:Consolas,"D2Coding","Courier New",monospace;font-weight:600;border-width:2px;border-radius:8px;margin:4px 0;background:#f8f9fa}
+.bugcode button.right{background:#d3f9d8}.bugcode button.wrong{background:#ffe3e3}
+/* 앱 실행 길 */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.st{border:3px solid #222;border-radius:12px;background:#f8f9fa;text-align:center;padding:8px 4px;transition:background .3s,transform .3s;position:relative}
+.st .ic{font-size:34px;display:block}
+.st b{display:block;font-size:15px}.st small{font-size:13px;color:var(--muted);display:block}
+.st.on{background:#ffd43b;transform:translateY(-6px)}
+.st .tok{position:absolute;top:-16px;right:-6px;font-size:24px;display:none}
+.st.on .tok{display:block}
+/* 사이클 그림 */
+.spinslow{transform-box:fill-box;transform-origin:center;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob 1.3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-6px)}}
+.blink{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.25}}
+.paused .spinslow,.paused .bob,.paused .blink,.fig.stopped .spinslow,.fig.stopped .bob,.fig.stopped .blink{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.spinslow,.bob,.blink{animation-play-state:paused}}
+/* 총정리·퀴즈 */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:800;font-size:16px}
+.chain span.c{border:2.5px solid #222;border-radius:10px;padding:4px 10px;background:#fff}
+.chain i{font-style:normal;color:#555;font-size:14px}
+.quiz .qq{border-top:2px dashed #ccc;padding:12px 0}
+.quiz .qq:first-of-type{border-top:0}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.quiz .fb{margin-top:8px;font-size:15.5px;min-height:1em}
+.quiz button.ok{background:#d3f9d8}.quiz button.no{background:#ffe3e3}
+footer{margin:40px 0 0;background:#222;color:#eee;padding:22px 0 30px;font-size:15px}
+footer a{color:#ffd43b}
+footer ul{padding-left:20px;margin:6px 0}
+@media (max-width:760px){
+  .herogrid{grid-template-columns:1fr}.herogrid svg{width:110px}
+  .grid2,.grid3,.cpuwrap,.game{grid-template-columns:1fr}
+  .grid4{grid-template-columns:1fr 1fr}
+  .jq{grid-template-columns:1fr;justify-items:center}.arrowbig{transform:rotate(90deg)}
+  .pcard{grid-template-columns:repeat(8,28px);gap:5px}.pcard button{width:28px;height:28px}
+  .cloth{grid-template-columns:repeat(8,24px)}.cloth i{width:24px;height:24px}
+  .bulbs{grid-template-columns:repeat(4,1fr)}
+  .pipe{grid-template-columns:1fr}
+  .board{grid-template-columns:repeat(5,52px);grid-template-rows:repeat(5,52px)}
+  .robot{width:52px;height:52px}
+  .fig .ft{padding-right:0;padding-top:22px}
+  table{font-size:14px}th,td{padding:4px 5px;overflow-wrap:anywhere}
+  #allStop{font-size:13px;padding:4px 8px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<h1><span>코딩</span>은 언제 처음 생겼고,<br>프로그램은 어떻게 돌아갈까?</h1>
+<p class="sub">구멍 뚫린 카드에서 시작해 스마트폰 앱까지, 그림을 보고 직접 눌러 보면서 알아봐요.</p>
+<div class="herogrid">
+<svg viewBox="0 0 120 140" aria-label="안내 로봇 코봇" role="img">
+ <g class="bob">
+ <line x1="60" y1="8" x2="60" y2="24" stroke="#222" stroke-width="4"/><circle cx="60" cy="8" r="6" fill="#ff6b6b" stroke="#222" stroke-width="3" class="blink"/>
+ <rect x="22" y="24" width="76" height="56" rx="14" fill="#e7f5ff" stroke="#222" stroke-width="4"/>
+ <circle cx="45" cy="50" r="8" fill="#222"/><circle cx="75" cy="50" r="8" fill="#222"/><circle cx="48" cy="47" r="3" fill="#fff"/><circle cx="78" cy="47" r="3" fill="#fff"/>
+ <path d="M47 66 Q60 75 73 66" stroke="#222" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <rect x="32" y="84" width="56" height="44" rx="10" fill="#4dabf7" stroke="#222" stroke-width="4"/>
+ <text x="60" y="113" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Consolas,monospace">0101</text>
+ </g>
+</svg>
+<div class="answer">
+<b class="t">먼저 한 줄로 답하면</b>
+<ol>
+<li><b>코딩</b>은 기계가 그대로 따라 할 <b>순서표(명령)</b>를 쓰는 일이에요.</li>
+<li>기계에 순서를 준 일은 <b>1804년 구멍 뚫린 카드</b>에서 시작됐어요. 전자 컴퓨터가 기억장치에 넣어 둔 프로그램을 처음 돌린 날은 <b>1948년 6월 21일</b>이에요.</li>
+<li>컴퓨터는 <b>0과 1(켜짐·꺼짐)</b>만 알아들어요. 그래서 컴퓨터의 두뇌(CPU)가 명령을 한 줄씩 <b>가져오기 → 해석하기 → 실행하기</b> 순서로, 1초에 수십억 번 되풀이해서 프로그램이 돌아가요.</li>
+</ol>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="목차">
+<div class="wrap">
+<a href="#s1">1 코딩이 뭐야?</a><a href="#s2">2 언제 시작됐나</a><a href="#s3">3 0과 1</a><a href="#s4">4 CPU의 일</a><a href="#s5">5 번역</a><a href="#s6">6 기본 블록</a><a href="#s7">7 버그</a><a href="#s8">8 앱을 누르면</a><a href="#s9">9 총정리·퀴즈</a>
+<button id="allStop" type="button" aria-pressed="false">⏸ 모든 움직임 멈춤</button>
+</div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section class="sec" id="s1">
+<div class="sec-head"><span class="no">1장</span><h2>코딩이 뭐예요? 기계에게 주는 순서표</h2></div>
+<p class="lead">사람에게 "라면 끓여 줘"라고 하면 알아서 물을 붓고 불을 켜요. 하지만 기계는 <b>눈치가 없어요.</b> 시킨 것만, 시킨 순서대로 해요. 그래서 할 일을 하나도 빠짐없이 순서대로 적어 줘야 해요.</p>
+<div class="bot">
+<svg viewBox="0 0 120 140" aria-hidden="true"><line x1="60" y1="8" x2="60" y2="24" stroke="#222" stroke-width="4"/><circle cx="60" cy="8" r="6" fill="#ff6b6b" stroke="#222" stroke-width="3"/><rect x="22" y="24" width="76" height="56" rx="14" fill="#e7f5ff" stroke="#222" stroke-width="4"/><circle cx="45" cy="50" r="8" fill="#222"/><circle cx="75" cy="50" r="8" fill="#222"/><path d="M47 66 Q60 75 73 66" stroke="#222" stroke-width="4" fill="none"/><rect x="32" y="84" width="56" height="44" rx="10" fill="#4dabf7" stroke="#222" stroke-width="4"/></svg>
+<div class="say"><b class="n">코봇</b>나는 아주 빠르고 절대 지치지 않아요. 그런데 <b>스스로 생각하지는 못해요.</b> "물이 없네? 먼저 부어야겠다" 같은 눈치가 없어요. 순서표에 적힌 대로만 움직여요!</div>
+</div>
+
+<div class="grid4">
+<div class="card"><h4>📜 명령</h4>기계에게 시키는 일 하나. "불을 켜라"처럼요.</div>
+<div class="card"><h4>📋 프로그램</h4>명령을 순서대로 모아 놓은 순서표예요.</div>
+<div class="card"><h4>🔤 코드</h4>컴퓨터와 약속한 글자·기호로 쓴 명령이에요. 원래 '약속된 기호(암호표)'라는 뜻이에요.</div>
+<div class="card"><h4>⌨️ 코딩</h4>코드를 쓰는 일, 곧 프로그램을 만드는 일이에요(프로그래밍).</div>
+</div>
+
+<div class="fig" id="ramenFig">
+<p class="ft">🍜 해 보기: 로봇에게 라면 끓이는 순서표를 만들어 주세요</p>
+<p style="margin:0 0 6px">아래 카드를 <b>해야 하는 순서대로</b> 눌러요. 순서가 틀리면 로봇이 어떻게 되는지 보세요.</p>
+<div class="steps" id="ramenBtns"></div>
+<p style="margin:12px 0 0;font-weight:800">내가 만든 순서표(프로그램)</p>
+<ol class="plist" id="ramenList"></ol>
+<div class="msg" id="ramenMsg" aria-live="polite">카드를 눌러 순서표를 만들어 보세요.</div>
+<div class="ctrl"><button type="button" id="ramenReset">🔄 처음부터</button></div>
+</div>
+<div class="note"><b class="t">비유의 한계</b>: 진짜 로봇은 "라면"이라는 말도 몰라요. 실제 프로그램은 "모터를 3초 돌려라", "온도가 100도가 되었나 확인해라"처럼 훨씬 더 잘게 쪼갠 명령으로 써야 해요.</div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="s2">
+<div class="sec-head"><span class="no">2장</span><h2>코딩은 언제, 왜 처음 생겼을까?</h2></div>
+<p class="lead">"최초의 코딩"은 <b>무엇을 코딩으로 보느냐</b>에 따라 답이 세 개예요. 셋 다 알아 두면 좋아요.</p>
+<div class="grid3 firsts">
+<div class="c"><div class="q">기계에게 순서를 준 최초</div><div class="y">1804년</div><b>자카르 직조기</b>의 구멍 뚫린 카드. 계산은 못 하고 천의 무늬만 짰어요.</div>
+<div class="c"><div class="q">컴퓨터용 계산 순서를 처음 글로 쓴 사람</div><div class="y">1843년</div><b>에이다 러브레이스</b>의 노트. 기계는 끝내 완성되지 못해서 실제로 돌려 보지는 못했어요.</div>
+<div class="c"><div class="q">전자 컴퓨터가 저장된 프로그램을 처음 실행</div><div class="y">1948년</div><b>맨체스터 베이비</b>. 6월 21일에 명령 17개짜리 프로그램이 52분 동안 돌아갔어요.</div>
+</div>
+
+<h3>왜 생겼을까? 처음 문제는 "사람이 반복하면 느리고 틀린다"였어요</h3>
+<div class="grid3">
+<div class="card"><h4>🧵 천 짜기</h4>무늬 있는 천을 짜려면 조수가 실을 한 가닥씩 손으로 들어 올려야 했어요. 느리고 힘들었어요.</div>
+<div class="card"><h4>📖 숫자표</h4>배를 타거나 별을 볼 때 쓰는 숫자표를 사람이 계산해서 인쇄했는데, 틀린 숫자가 많았어요.</div>
+<div class="card"><h4>💣 전쟁 계산</h4>2차 세계대전 때는 포탄이 날아가는 길을 계산한 표가 급하게 많이 필요했어요.</div>
+</div>
+<p>그래서 사람들은 "<b>기계가 대신 반복하게 하자</b>"고 생각했어요. 그런데 할 일이 바뀔 때마다 기계를 새로 만들 수는 없어요. 그래서 기계는 그대로 두고 <b>명령만 바꿔 끼우는 방법</b>을 찾았어요. 이것이 코딩의 시작이에요.</p>
+
+<h3><span class="yr">1804</span>구멍 뚫린 카드로 천에 무늬를 짜다</h3>
+<p>프랑스의 <b>조제프 마리 자카르</b>가 만든 직조기는 구멍 뚫린 카드를 한 장씩 읽었어요. <b>구멍이 있는 곳</b>은 바늘이 통과해서 그 실을 <b>들어 올리고</b>, 구멍이 없는 곳은 바늘이 막혀서 실이 그대로 있어요. 카드 한 장이 천 한 줄이에요. 카드를 갈아 끼우면 다른 무늬가 나와요.</p>
+<div class="fig" id="jqFig">
+<p class="ft">🕳️ 해 보기: 카드에 구멍을 뚫으면 천에 무늬가 생겨요</p>
+<div class="jq">
+<div><div style="font-weight:800;font-size:14px;margin-bottom:4px">구멍 카드 (눌러서 뚫기)</div><div class="pcard" id="pcard" aria-label="구멍 카드 8칸 6줄"></div></div>
+<div class="arrowbig" aria-hidden="true">➡</div>
+<div><div style="font-weight:800;font-size:14px;margin-bottom:4px">짜인 천 (분홍 = 들어 올린 실)</div><div class="cloth" id="cloth" aria-hidden="true"></div></div>
+</div>
+<div class="ctrl">
+<button type="button" id="jqWeave">▶ 한 줄씩 짜 보기</button>
+<button type="button" id="jqHeart">❤️ 하트 카드 넣기</button>
+<button type="button" id="jqStripe">🟰 줄무늬 카드 넣기</button>
+<button type="button" id="jqClear">🧽 구멍 모두 막기</button>
+</div>
+<div class="msg" id="jqMsg" aria-live="polite">동그라미를 눌러 구멍을 뚫어 보세요. 구멍 = 실 올림, 막힘 = 실 그대로. 이것이 0과 1의 조상이에요.</div>
+<p class="limit">실제 자카르 카드는 구멍이 수백 개이고, 카드 수천 장을 끈으로 이어 썼어요. 여기서는 8칸 6줄로 줄였어요.</p>
+</div>
+
+<h3><span class="yr">1837~1843</span>배비지의 계산 기계와 에이다의 노트</h3>
+<p>영국의 <b>찰스 배비지</b>는 틀린 숫자표 때문에 화가 나서 계산 기계를 설계했어요. 1837년에는 더 큰 꿈인 <b>해석기관</b>을 설계했어요. 자카르처럼 구멍 카드로 명령을 넣는 톱니바퀴 컴퓨터였어요. 하지만 돈과 기술이 모자라서 <b>끝내 완성하지 못했어요.</b></p>
+<p><b>에이다 러브레이스</b>는 1843년 이 기계를 소개하는 글에 긴 노트를 붙였어요. 마지막 '노트 G'에는 <b>베르누이 수</b>라는 어려운 수를 기계가 어떤 순서로 계산할지 단계별로 적은 표가 있어요.</p>
+<div class="grid2">
+<div class="card"><h4><span class="tag ok">많이 하는 말</span></h4>"에이다는 세계 최초의 프로그래머이고, 노트 G는 최초의 컴퓨터 프로그램이다."</div>
+<div class="card"><h4><span class="tag maybe">역사학자의 의견</span></h4>그 표는 기계가 바로 읽을 수 있는 카드 묶음이 아니라 계산 과정을 보여 주는 표에 더 가깝다는 의견도 있어요. 그래도 '반복'처럼 지금 코딩에 쓰는 생각을 일찍 보여 준 것은 맞아요.</div>
+</div>
+<div class="bot">
+<svg viewBox="0 0 120 140" aria-hidden="true"><circle cx="60" cy="52" r="34" fill="#ffe8cc" stroke="#222" stroke-width="4"/><path d="M26 50 Q30 12 60 14 Q92 12 94 50 Q86 30 60 30 Q36 30 26 50Z" fill="#5c3d2e" stroke="#222" stroke-width="3"/><circle cx="48" cy="56" r="4" fill="#222"/><circle cx="72" cy="56" r="4" fill="#222"/><path d="M50 70 Q60 76 70 70" stroke="#222" stroke-width="3" fill="none"/><path d="M30 86 Q60 100 90 86 L100 136 L20 136Z" fill="#9775fa" stroke="#222" stroke-width="4"/></svg>
+<div class="say"><b class="n">에이다 (1843년 노트 내용을 쉽게 바꾼 말)</b>"이 기계는 스스로 새로운 것을 만들어 내지는 못해요. <b>우리가 시키는 방법을 아는 일</b>만 할 수 있어요. 그래도 소리를 숫자로 나타낼 수 있다면 음악도 만들 수 있을지 몰라요."</div>
+</div>
+
+<h3><span class="yr">1945</span>에니악: 프로그램을 바꾸려면 전선을 다시 꽂았어요</h3>
+<p>미국에서 포탄 계산을 하려고 만든 전자 컴퓨터 <b>에니악(ENIAC)</b>은 아주 빨랐어요. 하지만 할 일을 바꾸려면 사람들이 <b>전선을 뽑았다 다시 꽂고 스위치를 돌려야</b> 했어요. 새 일을 준비하는 데 며칠씩 걸리기도 했어요. 이 일을 맡은 사람들은 주로 여성 수학자 6명이었고, 오늘날 초기 프로그래머로 불려요.</p>
+
+<h3><span class="yr">1948</span>맨체스터 베이비: 프로그램을 기억장치에 넣다</h3>
+<p>영국 맨체스터 대학의 작은 컴퓨터 <b>베이비</b>는 큰 생각을 바꿨어요. "<b>명령도 숫자니까, 계산할 숫자와 함께 기억장치에 넣어 두자!</b>" 이렇게 하면 전선을 다시 꽂지 않고 숫자만 바꿔 넣으면 새 프로그램이 돼요. 이것을 <b>저장 프로그램 방식</b>이라고 해요. 지금의 컴퓨터와 스마트폰도 모두 이 방식이에요.</p>
+<div class="card">
+<h4>📅 1948년 6월 21일, 첫 프로그램</h4>
+<table>
+<tr><th>누가</th><td>톰 킬번</td></tr>
+<tr><th>무엇을</th><td>262,144(2를 18번 곱한 수)를 나누어떨어지게 하는 수 중에서, 자기 자신을 빼고 <b>가장 큰 수</b> 찾기</td></tr>
+<tr><th>어떻게</th><td>262,143부터 하나씩 내려가며 나누어떨어지는지 확인했어요. 나눗셈 장치가 없어서 <b>빼기를 여러 번 되풀이</b>해서 나눴어요.</td></tr>
+<tr><th>명령 수</th><td>17개</td></tr>
+<tr><th>걸린 시간</th><td>52분 (약 13만 개의 수를 확인하고, 명령을 약 210만 번 실행)</td></tr>
+<tr><th>답</th><td><b>131,072</b> (정답!)</td></tr>
+</table>
+</div>
+
+<h3><span class="yr">1952~1957</span>사람의 말에 가까운 코딩 언어가 생기다</h3>
+<p>0과 1로 명령을 쓰는 일은 너무 어렵고 자주 틀렸어요. <b>그레이스 호퍼</b>의 팀은 1952년에 사람이 쓴 짧은 명령을 기계어로 <b>자동 번역해 주는 프로그램(컴파일러)</b> A-0을 만들었어요. 1957년에는 IBM의 존 배커스 팀이 수학 식처럼 쓸 수 있는 <b>포트란(FORTRAN)</b>을 내놓았어요. 이렇게 사람이 읽기 쉬운 코딩 언어가 퍼지기 시작했어요.</p>
+
+<h3>한눈에 보는 연표</h3>
+<ul class="tl">
+<li><b class="y">1804</b> 자카르 직조기: 구멍 카드로 무늬 짜기</li>
+<li><b class="y">1837</b> 배비지 해석기관 설계 (완성 못 함)</li>
+<li><b class="y">1843</b> 에이다 러브레이스 노트 G: 베르누이 수 계산 순서</li>
+<li><b class="y">1945</b> 에니악 완성: 전선을 다시 꽂아 프로그램 바꾸기</li>
+<li><b class="y">1947</b> 하버드 마크 II에서 나방 '버그' 발견 (7장)</li>
+<li><b class="y">1948</b> 맨체스터 베이비: 저장된 프로그램을 처음 실행</li>
+<li><b class="y">1952</b> 그레이스 호퍼 팀의 A-0 컴파일러</li>
+<li><b class="y">1957</b> 포트란: 널리 쓰인 첫 고급 언어</li>
+<li><b class="y">1964</b> 베이직(BASIC): 학생도 배울 수 있는 언어</li>
+<li><b class="y">1972</b> C 언어: 지금 운영체제의 바탕</li>
+<li><b class="y">1991</b> 파이썬(Python): 읽기 쉬운 언어</li>
+<li><b class="y">1995</b> 자바스크립트: 웹페이지를 움직이는 언어 (이 페이지도 이걸로 움직여요!)</li>
+<li><b class="y">2007</b> 스크래치: 블록을 끼워 맞추는 어린이 코딩</li>
+</ul>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="s3">
+<div class="sec-head"><span class="no">3장</span><h2>컴퓨터는 0과 1만 알아들어요</h2></div>
+<p class="lead">컴퓨터 속에는 <b>아주 작은 전기 스위치(트랜지스터)</b>가 엄청 많아요. 스위치는 <b>켜짐(1)</b>과 <b>꺼짐(0)</b> 두 가지뿐이에요. 손톱만 한 스마트폰 칩 하나에 이런 스위치가 수십억 개 들어 있어요.</p>
+<div class="grid2">
+<div class="card"><h4>🤔 왜 딱 두 가지만 쓸까?</h4>전기가 "흐른다 / 안 흐른다"는 아주 쉽게 구별돼요. 만약 밝기를 10단계로 나눠 쓰면, 전기가 조금만 흔들려도 5인지 6인지 헷갈려서 틀리기 쉬워요. 두 가지만 쓰면 거의 틀리지 않아요.</div>
+<div class="card"><h4>🔢 그런데 0과 1로 큰 수를 어떻게 써?</h4>스위치를 여러 개 나란히 놓으면 돼요. 오른쪽부터 1, 2, 4, 8, 16…처럼 자리마다 값이 <b>두 배씩</b> 커져요. 켜진 자리의 값을 모두 더하면 그 수가 돼요. 이것을 <b>2진법</b>이라고 해요.</div>
+</div>
+
+<div class="fig" id="bitFig">
+<p class="ft">💡 해 보기: 전구 8개로 숫자와 글자 만들기</p>
+<p style="margin:0">전구를 눌러 켜고 꺼 보세요. 전구 하나가 <b>비트(bit)</b>, 8개 묶음이 <b>바이트(byte)</b>예요.</p>
+<div class="bulbs" id="bulbs"></div>
+<div class="grid3">
+<div class="msg"><div style="font-size:14px;font-weight:800">0과 1로 쓰면</div><div class="big mono" id="bitBin">00000000</div></div>
+<div class="msg"><div style="font-size:14px;font-weight:800">우리가 쓰는 숫자로는</div><div class="big" id="bitDec">0</div><div style="font-size:14px" id="bitSum">아무것도 안 켜짐</div></div>
+<div class="msg"><div style="font-size:14px;font-weight:800">글자 약속표(아스키)로 읽으면</div><div class="big" id="bitChr">-</div><div style="font-size:14px" id="bitChrNote">32~126번만 글자예요</div></div>
+</div>
+<div class="ctrl">
+<button type="button" data-bits="65">A 만들기 (65)</button>
+<button type="button" data-bits="66">B 만들기 (66)</button>
+<button type="button" data-bits="97">a 만들기 (97)</button>
+<button type="button" data-bits="255">모두 켜기 (255)</button>
+<button type="button" data-bits="0">모두 끄기</button>
+</div>
+<p class="limit">'A = 65'는 사람들이 정한 약속(아스키 코드)이에요. 한글 '가'는 전구 8개로는 모자라서, 요즘 많이 쓰는 약속(UTF-8)에서는 전구 24개(3바이트)를 써요.</p>
+</div>
+
+<table>
+<tr><th>무엇을</th><th>어떻게 숫자로 바꾸나</th><th>예시</th></tr>
+<tr><td>글자</td><td>글자마다 번호를 정한 약속표를 써요</td><td>A → 65 → 01000001</td></tr>
+<tr><td>그림</td><td>아주 작은 점(픽셀)마다 빨강·초록·파랑이 얼마나 센지 0~255로 적어요</td><td>노란 점 → 빨강 255, 초록 212, 파랑 59</td></tr>
+<tr><td>소리</td><td>소리의 높낮이를 1초에 수만 번 재서 숫자로 적어요</td><td>음악 파일 = 아주 긴 숫자 줄</td></tr>
+<tr><td>명령</td><td>명령마다 번호를 정해요 (4장에서 직접 봐요)</td><td>"더해" → 0010</td></tr>
+</table>
+<p>결국 <b>글자도, 그림도, 소리도, 명령도 모두 0과 1의 줄</b>이 돼요. 그래서 컴퓨터 하나로 게임도 하고 사진도 보고 음악도 들을 수 있어요.</p>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="s4">
+<div class="sec-head"><span class="no">4장</span><h2>프로그램이 돌아가는 원리: CPU의 세 박자</h2></div>
+<p class="lead">드디어 핵심이에요! 컴퓨터에는 두 주인공이 있어요. 프로그램과 숫자를 담아 두는 <b>메모리(기억장치)</b>, 그리고 명령을 처리하는 두뇌 <b>CPU(중앙처리장치)</b>예요.</p>
+
+<div class="fig" id="cycleFig">
+<button type="button" class="stopbtn" aria-pressed="false">⏸ 멈춤</button>
+<p class="ft">🔁 CPU는 이 세 박자를 끝없이 되풀이해요</p>
+<svg viewBox="0 0 720 300" style="width:100%;height:auto" role="img" aria-label="메모리에서 명령을 가져와 해석하고 실행하는 순환 그림">
+ <rect x="10" y="30" width="190" height="240" rx="12" fill="#fff9db" stroke="#222" stroke-width="3"/>
+ <text x="105" y="58" text-anchor="middle" font-size="18" font-weight="900">메모리 (번호 붙은 서랍)</text>
+ <g font-family="Consolas,monospace" font-size="15">
+ <rect x="30" y="72" width="150" height="34" fill="#ffd43b" stroke="#222" stroke-width="2"/><text x="40" y="95">0번: 0001 0111</text>
+ <rect x="30" y="110" width="150" height="34" fill="#fff" stroke="#222" stroke-width="2"/><text x="40" y="133">1번: 0010 1000</text>
+ <rect x="30" y="148" width="150" height="34" fill="#fff" stroke="#222" stroke-width="2"/><text x="40" y="171">2번: 0101 0000</text>
+ <rect x="30" y="186" width="150" height="34" fill="#fff" stroke="#222" stroke-width="2"/><text x="40" y="209">…</text>
+ <rect x="30" y="224" width="150" height="34" fill="#d0ebff" stroke="#222" stroke-width="2"/><text x="40" y="247">7번: 숫자 3</text>
+ </g>
+ <path d="M205 150 H285" stroke="#222" stroke-width="5" marker-end="url(#ah)"/>
+ <text x="245" y="132" text-anchor="middle" font-size="14" font-weight="700">명령·숫자</text>
+ <defs><marker id="ah" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto"><path d="M0 0 L16 8 L0 16Z" fill="#222"/></marker></defs>
+ <circle cx="450" cy="150" r="118" fill="#343a40" stroke="#222" stroke-width="3"/>
+ <g class="spinslow"><circle cx="450" cy="150" r="96" fill="none" stroke="#ffd43b" stroke-width="6" stroke-dasharray="40 22"/></g>
+ <text x="450" y="70" text-anchor="middle" font-size="16" fill="#ffd43b" font-weight="900">CPU</text>
+ <g font-size="17" font-weight="900" text-anchor="middle">
+ <rect x="390" y="88" width="120" height="34" rx="17" fill="#ffd43b" stroke="#222" stroke-width="2"/><text x="450" y="111">① 가져오기</text>
+ <rect x="470" y="178" width="120" height="34" rx="17" fill="#74c0fc" stroke="#222" stroke-width="2"/><text x="530" y="201">② 해석하기</text>
+ <rect x="310" y="178" width="120" height="34" rx="17" fill="#8ce99a" stroke="#222" stroke-width="2"/><text x="370" y="201">③ 실행하기</text>
+ </g>
+ <text x="450" y="160" text-anchor="middle" font-size="13" fill="#fff">다음 줄로 →</text>
+ <rect x="600" y="40" width="110" height="80" rx="10" fill="#e7f5ff" stroke="#222" stroke-width="3"/>
+ <text x="655" y="66" text-anchor="middle" font-size="14" font-weight="900">지금 차례</text>
+ <text x="655" y="88" text-anchor="middle" font-size="13">몇 번 서랍을</text><text x="655" y="106" text-anchor="middle" font-size="13">읽을지 기억</text>
+ <rect x="600" y="190" width="110" height="80" rx="10" fill="#e7f5ff" stroke="#222" stroke-width="3"/>
+ <text x="655" y="216" text-anchor="middle" font-size="14" font-weight="900">계산판</text>
+ <text x="655" y="238" text-anchor="middle" font-size="13">계산 중인</text><text x="655" y="256" text-anchor="middle" font-size="13">숫자를 올려 둠</text>
+</svg>
+<div class="grid3">
+<div class="card"><h4>① 가져오기</h4>'지금 차례' 칸에 적힌 번호의 서랍에서 명령을 꺼내 와요.</div>
+<div class="card"><h4>② 해석하기</h4>"0010은 '더해'라는 뜻이구나, 뒤의 1000은 8번 서랍이네" 하고 뜻을 알아내요.</div>
+<div class="card"><h4>③ 실행하기</h4>정말로 더하고, 빼고, 옮겨요. 그리고 '지금 차례'를 다음 번호로 바꿔요.</div>
+</div>
+<p class="limit">회전 속도는 실제 속도가 아니에요. 진짜 CPU는 이 세 박자를 1초에 수십억 번 해요.</p>
+</div>
+
+<div class="fig" id="cpuFig">
+<p class="ft">🖥️ 해 보기: 장난감 컴퓨터를 한 박자씩 돌려 보세요</p>
+<div class="ctrl">
+<label for="progSel" style="font-weight:800">프로그램 고르기</label>
+<select id="progSel"><option value="add">사탕 더하기 (3 + 4)</option><option value="count">카운트다운 3, 2, 1, 0 (반복)</option></select>
+<button type="button" id="cpuStep">👣 한 박자 진행</button>
+<button type="button" id="cpuAuto" aria-pressed="false">▶ 자동 실행</button>
+<button type="button" id="cpuReset">🔄 처음부터</button>
+</div>
+<div class="cpuwrap">
+<div>
+<table class="mem" id="memTable" aria-label="메모리 서랍"><thead><tr><th>서랍</th><th>들어 있는 0과 1</th><th>사람 말로 읽으면</th></tr></thead><tbody></tbody></table>
+</div>
+<div>
+<div class="cpu">
+<h4>CPU</h4>
+<div class="phases"><b id="ph0">① 가져오기</b><b id="ph1">② 해석하기</b><b id="ph2">③ 실행하기</b></div>
+<div class="reg"><span>지금 차례</span><output id="rPC">0번 서랍</output></div>
+<div class="reg"><span>명령 상자</span><output id="rIR">(비어 있음)</output></div>
+<div class="reg"><span>계산판</span><output id="rACC">0</output></div>
+</div>
+<p style="margin:10px 0 4px;font-weight:800">📺 화면</p>
+<div class="screen" id="cpuScreen" aria-live="polite"></div>
+</div>
+</div>
+<div class="msg" id="cpuMsg" aria-live="polite" style="margin-top:12px">"한 박자 진행"을 눌러 보세요. 노란 서랍 = 지금 읽는 명령, 파란 서랍 = 숫자를 꺼내거나 넣는 곳이에요.</div>
+<p class="limit">이 장난감 컴퓨터의 명령 8개와 번호(0001 = 가져와 등)는 이해를 돕기 위해 만든 것이에요. 실제 CPU는 명령이 수백~수천 종류이고, 여러 명령을 동시에 처리하기도 해요. 맨체스터 베이비는 정말로 이렇게 단순한 명령 7~8종류로 일했어요.</p>
+</div>
+
+<div class="grid2">
+<div class="card"><h4>🔁 반복은 어떻게 될까?</h4>'카운트다운'을 돌려 보면 4번 서랍의 <b>"점프"</b> 명령이 '지금 차례'를 1번으로 되돌려요. 그래서 같은 명령들이 다시 실행돼요. 3번 서랍의 <b>"0이면 점프"</b>가 계산판이 0이 되었을 때 반복에서 빠져나가게 해 줘요. 반복과 조건이 이렇게 만들어져요!</div>
+<div class="card"><h4>⚡ 얼마나 빠를까?</h4>
+<table><tr><th>컴퓨터</th><th>1초에 처리하는 명령</th></tr>
+<tr><td>1948 베이비</td><td>약 700개 (210만 번 ÷ 52분)</td></tr>
+<tr><td>요즘 스마트폰</td><td>수십억 개 이상</td></tr></table>
+<p style="margin:6px 0 0">베이비가 52분 걸린 계산을 요즘 컴퓨터는 눈 깜짝할 사이에 끝내요.</p></div>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="s5">
+<div class="sec-head"><span class="no">5장</span><h2>사람의 말을 기계어로 번역해요</h2></div>
+<p class="lead">4장처럼 0과 1로 명령을 쓰면 너무 힘들고 자주 틀려요. 그래서 사람은 <b>읽기 쉬운 코딩 언어(파이썬, 자바스크립트 등)</b>로 쓰고, <b>번역 프로그램</b>이 그것을 기계어(0과 1)로 바꿔 줘요.</p>
+<div class="fig" id="trFig">
+<p class="ft">🔽 해 보기: 위에서 아래로 번역돼요</p>
+<div class="ctrl">
+<select id="trSel" aria-label="번역할 코드 고르기"><option value="add">사탕 더하기</option><option value="count">카운트다운 (반복)</option></select>
+<button type="button" id="trGo">⬇ 번역하기</button>
+</div>
+<div class="layers">
+<div class="layer l1"><div class="lt">① 사람이 쓰는 말 (파이썬)</div><pre id="trL1"></pre></div>
+<div class="down" id="trA1">⬇ 번역 프로그램이 쪼개요</div>
+<div class="layer l2 hidden" id="trBox2"><div class="lt">② 기계 명령을 글자로 쓴 말 (어셈블리어)</div><pre id="trL2"></pre></div>
+<div class="down" id="trA2">⬇ 숫자로 바꿔요</div>
+<div class="layer l3 hidden" id="trBox3"><div class="lt">③ CPU가 읽는 말 (기계어)</div><pre id="trL3"></pre></div>
+</div>
+<div class="msg" id="trMsg" aria-live="polite">"번역하기"를 눌러 보세요. 맨 아래 0과 1은 4장의 장난감 컴퓨터 서랍에 들어 있던 것과 똑같아요!</div>
+<p class="limit">실제 파이썬 번역은 훨씬 복잡하고, 결과도 이렇게 짧지 않아요. 원리를 보여 주려고 4장의 장난감 명령에 맞춰 줄였어요.</p>
+</div>
+
+<div class="grid2">
+<div class="card"><h4>📕 컴파일러 = 미리 번역해 두는 번역가</h4>책 전체를 미리 번역해서 번역본을 만들어 둬요. 실행할 때 번역할 필요가 없어서 <b>빨라요.</b> 대신 코드를 고치면 다시 번역해야 해요.<br><small>예: C 언어, 그레이스 호퍼의 A-0, 포트란</small></div>
+<div class="card"><h4>🗣️ 인터프리터 = 옆에서 한 줄씩 통역</h4>실행하면서 한 줄씩 통역해요. 바로바로 해 보기 <b>편해요.</b> 대신 조금 느릴 수 있어요.<br><small>예: 파이썬(정확히는 중간 단계 코드로 한 번 바꾼 뒤 통역해요)</small></div>
+</div>
+<div class="bot">
+<svg viewBox="0 0 120 140" aria-hidden="true"><line x1="60" y1="8" x2="60" y2="24" stroke="#222" stroke-width="4"/><circle cx="60" cy="8" r="6" fill="#ff6b6b" stroke="#222" stroke-width="3"/><rect x="22" y="24" width="76" height="56" rx="14" fill="#e7f5ff" stroke="#222" stroke-width="4"/><circle cx="45" cy="50" r="8" fill="#222"/><circle cx="75" cy="50" r="8" fill="#222"/><path d="M47 66 Q60 75 73 66" stroke="#222" stroke-width="4" fill="none"/><rect x="32" y="84" width="56" height="44" rx="10" fill="#4dabf7" stroke="#222" stroke-width="4"/></svg>
+<div class="say"><b class="n">코봇</b>코딩 언어가 수백 가지라도 걱정 마세요. <b>마지막에는 모두 0과 1의 기계어가 돼요.</b> 언어는 사람이 편하게 쓰려고 만든 거예요. 그래서 하나를 배우면 다른 언어도 금방 배울 수 있어요.</div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="s6">
+<div class="sec-head"><span class="no">6장</span><h2>코딩의 기본 블록 4개: 순서·반복·조건·변수</h2></div>
+<p class="lead">게임, 유튜브, 길 찾기 앱처럼 아주 큰 프로그램도 사실은 이 <b>4가지 블록</b>을 엄청 많이 조합해서 만들어요.</p>
+<div class="grid4">
+<div class="card"><h4>➡️ 순서</h4>위에서 아래로 차례대로 해요. (순차)</div>
+<div class="card"><h4>🔁 반복</h4>같은 일을 여러 번 해요. (반복문)</div>
+<div class="card"><h4>🔀 조건</h4>"만약 ~이면" 상황에 따라 다르게 해요. (조건문)</div>
+<div class="card"><h4>📦 변수</h4>이름 붙인 상자에 숫자나 글자를 담아 둬요.</div>
+</div>
+
+<div class="fig" id="gameFig">
+<p class="ft">🤖 해 보기: 블록을 쌓아 로봇을 ⭐까지 보내세요</p>
+<div class="game">
+<div class="board" id="board"><div class="robot" id="robot"><span class="dir" id="robotDir"></span><span class="em">🤖</span></div></div>
+<div>
+<p style="margin:0">로봇은 처음에 <b>위쪽(빨간 화살표)</b>을 보고 있어요. 회색 칸은 벽이에요.</p>
+<div class="ctrl">
+<button type="button" data-cmd="F">⬆ 앞으로 1칸</button>
+<button type="button" data-cmd="L">↺ 왼쪽으로 돌기</button>
+<button type="button" data-cmd="R">↻ 오른쪽으로 돌기</button>
+<button type="button" data-cmd="F4">🔁 앞으로 4번 반복</button>
+</div>
+<p style="margin:4px 0;font-weight:800">내 프로그램 (<span id="blkCount">0</span>개 블록)</p>
+<div class="blocks" id="blocks" aria-live="polite"></div>
+<div class="ctrl">
+<button type="button" id="gRun">▶ 실행</button>
+<button type="button" id="gUndo">⌫ 하나 지우기</button>
+<button type="button" id="gClear">🗑 모두 지우기</button>
+</div>
+</div>
+</div>
+<div class="msg" id="gMsg" aria-live="polite">블록을 눌러 순서표를 만든 뒤 "실행"을 누르세요.</div>
+</div>
+
+<div class="grid2">
+<div class="fig" id="ifFig">
+<p class="ft">🚦 조건: 만약 ~이면</p>
+<div class="road" id="road"><div class="zebra"></div><div class="kid em">🧒</div><div class="light em" id="lightIc">🔴</div></div>
+<div class="codebox" id="ifCode" style="margin-top:10px">
+<div id="if0">만약 신호등 == "초록불" 이면:</div>
+<div id="if1">&nbsp;&nbsp;&nbsp;&nbsp;길을 건넌다</div>
+<div id="if2">아니면:</div>
+<div id="if3">&nbsp;&nbsp;&nbsp;&nbsp;기다린다</div>
+</div>
+<div class="ctrl"><button type="button" id="ifToggle">신호등 바꾸기</button></div>
+<div class="msg" id="ifMsg" aria-live="polite">지금은 빨간불이라 "아니면" 쪽이 실행돼요.</div>
+</div>
+<div class="fig" id="varFig">
+<p class="ft">📦 변수: 이름 붙인 상자</p>
+<div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px"><div class="varbox"><b>점수</b><output id="varOut">0</output></div><div class="codebox" id="varCode" style="flex:1;min-width:180px">점수 = 0</div></div>
+<div class="ctrl"><button type="button" id="varAdd">⭐ 별 먹기 (+10)</button><button type="button" id="varReset">처음으로</button></div>
+<div class="msg">코딩에서 <b>=</b>는 "같다"가 아니라 <b>"오른쪽 값을 왼쪽 상자에 넣어라"</b>라는 뜻이에요. 그래서 <code>점수 = 점수 + 10</code>은 "지금 점수에 10을 더해서 다시 점수 상자에 넣어라"예요.</div>
+</div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="s7">
+<div class="sec-head"><span class="no">7장</span><h2>버그와 디버깅: 프로그램의 실수 찾기</h2></div>
+<p class="lead">프로그램이 생각과 다르게 움직이는 실수를 <b>버그(bug, 벌레)</b>라고 하고, 버그를 찾아 고치는 일을 <b>디버깅</b>이라고 해요. 컴퓨터는 틀린 순서표도 그대로 따라 하기 때문에, 버그는 대부분 <b>사람이 쓴 순서표의 실수</b>예요.</p>
+<div class="card">
+<h4>🦋 1947년, 진짜 벌레가 나왔어요</h4>
+<p style="margin:0">1947년 9월, 미국 하버드 대학의 컴퓨터 <b>마크 II</b>가 고장 나서 살펴보니 부품 사이에 <b>나방</b>이 끼어 있었어요. 기술자들은 나방을 작업 일지에 테이프로 붙이고 "<b>진짜 벌레(bug)가 발견된 첫 사례</b>"라고 적었어요. 이 일지는 지금 미국 스미소니언 박물관에 있어요.</p>
+<div class="grid2" style="margin-top:10px">
+<div><span class="tag no">흔한 오해</span> "이때 '버그'라는 말이 처음 생겼다", "그레이스 호퍼가 직접 발견해 적었다"</div>
+<div><span class="tag ok">사실</span> 기계의 작은 고장을 '버그'라고 부르는 말은 1870년대 에디슨 때부터 있었어요. 그래서 "진짜 벌레"라는 농담이 된 거예요. 일지 글씨도 호퍼의 것이 아니라고 박물관은 설명해요. 다만 호퍼와 동료들이 이 이야기를 널리 알렸어요.</div>
+</div>
+</div>
+
+<div class="fig" id="bugFig">
+<p class="ft">🔍 해 보기: 버그가 있는 줄을 눌러 찾아보세요</p>
+<div class="grid3">
+<div class="bugcode" data-puzzle="0"><b>① 양치하기</b></div>
+<div class="bugcode" data-puzzle="1"><b>② 옷 고르기 (오늘 33도)</b></div>
+<div class="bugcode" data-puzzle="2"><b>③ 컵에 물 채우기</b></div>
+</div>
+<div class="msg" id="bugMsg" aria-live="polite">각 프로그램에서 이상한 줄을 하나씩 눌러 보세요.</div>
+</div>
+<div class="note"><b class="t">프로그래머의 디버깅 방법</b>
+<ul><li>컴퓨터처럼 한 줄씩 따라가 보기 (4장 장난감 컴퓨터처럼!)</li><li>중간중간 상자(변수)에 무엇이 들었는지 화면에 찍어 보기</li><li>문제가 생기는 부분을 반으로 나눠 가며 좁혀 가기</li></ul></div>
+</section>
+
+<!-- 8 -->
+<section class="sec" id="s8">
+<div class="sec-head"><span class="no">8장</span><h2>스마트폰에서 앱을 누르면 무슨 일이 생길까?</h2></div>
+<p class="lead">지금까지 배운 것을 모두 합쳐 볼게요. 앱 아이콘을 누르는 순간 이런 일이 아주 빠르게 일어나요.</p>
+<div class="fig" id="appFig">
+<button type="button" class="stopbtn" aria-pressed="false">⏸ 멈춤</button>
+<p class="ft">📱 앱이 켜지는 길</p>
+<div class="pipe" id="pipe">
+<div class="st"><span class="tok em">📄</span><span class="ic em">👆</span><b>누르기</b><small>운영체제가 알아챔</small></div>
+<div class="st"><span class="tok em">📄</span><span class="ic em">📦</span><b>저장장치</b><small>창고에서 앱 꺼내기</small></div>
+<div class="st"><span class="tok em">📄</span><span class="ic em">🗂️</span><b>메모리</b><small>책상 위에 펼치기</small></div>
+<div class="st"><span class="tok em">📄</span><span class="ic em">🧠</span><b>CPU</b><small>한 줄씩 실행</small></div>
+<div class="st"><span class="tok em">📄</span><span class="ic em">📺</span><b>화면</b><small>그림으로 보여 주기</small></div>
+</div>
+<div class="msg" id="appMsg" aria-live="polite"></div>
+<p class="limit">실제로는 이 모든 일이 1초도 안 걸려요. 보기 쉽게 천천히 움직였어요.</p>
+</div>
+<table>
+<tr><th>부품</th><th>쉬운 비유</th><th>하는 일</th><th>비유가 안 맞는 점</th></tr>
+<tr><td>저장장치 (SSD)</td><td>📦 창고</td><td>앱과 사진을 오래 보관해요. 전원을 꺼도 남아 있어요.</td><td>창고와 달리 안에서 물건이 0과 1로 저장돼요.</td></tr>
+<tr><td>메모리 (RAM)</td><td>🗂️ 책상</td><td>지금 쓰는 프로그램을 펼쳐 놓아요. 빠르지만 전원을 끄면 지워져요.</td><td>책상과 달리 서랍마다 번호가 있어 CPU가 번호로 바로 찾아요.</td></tr>
+<tr><td>CPU</td><td>🧑‍🍳 요리사</td><td>순서표(프로그램)를 한 줄씩 가져와 해석하고 실행해요.</td><td>요리사는 눈치가 있지만 CPU는 적힌 대로만 해요. CPU 안에도 아주 작은 기억장치가 있어요.</td></tr>
+<tr><td>운영체제 (안드로이드, iOS, 윈도우)</td><td>🧑‍💼 식당 매니저</td><td>여러 앱이 CPU와 메모리를 번갈아 쓰도록 순서를 정해요.</td><td>운영체제도 사실은 하나의 큰 프로그램이에요.</td></tr>
+<tr><td>화면</td><td>🍽️ 식탁</td><td>결과를 점(픽셀)으로 보여 줘요.</td><td>화면은 1초에 60번쯤 새로 그려져요.</td></tr>
+</table>
+</section>
+
+<!-- 9 -->
+<section class="sec" id="s9">
+<div class="sec-head"><span class="no">9장</span><h2>총정리와 퀴즈</h2></div>
+<div class="card">
+<h4>🧩 한 줄로 이어 보기</h4>
+<div class="chain">
+<span class="c">사람이 코드 작성</span><i>번역 →</i><span class="c">기계어 0과 1</span><i>저장 →</i><span class="c">메모리 서랍</span><i>가져오기·해석·실행 →</i><span class="c">CPU</span><i>결과 →</i><span class="c">화면·소리</span>
+</div>
+</div>
+<table>
+<tr><th>질문</th><th>답</th></tr>
+<tr><td>코딩이란?</td><td>기계가 그대로 따라 할 순서표(프로그램)를 약속된 말(코드)로 쓰는 일</td></tr>
+<tr><td>언제 시작됐나?</td><td>기계에 순서 주기: 1804년 자카르 카드 / 컴퓨터용 계산 순서 글: 1843년 에이다 / 저장된 프로그램 첫 실행: 1948년 6월 21일 베이비</td></tr>
+<tr><td>왜 생겼나?</td><td>사람이 반복하면 느리고 틀려서 기계에 맡겼고, 일이 바뀔 때마다 기계를 새로 만들 수 없어서 명령만 바꿔 끼우게 됐어요</td></tr>
+<tr><td>컴퓨터가 알아듣는 말은?</td><td>0과 1(켜짐·꺼짐). 글자·그림·소리·명령 모두 0과 1의 줄로 바꿔요</td></tr>
+<tr><td>어떻게 돌아가나?</td><td>CPU가 메모리에서 명령을 가져오기 → 해석하기 → 실행하기를 1초에 수십억 번 반복해요</td></tr>
+<tr><td>코딩 언어는 왜 필요한가?</td><td>0과 1은 사람이 쓰기 너무 어려워서, 읽기 쉬운 말로 쓰고 번역 프로그램이 기계어로 바꿔 줘요</td></tr>
+<tr><td>코드는 무엇으로 만드나?</td><td>순서·반복·조건·변수, 이 4가지 블록의 조합이에요</td></tr>
+</table>
+
+<div class="card quiz" id="quiz">
+<h4>✏️ 퀴즈 6문제</h4>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<b>알아 둘 점</b>
+<ul>
+<li>그림 속 움직임의 속도는 실제 속도가 아니에요. 실제 컴퓨터는 훨씬 빨라요.</li>
+<li>4장 장난감 컴퓨터의 명령 이름과 번호, 5장의 번역 결과는 배우기 쉽게 지어낸 것이에요. 실제 CPU와 파이썬은 훨씬 복잡해요.</li>
+<li>"최초의 프로그램·최초의 프로그래머"는 무엇을 기준으로 보느냐에 따라 의견이 갈려요. 이 페이지는 세 가지 기준을 나눠서 적었어요.</li>
+<li>스위치 수(수십억 개), 처리 속도(1초에 수십억 번)는 요즘 기기의 대략적인 크기를 말한 것이고, 기기마다 달라요.</li>
+</ul>
+<b>참고한 자료</b>
+<ul>
+<li>맨체스터 대학 Digital 60 / Computer 50: "The First Program" (1948년 6월 21일, 명령 17개, 52분, 2¹⁸)</li>
+<li>스미소니언 국립미국역사박물관: "Record Log Book With Computer Bug" (1947년 나방, 버그라는 말의 기원)</li>
+<li>영국 과학박물관 그룹: 자카르 직조기 설명 (1804년, 구멍과 실의 관계)</li>
+<li>옥스퍼드 대학 Ursula Martin, "Ada Lovelace, Computer Scientist" / Communications of the ACM 2015 (노트 G를 둘러싼 의견)</li>
+<li>카네기멜런 대학 강의 자료: A-0 컴파일러(1952), 포트란(1957)</li>
+</ul>
+</div>
+</footer>
+
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ALL=false;
+function paused(fig){return ALL||(fig&&fig.classList.contains('stopped'));}
+
+/* 멈춤 버튼 */
+const allBtn=$('#allStop');
+allBtn.addEventListener('click',()=>{ALL=!ALL;document.body.classList.toggle('paused',ALL);allBtn.textContent=ALL?'▶ 움직임 다시 켜기':'⏸ 모든 움직임 멈춤';allBtn.setAttribute('aria-pressed',String(ALL));});
+$$('.stopbtn').forEach(b=>b.addEventListener('click',()=>{const f=b.closest('.fig');const s=f.classList.toggle('stopped');b.textContent=s?'▶ 다시 움직이기':'⏸ 멈춤';b.setAttribute('aria-pressed',String(s));}));
+
+/* 1장: 라면 순서 */
+const RAMEN=[
+ {t:'냄비에 물 붓기',e:'💧',bad:''},
+ {t:'불 켜기',e:'🔥',bad:'빈 냄비가 불 위에서 뜨겁게 달궈져요! 위험해요 😱'},
+ {t:'물이 끓을 때까지 기다리기',e:'♨️',bad:'불이 꺼져 있어서 물이 영원히 안 끓어요. 로봇은 끝없이 기다려요 ⏳'},
+ {t:'면과 스프 넣기',e:'🍜',bad:'끓지도 않은 물(또는 빈 냄비)에 면이 들어갔어요. 면이 퉁퉁 불어요 😵'},
+ {t:'4분 기다리기',e:'⏱️',bad:'냄비에 면도 없는데 4분 동안 지켜보기만 해요 👀'},
+ {t:'불 끄기',e:'🧯',bad:'라면이 다 익기 전에 불을 꺼 버렸어요 😖'}
+];
+const RORDER=[3,0,5,2,4,1];
+let rDone=0;
+const rBtns=$('#ramenBtns'),rList=$('#ramenList'),rMsg=$('#ramenMsg');
+function ramenInit(){
+ rDone=0;rBtns.innerHTML='';rList.innerHTML='';
+ rMsg.className='msg';rMsg.textContent='카드를 눌러 순서표를 만들어 보세요.';
+ RORDER.forEach(i=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span class="em">'+RAMEN[i].e+'</span> '+RAMEN[i].t;b.addEventListener('click',()=>ramenPick(i,b));rBtns.appendChild(b);});
+}
+function ramenPick(i,b){
+ if(i===rDone){
+  const li=document.createElement('li');li.innerHTML='<span>'+(rDone+1)+'.</span><span class="em">'+RAMEN[i].e+'</span> '+RAMEN[i].t;rList.appendChild(li);
+  b.disabled=true;rDone++;
+  if(rDone===RAMEN.length){rMsg.className='msg good';rMsg.innerHTML='<span class="em">🍜🤖</span> 완성! 로봇은 순서표에 적힌 대로만 움직였어요. <b>이 순서표가 바로 프로그램</b>이고, 이것을 쓰는 일이 <b>코딩</b>이에요.';}
+  else{rMsg.className='msg';rMsg.textContent='좋아요! 로봇이 "'+RAMEN[i].t+'"를 했어요. 다음은 무엇일까요?';}
+ }else{
+  rMsg.className='msg bad';rMsg.innerHTML='<span class="em">🤖❓</span> 로봇이 그대로 따라 했더니… '+RAMEN[i].bad+'<br><small>로봇은 "아직 이르다"는 눈치가 없어요. 다른 카드를 먼저 골라 보세요.</small>';
+ }
+}
+$('#ramenReset').addEventListener('click',ramenInit);
+ramenInit();
+
+/* 2장: 자카르 카드 */
+const JR=6,JC=8;
+let jq=Array.from({length:JR},()=>Array(JC).fill(false));
+const HEART=['01100110','11111111','11111111','01111110','00111100','00011000'];
+const STRIPE=['11111111','00000000','10101010','01010101','00000000','11111111'];
+const pcard=$('#pcard'),cloth=$('#cloth'),jqMsg=$('#jqMsg');
+let weaving=false;
+for(let r=0;r<JR;r++)for(let c=0;c<JC;c++){
+ const b=document.createElement('button');b.type='button';b.dataset.r=r;b.dataset.c=c;
+ b.setAttribute('aria-label',(r+1)+'줄 '+(c+1)+'칸 구멍');b.setAttribute('aria-pressed','false');
+ b.addEventListener('click',()=>{if(weaving)return;jq[r][c]=!jq[r][c];jqRender();jqMsg.textContent=jq[r][c]?(r+1)+'줄 '+(c+1)+'칸에 구멍을 뚫었어요 → 바늘이 통과해 그 실을 들어 올려요.':(r+1)+'줄 '+(c+1)+'칸을 막았어요 → 실이 그대로 있어요.';});
+ pcard.appendChild(b);
+ const i=document.createElement('i');i.dataset.r=r;i.dataset.c=c;cloth.appendChild(i);
+}
+function jqRender(){
+ $$('button',pcard).forEach(b=>b.setAttribute('aria-pressed',String(jq[b.dataset.r][b.dataset.c])));
+ $$('i',cloth).forEach(i=>{i.classList.toggle('on',jq[i.dataset.r][i.dataset.c]);});
+}
+function jqLoad(p,name){if(weaving)return;jq=p.map(s=>s.split('').map(ch=>ch==='1'));jqRender();jqMsg.textContent=name+' 카드를 넣었어요. 카드만 바꿨는데 무늬가 바뀌었죠? 기계는 그대로, 명령(카드)만 바꾸는 것이 코딩의 시작이에요.';}
+$('#jqHeart').addEventListener('click',()=>jqLoad(HEART,'하트'));
+$('#jqStripe').addEventListener('click',()=>jqLoad(STRIPE,'줄무늬'));
+$('#jqClear').addEventListener('click',()=>{if(weaving)return;jq=jq.map(r=>r.map(()=>false));jqRender();jqMsg.textContent='구멍을 모두 막았어요. 이대로 짜면 무늬 없는 천이 나와요.';});
+$('#jqWeave').addEventListener('click',async()=>{
+ if(weaving)return;weaving=true;const btn=$('#jqWeave');btn.disabled=true;
+ $$('i',cloth).forEach(i=>i.classList.add('hide'));
+ for(let r=0;r<JR;r++){
+  $$('button',pcard).forEach(b=>b.classList.toggle('reading',Number(b.dataset.r)===r));
+  $$('i',cloth).forEach(i=>{if(Number(i.dataset.r)===r)i.classList.remove('hide');});
+  const holes=jq[r].filter(Boolean).length;
+  jqMsg.textContent='카드 '+(r+1)+'번째 줄을 읽는 중: 구멍 '+holes+'개 → 실 '+holes+'가닥을 들어 올리고 북(실 나르개)이 지나가요.';
+  await sleep(700);
+ }
+ $$('button',pcard).forEach(b=>b.classList.remove('reading'));
+ jqMsg.textContent='다 짰어요! 같은 카드를 다시 넣으면 똑같은 무늬를 몇 번이고 짤 수 있어요.';
+ weaving=false;btn.disabled=false;
+});
+jqLoad(HEART,'하트');jqMsg.textContent='동그라미를 눌러 구멍을 뚫거나 막아 보세요. 구멍 = 실 올림, 막힘 = 실 그대로. 이것이 0과 1의 조상이에요.';
+
+/* 3장: 전구 */
+const VALS=[128,64,32,16,8,4,2,1];
+let bits=0;
+const bulbs=$('#bulbs');
+VALS.forEach(v=>{const b=document.createElement('button');b.type='button';b.className='bulb';b.dataset.v=v;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',v+' 자리 전구');
+ b.innerHTML='<span class="lamp">0</span><small>'+v+' 자리</small>';
+ b.addEventListener('click',()=>{bits^=v;bitRender();});bulbs.appendChild(b);});
+function bitRender(){
+ $$('.bulb',bulbs).forEach(b=>{const on=(bits&Number(b.dataset.v))!==0;b.setAttribute('aria-pressed',String(on));$('.lamp',b).textContent=on?'1':'0';});
+ $('#bitBin').textContent=bits.toString(2).padStart(8,'0');
+ $('#bitDec').textContent=bits;
+ const parts=VALS.filter(v=>bits&v);
+ $('#bitSum').textContent=parts.length?parts.join(' + ')+' = '+bits:'아무것도 안 켜짐';
+ if(bits>=32&&bits<=126){$('#bitChr').textContent=bits===32?'(띄어쓰기)':String.fromCharCode(bits);$('#bitChrNote').textContent=bits+'번 글자예요';}
+ else{$('#bitChr').textContent='-';$('#bitChrNote').textContent='이 번호는 보이는 글자가 아니에요 (32~126번만 글자)';}
+}
+$$('[data-bits]').forEach(b=>b.addEventListener('click',()=>{bits=Number(b.dataset.bits);bitRender();}));
+bitRender();
+
+/* 4장: 장난감 CPU */
+const OPS={HALT:['0000','멈춰'],LOAD:['0001','가져와'],ADD:['0010','더해'],SUB:['0011','빼'],STORE:['0100','넣어 둬'],OUT:['0101','화면에 보여 줘'],JMP:['0110','점프'],JZ:['0111','0이면 점프']};
+const USEADDR=['LOAD','ADD','SUB','STORE','JMP','JZ'];
+const bin4=n=>n.toString(2).padStart(4,'0');
+const bin8=n=>n.toString(2).padStart(8,'0');
+const PROGS={
+ add:{mem:[['LOAD',7],['ADD',8],['STORE',9],['OUT',0],['HALT',0],null,null,3,4,0],label:{7:'내 사탕',8:'받은 사탕',9:'합계 넣을 곳'},end:'화면의 7은 내 사탕 3개 + 받은 사탕 4개의 답이에요.'},
+ count:{mem:[['LOAD',8],['OUT',0],['SUB',9],['JZ',5],['JMP',1],['OUT',0],['HALT',0],null,3,1],label:{8:'시작 숫자',9:'한 번에 뺄 숫자'},end:'3, 2, 1, 0을 세고 끝났어요. 🚀 발사! 명령은 7개뿐인데 반복 덕분에 여러 번 일했어요.'}
+};
+function human(cell,lab){
+ if(cell===null)return '(빈 서랍)';
+ if(Array.isArray(cell)){const op=cell[0],a=cell[1];
+  switch(op){case 'LOAD':return a+'번 서랍 숫자를 계산판에 가져와';case 'ADD':return '계산판에 '+a+'번 서랍 숫자를 더해';case 'SUB':return '계산판에서 '+a+'번 서랍 숫자를 빼';case 'STORE':return '계산판 숫자를 '+a+'번 서랍에 넣어 둬';case 'OUT':return '계산판 숫자를 화면에 보여 줘';case 'JMP':return a+'번 서랍으로 점프';case 'JZ':return '계산판이 0이면 '+a+'번으로 점프';default:return '멈춰';}}
+ return '숫자 '+cell+(lab?' ('+lab+')':'');
+}
+function binOf(cell){if(cell===null)return '0000 0000';if(Array.isArray(cell))return OPS[cell[0]][0]+' '+bin4(cell[1]);const b=bin8(cell);return b.slice(0,4)+' '+b.slice(4);}
+let S,autoT=null;const cpuFig=$('#cpuFig'),cpuMsg=$('#cpuMsg');
+function cpuInit(){
+ const p=PROGS[$('#progSel').value];
+ S={key:$('#progSel').value,mem:p.mem.map(x=>Array.isArray(x)?x.slice():x),pc:0,ir:null,acc:0,phase:0,last:-1,halted:false,out:[],steps:0,hiF:-1,hiD:-1};
+ cpuMsg.className='msg';cpuMsg.innerHTML='"한 박자 진행"을 눌러 보세요. <b>노란 서랍</b> = 지금 읽는 명령, <b>파란 서랍</b> = 숫자를 꺼내거나 넣는 곳이에요.';
+ cpuRender();
+}
+function cpuRender(){
+ const p=PROGS[S.key],tb=$('#memTable tbody');tb.innerHTML='';
+ S.mem.forEach((cell,i)=>{const tr=document.createElement('tr');
+  if(cell===null)tr.classList.add('empty');
+  if(i===S.pc&&!S.halted)tr.classList.add('pc');
+  if(i===S.hiF)tr.classList.add('fetch');
+  if(i===S.hiD)tr.classList.add('data');
+  tr.innerHTML='<td class="addr">'+i+'</td><td class="bin">'+binOf(cell)+'</td><td>'+human(cell,p.label[i])+'</td>';tb.appendChild(tr);});
+ $('#rPC').textContent=S.halted?'(끝남)':S.pc+'번 서랍';
+ $('#rIR').textContent=S.ir?binOf(S.ir)+'  → '+OPS[S.ir[0]][1]:'(비어 있음)';
+ $('#rACC').textContent=S.acc;
+ [0,1,2].forEach(k=>$('#ph'+k).classList.toggle('on',k===S.last));
+ $('#cpuScreen').textContent=S.out.join('   ');
+}
+function flash(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}
+function cpuStep(){
+ if(S.halted){cpuMsg.className='msg good';cpuMsg.textContent='프로그램이 끝났어요. "처음부터"를 누르면 다시 볼 수 있어요.';stopAuto();return;}
+ S.hiD=-1;cpuMsg.className='msg';
+ if(S.phase===0){
+  const cell=S.mem[S.pc];S.ir=Array.isArray(cell)?cell:['HALT',0];S.hiF=S.pc;S.last=0;
+  cpuMsg.innerHTML='<b>① 가져오기</b>: \'지금 차례\'가 '+S.pc+'번이라서 '+S.pc+'번 서랍의 <b class="mono">'+binOf(cell)+'</b>를 명령 상자로 가져왔어요.';
+  S.phase=1;cpuRender();flash($('#rIR'));return;
+ }
+ const op=S.ir[0],a=S.ir[1];
+ if(S.phase===1){
+  S.last=1;
+  cpuMsg.innerHTML='<b>② 해석하기</b>: 앞 4자리 <b class="mono">'+OPS[op][0]+'</b>는 "'+OPS[op][1]+'"라는 뜻이에요. '+(USEADDR.indexOf(op)>=0?'뒤 4자리 <b class="mono">'+bin4(a)+'</b>는 '+a+'번이라는 뜻이에요. ':'')+'→ "'+human(S.ir)+'"';
+  S.phase=2;cpuRender();return;
+ }
+ S.last=2;S.phase=0;S.steps++;S.hiF=-1;let t='',next=S.pc+1,jumped=false;
+ switch(op){
+  case 'LOAD':S.acc=S.mem[a];S.hiD=a;t=a+'번 서랍의 숫자 '+S.mem[a]+'을(를) 계산판에 올렸어요.';break;
+  case 'ADD':{const o=S.acc;S.acc=o+S.mem[a];S.hiD=a;t='계산판 '+o+' + '+a+'번 서랍의 '+S.mem[a]+' = <b>'+S.acc+'</b>';break;}
+  case 'SUB':{const o=S.acc;S.acc=o-S.mem[a];S.hiD=a;t='계산판 '+o+' − '+a+'번 서랍의 '+S.mem[a]+' = <b>'+S.acc+'</b>';break;}
+  case 'STORE':S.mem[a]=S.acc;S.hiD=a;t='계산판의 '+S.acc+'을(를) '+a+'번 서랍에 넣어 뒀어요.';break;
+  case 'OUT':S.out.push(S.acc);t='화면에 <b>'+S.acc+'</b>을(를) 보여 줬어요.';flash($('#cpuScreen'));break;
+  case 'JMP':next=a;jumped=true;t='\'지금 차례\'를 '+a+'번으로 되돌렸어요. 그래서 '+a+'번 명령부터 <b>다시</b> 하게 돼요 → 이것이 <b>반복</b>이에요!';break;
+  case 'JZ':if(S.acc===0){next=a;jumped=true;t='계산판이 0이에요! '+a+'번으로 점프해서 <b>반복에서 빠져나가요</b>.';}else{t='계산판이 '+S.acc+'이라 0이 아니에요. 점프하지 않고 다음 줄로 가요. (이것이 <b>조건</b>이에요)';}break;
+  default:S.halted=true;cpuMsg.className='msg good';cpuMsg.innerHTML='<b>③ 실행하기</b>: 멈춰! 프로그램이 끝났어요. '+PROGS[S.key].end;cpuRender();stopAuto();return;
+ }
+ S.pc=next;
+ if(S.steps>120){S.halted=true;t+=' (안전을 위해 여기서 멈췄어요)';}
+ cpuMsg.innerHTML='<b>③ 실행하기</b>: '+t+(jumped?'':' 그리고 \'지금 차례\'를 다음 번호('+next+'번)로 바꿔요.');
+ cpuRender();flash($('#rACC'));
+}
+function stopAuto(){if(autoT){clearInterval(autoT);autoT=null;}const b=$('#cpuAuto');b.textContent='▶ 자동 실행';b.setAttribute('aria-pressed','false');}
+$('#cpuStep').addEventListener('click',()=>{stopAuto();cpuStep();});
+$('#cpuAuto').addEventListener('click',()=>{
+ if(autoT){stopAuto();return;}
+ if(S.halted)cpuInit();
+ const b=$('#cpuAuto');b.textContent='⏸ 자동 실행 멈춤';b.setAttribute('aria-pressed','true');
+ cpuStep();autoT=setInterval(()=>{if(paused(cpuFig))return;cpuStep();},1300);
+});
+$('#cpuReset').addEventListener('click',()=>{stopAuto();cpuInit();});
+$('#progSel').addEventListener('change',()=>{stopAuto();cpuInit();});
+cpuInit();
+
+/* 5장: 번역 */
+const TR={
+ add:{l1:'내_사탕 = 3\n받은_사탕 = 4\n합계 = 내_사탕 + 받은_사탕\nprint(합계)',
+  l2:'LOAD  7    ; 가져와: 7번 서랍(내_사탕 = 3)\nADD   8    ; 더해: 8번 서랍(받은_사탕 = 4)\nSTORE 9    ; 넣어 둬: 9번 서랍(합계)\nOUT        ; 화면에 보여 줘\nHALT       ; 멈춰',
+  l3:'0001 0111\n0010 1000\n0100 1001\n0101 0000\n0000 0000'},
+ count:{l1:'n = 3\nwhile n != 0:      # n이 0이 아닌 동안 반복\n    print(n)\n    n = n - 1\nprint(n)',
+  l2:'      LOAD 8   ; n = 3 (8번 서랍)\n반복: OUT      ; print(n)\n      SUB  9   ; n = n - 1 (9번 서랍의 1)\n      JZ   5   ; n이 0이면 5번으로 (반복 끝)\n      JMP  1   ; 아니면 \'반복:\'으로 되돌아가기\n      OUT      ; print(n) → 0\n      HALT     ; 멈춰',
+  l3:'0001 1000\n0101 0000\n0011 1001\n0111 0101\n0110 0001\n0101 0000\n0000 0000'}
+};
+let trBusy=false;
+function trSet(){const d=TR[$('#trSel').value];$('#trL1').textContent=d.l1;$('#trL2').textContent=d.l2;$('#trL3').textContent=d.l3;$('#trBox2').classList.add('hidden');$('#trBox3').classList.add('hidden');$('#trMsg').textContent='"번역하기"를 눌러 보세요. 맨 아래 0과 1은 4장의 장난감 컴퓨터 서랍에 들어 있던 것과 똑같아요!';}
+$('#trSel').addEventListener('change',()=>{if(!trBusy)trSet();});
+$('#trGo').addEventListener('click',async()=>{
+ if(trBusy)return;trBusy=true;$('#trGo').disabled=true;$('#trSel').disabled=true;trSet();
+ $('#trMsg').textContent='번역 프로그램이 사람의 말을 작은 기계 명령으로 쪼개는 중…';await sleep(800);
+ $('#trBox2').classList.remove('hidden');$('#trMsg').textContent='한 줄짜리 코드가 여러 개의 작은 명령으로 쪼개졌어요. 이제 명령마다 정해진 번호(0과 1)로 바꿔요…';await sleep(1100);
+ $('#trBox3').classList.remove('hidden');$('#trMsg').innerHTML='완성! 이 0과 1을 메모리 서랍에 넣으면 CPU가 4장처럼 한 줄씩 실행해요. 4장에서 같은 프로그램을 골라 비교해 보세요.';
+ trBusy=false;$('#trGo').disabled=false;$('#trSel').disabled=false;
+});
+trSet();
+
+/* 6장: 로봇 게임 */
+const N=5,WALLS=new Set(['2,1','2,2','2,3','2,4']),GOAL=[4,0],START={x:0,y:4,d:0};
+const DX=[0,1,0,-1],DY=[-1,0,1,0];
+const board=$('#board'),robot=$('#robot'),rdir=$('#robotDir');
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){const c=document.createElement('div');c.className='cell';if(WALLS.has(x+','+y))c.classList.add('wall');if(x===GOAL[0]&&y===GOAL[1])c.innerHTML='<span class="em">⭐</span>';board.appendChild(c);}
+let R={x:0,y:4,d:0,rot:0},prog=[],running=false;
+const NAMES={F:'⬆ 앞으로',L:'↺ 왼쪽',R:'↻ 오른쪽',F4:'🔁 앞으로 ×4'};
+function cellSize(){const c=$('.cell',board);return c?c.offsetWidth:56;}
+function placeRobot(){const s=cellSize()+3;robot.style.left=(R.x*s)+'px';robot.style.top=(R.y*s)+'px';rdir.style.transform='rotate('+R.rot+'deg)';}
+function resetRobot(){R={x:START.x,y:START.y,d:START.d,rot:0};placeRobot();}
+function renderBlocks(now){const bx=$('#blocks');bx.innerHTML='';prog.forEach((p,i)=>{const s=document.createElement('span');s.textContent=NAMES[p];if(p==='F4')s.classList.add('loop');if(i===now)s.classList.add('now');bx.appendChild(s);});if(!prog.length)bx.innerHTML='<small style="color:#495057">(아직 블록이 없어요)</small>';$('#blkCount').textContent=prog.length;}
+const gMsg=$('#gMsg');
+$$('[data-cmd]').forEach(b=>b.addEventListener('click',()=>{if(running)return;if(prog.length>=20){gMsg.textContent='블록은 20개까지만 넣을 수 있어요.';return;}prog.push(b.dataset.cmd);renderBlocks();gMsg.className='msg';gMsg.textContent='블록을 넣었어요. 다 만들면 "실행"을 누르세요.';}));
+$('#gUndo').addEventListener('click',()=>{if(running)return;prog.pop();renderBlocks();});
+$('#gClear').addEventListener('click',()=>{if(running)return;prog=[];renderBlocks();resetRobot();gMsg.className='msg';gMsg.textContent='모두 지웠어요.';});
+function setGameBtns(dis){$$('#gameFig button').forEach(b=>b.disabled=dis);}
+$('#gRun').addEventListener('click',async()=>{
+ if(running)return;if(!prog.length){gMsg.className='msg bad';gMsg.textContent='순서표가 비어 있어요. 로봇은 명령이 없으면 아무것도 안 해요!';return;}
+ running=true;setGameBtns(true);resetRobot();gMsg.className='msg';gMsg.textContent='실행 중… 로봇이 블록을 하나씩 따라 해요.';await sleep(400);
+ let bug=false;
+ outer:for(let i=0;i<prog.length;i++){
+  renderBlocks(i);const p=prog[i];const times=p==='F4'?4:1;
+  for(let k=0;k<times;k++){
+   if(p==='L'){R.d=(R.d+3)%4;R.rot-=90;}
+   else if(p==='R'){R.d=(R.d+1)%4;R.rot+=90;}
+   else{const nx=R.x+DX[R.d],ny=R.y+DY[R.d];
+    if(nx<0||ny<0||nx>=N||ny>=N||WALLS.has(nx+','+ny)){robot.classList.remove('shake');void robot.offsetWidth;robot.classList.add('shake');gMsg.className='msg bad';gMsg.innerHTML='<span class="em">💥</span> 쿵! '+(i+1)+'번째 블록'+(times>1?'의 '+(k+1)+'번째 반복':'')+'에서 '+(nx<0||ny<0||nx>=N||ny>=N?'판 밖으로':'벽으로')+' 가려고 했어요. <b>버그 발견!</b> 로봇은 앞이 막혀도 시킨 대로 하려고 해요. 순서표를 고쳐 보세요.';bug=true;break outer;}
+    R.x=nx;R.y=ny;}
+   placeRobot();await sleep(450);
+  }
+ }
+ renderBlocks();
+ if(!bug){
+  if(R.x===GOAL[0]&&R.y===GOAL[1]){gMsg.className='msg good';gMsg.innerHTML='<span class="em">🎉</span> 성공! 블록 '+prog.length+'개로 별에 도착했어요. '+(prog.length>3?'<br>💡 <b>🔁 반복 블록</b>을 쓰면 블록 3개로도 갈 수 있어요. 같은 일을 여러 번 할 때 반복을 쓰면 프로그램이 짧아져요!':'반복 블록을 잘 썼어요. 프로그래머처럼 짧고 깔끔한 순서표예요!');}
+  else{gMsg.className='msg bad';gMsg.textContent='명령이 다 끝났는데 아직 별에 못 갔어요. 로봇은 "조금만 더 가면 되는데" 같은 생각을 못 해요. 블록을 더 넣어 보세요.';}
+ }
+ running=false;setGameBtns(false);
+});
+window.addEventListener('resize',placeRobot);
+renderBlocks();resetRobot();
+
+/* 6장: 조건 */
+let green=false;
+function ifRender(){
+ $('#lightIc').textContent=green?'🟢':'🔴';$('#road').classList.toggle('go',green);
+ $('#if1').className=green?'hl':'dim';$('#if3').className=green?'dim':'hl';$('#if0').className='';$('#if2').className='';
+ $('#ifMsg').textContent=green?'초록불이라 조건이 "맞음(참)"이에요. 위쪽 "길을 건넌다"가 실행되고 아래쪽은 건너뛰어요.':'빨간불이라 조건이 "틀림(거짓)"이에요. "아니면" 아래의 "기다린다"가 실행돼요.';
+}
+$('#ifToggle').addEventListener('click',()=>{green=!green;ifRender();});
+ifRender();
+
+/* 6장: 변수 */
+let score=0;
+function varRender(t){$('#varOut').textContent=score;$('#varCode').innerHTML=t;flash($('#varOut').parentElement);}
+$('#varAdd').addEventListener('click',()=>{const o=score;score+=10;varRender('점수 = 점수 + 10<br><span style="color:#ffd43b">→ 점수 = '+o+' + 10 = '+score+'</span>');});
+$('#varReset').addEventListener('click',()=>{score=0;varRender('점수 = 0');});
+
+/* 7장: 버그 찾기 */
+const BUGS=[
+ {lines:['1. 칫솔을 집는다','2. 칫솔로 이를 닦는다','3. 칫솔에 치약을 짠다','4. 입을 물로 헹군다'],ans:[1,2],ok:'① 찾았어요! 2번과 3번의 순서가 바뀌었어요. 이대로면 치약 없이 이를 닦고, 다 닦은 뒤에 치약을 짜요. <b>순서 버그</b>예요.',hint:{0:'① 칫솔을 먼저 집는 건 맞아요. 그다음 줄들을 살펴보세요.',3:'① 헹구기는 마지막이 맞아요. 그 위 두 줄을 살펴보세요.'}},
+ {lines:['기온 = 33','만약 기온이 20보다 낮으면:','    반팔을 입는다','아니면:','    두꺼운 외투를 입는다'],ans:[1],alt:[2,4],ok:'② 찾았어요! "낮으면"이 아니라 "높으면"이어야 해요. 지금은 33도인데 두꺼운 외투를 입게 돼요. <b>조건 버그</b>예요.',altMsg:'② 그것도 고치는 방법이에요! 반팔과 외투를 서로 바꿔도 돼요. 핵심은 조건과 옷이 거꾸로 짝지어졌다는 거예요.',hint:{0:'② 33도는 오늘 기온이라 문제없어요. 33도면 어느 줄이 실행되는지 따라가 보세요.',3:'② "아니면"은 조건이 틀렸을 때 가는 길이라 문제없어요.'}},
+ {lines:['물 = 0','반복: 물이 10이 될 때까지','    컵을 바라본다'],ans:[2],ok:'③ 찾았어요! 반복 안에 물을 붓는 명령(물 = 물 + 1)이 없어서 물은 영원히 0이에요. 로봇은 끝없이 컵만 바라봐요. 이런 버그를 <b>무한 반복</b>이라고 해요.',hint:{0:'③ 처음에 컵이 비어 있는 건 맞아요.',1:'③ "10이 될 때까지"는 좋은 조건이에요. 그런데 반복 안에서 물이 늘어나나요?'}}
+];
+const bugMsg=$('#bugMsg');
+$$('.bugcode').forEach(box=>{const P=BUGS[Number(box.dataset.puzzle)];
+ P.lines.forEach((ln,i)=>{const b=document.createElement('button');b.type='button';b.textContent=ln;
+  b.addEventListener('click',()=>{
+   if(P.ans.indexOf(i)>=0){b.classList.add('right');bugMsg.className='msg good';bugMsg.innerHTML=P.ok;}
+   else if(P.alt&&P.alt.indexOf(i)>=0){b.classList.add('right');bugMsg.className='msg good';bugMsg.innerHTML=P.altMsg;}
+   else{b.classList.add('wrong');bugMsg.className='msg bad';bugMsg.textContent=P.hint[i]||'이 줄은 괜찮아요. 다른 줄을 살펴보세요.';}
+  });box.appendChild(b);});
+});
+
+/* 8장: 앱 실행 */
+const APPMSG=['👆 앱 아이콘을 눌렀어요. 운영체제가 "이 앱을 켜 달라는구나" 하고 알아채요.','📦 저장장치(창고)에서 앱 프로그램, 곧 0과 1 덩어리를 찾아요.','🗂️ 프로그램을 메모리(책상)로 옮겨서 번호 붙은 서랍마다 넣어요.','🧠 CPU가 메모리에서 명령을 가져오기 → 해석하기 → 실행하기를 수없이 되풀이해요.','📺 계산 결과를 화면 점(픽셀)의 색깔로 바꿔 보여 줘요. 앱이 켜졌어요!'];
+const appFig=$('#appFig'),sts=$$('.st',$('#pipe'));let appI=0;
+function appRender(){sts.forEach((s,i)=>s.classList.toggle('on',i===appI));$('#appMsg').textContent=(appI+1)+'단계: '+APPMSG[appI];}
+appRender();
+setInterval(()=>{if(paused(appFig))return;appI=(appI+1)%APPMSG.length;appRender();},2000);
+
+/* 9장: 퀴즈 */
+const QUIZ=[
+ {q:'1. 컴퓨터가 바로 알아듣는 말은?',o:['한국어','0과 1 (기계어)','파이썬'],a:1,e:'컴퓨터 속 스위치는 켜짐(1)·꺼짐(0)만 알아요. 파이썬도 결국 0과 1로 번역돼요.'},
+ {q:'2. CPU가 명령 하나를 처리하는 순서는?',o:['실행 → 가져오기 → 해석','가져오기 → 해석 → 실행','해석 → 실행 → 가져오기'],a:1,e:'서랍에서 명령을 가져오고, 뜻을 알아내고, 실행해요. 그리고 다음 줄로!'},
+ {q:'3. 1804년 자카르 직조기에서 카드의 구멍은 무엇을 정했나요?',o:['실의 색깔','어떤 실을 들어 올릴지','천의 길이'],a:1,e:'구멍이 있으면 바늘이 통과해 그 실을 들어 올려요. 그래서 무늬가 생겨요.'},
+ {q:'4. 기억장치에 넣어 둔 프로그램을 처음 실행한 전자 컴퓨터는?',o:['맨체스터 베이비 (1948)','에니악 (1945)','스마트폰 (2007)'],a:0,e:'에니악은 전선을 다시 꽂아 프로그램을 바꿨어요. 베이비는 프로그램을 기억장치에 넣고 1948년 6월 21일에 실행했어요.'},
+ {q:'5. 사람이 쓴 코드를 기계어로 바꿔 주는 것은?',o:['모니터','번역 프로그램 (컴파일러·인터프리터)','키보드'],a:1,e:'그레이스 호퍼 팀의 A-0(1952)이 이런 번역 프로그램의 시작으로 꼽혀요.'},
+ {q:'6. 1947년 나방 이야기에서 맞는 것은?',o:['이때 "버그"라는 말이 처음 생겼다','"버그"라는 말은 전부터 있었고, "진짜 벌레가 나온 첫 사례"라는 농담이었다','그레이스 호퍼가 혼자 발견해 직접 적었다'],a:1,e:'에디슨도 1870년대에 고장을 "버그"라고 불렀어요. 박물관은 일지 글씨가 호퍼의 것이 아니라고 설명해요.'}
+];
+const qz=$('#quiz');
+QUIZ.forEach(Q=>{const d=document.createElement('div');d.className='qq';d.innerHTML='<b>'+Q.q+'</b><div class="opts"></div><div class="fb" aria-live="polite"></div>';
+ const opts=$('.opts',d),fb=$('.fb',d);
+ Q.o.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{
+  $$('button',opts).forEach(x=>x.classList.remove('ok','no'));
+  if(i===Q.a){b.classList.add('ok');fb.innerHTML='⭕ 정답! '+Q.e;}else{b.classList.add('no');fb.textContent='❌ 다시 생각해 보세요.';}
+ });opts.appendChild(b);});
+ qz.appendChild(d);});
+})();
+</script>
+</body>
+</html>

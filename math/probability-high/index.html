@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수포자를 위한 확률과 통계 — 그림·만화·실험</title>
+<style>
+:root{--bg:#fffaf0;--ink:#2b2b2b;--blue:#3b82f6;--red:#ef4444;--green:#16a34a;--yel:#facc15;--card:#fff;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:17px}
+header{background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff;padding:36px 20px;text-align:center}
+header h1{margin:0;font-size:2rem}
+nav{position:sticky;top:0;background:#fff;border-bottom:2px solid #eee;z-index:10;overflow-x:auto;white-space:nowrap;padding:8px}
+nav a{display:inline-block;margin:0 4px;padding:6px 12px;border-radius:20px;background:#f1f5f9;color:#334155;text-decoration:none;font-size:.9rem}
+nav a:hover{background:#e0e7ff}
+main{max-width:920px;margin:auto;padding:16px}
+section{background:var(--card);border-radius:18px;padding:22px;margin:22px 0;box-shadow:0 3px 12px rgba(0,0,0,.07)}
+h2{margin-top:0;border-left:8px solid #6366f1;padding-left:12px}
+h3{color:#4338ca}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid #ddd;padding:7px;text-align:center}
+th{background:#eef2ff}
+.tip{background:#fef9c3;border-radius:12px;padding:12px 16px;margin:12px 0}
+.warn{background:#fee2e2;border-radius:12px;padding:12px 16px;margin:12px 0}
+.ok{background:#dcfce7;border-radius:12px;padding:12px 16px;margin:12px 0}
+/* 만화 */
+.comic{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.panel{border:3px solid #222;border-radius:6px;background:#fff;padding:8px;position:relative;min-height:190px}
+.panel .no{position:absolute;top:4px;left:6px;font-size:.75rem;font-weight:bold;color:#888}
+.panel svg{width:100%;height:120px;display:block}
+.bubble{background:#fff;border:2px solid #222;border-radius:14px;padding:5px 9px;font-size:.88rem;margin-top:4px;position:relative}
+.bubble.think{border-style:dashed}
+.narr{background:#fde68a;border:2px solid #222;font-size:.85rem;padding:4px 8px;margin-bottom:4px}
+/* 실험 */
+.lab{background:#f0f9ff;border:2px dashed #3b82f6;border-radius:14px;padding:16px;margin:14px 0}
+button{font-family:inherit;font-size:1rem;border:none;border-radius:10px;padding:9px 16px;margin:4px;cursor:pointer;background:#3b82f6;color:#fff;font-weight:bold}
+button.gray{background:#64748b}button.pink{background:#ec4899}button.green{background:#16a34a}
+button:active{transform:scale(.96)}
+canvas{width:100%;background:#fff;border-radius:10px;border:1px solid #cbd5e1;display:block}
+.coin{width:90px;height:90px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:bold;background:radial-gradient(circle at 30% 30%,#fde68a,#d97706);border:4px solid #92400e;color:#78350f;transition:transform .5s}
+.coin.flip{transform:rotateY(720deg)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}
+.stat{background:#fff;border-radius:10px;padding:6px 14px;border:1px solid #cbd5e1;text-align:center}
+.stat b{display:block;font-size:1.3rem;color:#4338ca}
+input[type=range]{width:100%}
+label{font-weight:bold}
+.quiz{background:#faf5ff;border-radius:12px;padding:12px;margin:10px 0}
+.quiz button{background:#a855f7}
+.res{font-weight:bold;margin-top:6px}
+.small{font-size:.85rem;color:#64748b}
+pre{background:#f8fafc;padding:10px;border-radius:8px;overflow-x:auto;font-size:.9rem}
+footer{text-align:center;padding:30px;color:#64748b;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+<h1>🎲 수포자를 위한 확률과 통계 📊</h1>
+<p>그림 · 만화 · 직접 눌러 보는 실험으로 고등학교 과정까지 한 번에!</p>
+</header>
+<nav>
+<a href="#s0">0. 시작 이야기</a><a href="#s1">1. 경우의 수</a><a href="#s2">2. 확률</a><a href="#lab1">🧪 동전 실험</a><a href="#s3">3. 통계</a><a href="#lab2">🧪 종 모양 만들기</a><a href="#s4">4. 공장·실험 통계</a><a href="#lab3">🧪 관리도</a><a href="#s5">5. 어디에 쓰일까</a><a href="#s6">6. 퀴즈</a>
+</nav>
+<main>
+
+<section>
+<h2>한 줄 요약</h2>
+<p><b>확률</b>은 <u>아직 안 일어난 일</u>이 일어날 가능성을 숫자로 나타내요. <b>통계</b>는 <u>이미 모은 자료</u>에서 규칙을 찾아요.</p>
+<p>둘은 짝꿍이에요. 통계로 지금까지의 모습을 보고, 확률로 앞으로를 짐작해요.</p>
+</section>
+
+<!-- 0 -->
+<section id="s0">
+<h2>0. 처음에 어떻게 생겼을까?</h2>
+<h3>📖 만화: 중간에 멈춘 내기 (1654년, 프랑스)</h3>
+<div class="comic">
+ <div class="panel"><span class="no">1</span><div class="narr">먼저 3판 이기면 돈을 다 갖기로 했어요.</div>
+  <svg viewBox="0 0 200 120"><circle cx="50" cy="45" r="22" fill="#fcd34d" stroke="#222" stroke-width="2"/><circle cx="43" cy="42" r="3"/><circle cx="57" cy="42" r="3"/><path d="M42 54 q8 7 16 0" stroke="#222" fill="none" stroke-width="2"/><rect x="30" y="68" width="40" height="45" rx="10" fill="#3b82f6"/><text x="44" y="98" fill="#fff" font-size="16" font-weight="bold">A</text>
+  <circle cx="150" cy="45" r="22" fill="#fcd34d" stroke="#222" stroke-width="2"/><circle cx="143" cy="42" r="3"/><circle cx="157" cy="42" r="3"/><path d="M142 56 q8 -5 16 0" stroke="#222" fill="none" stroke-width="2"/><rect x="130" y="68" width="40" height="45" rx="10" fill="#ef4444"/><text x="144" y="98" fill="#fff" font-size="16" font-weight="bold">B</text>
+  <text x="85" y="60" font-size="26">💰</text></svg>
+  <div class="bubble">A: 2승! &nbsp; B: 난 1승...</div></div>
+ <div class="panel"><span class="no">2</span><div class="narr">그런데 갑자기 그만둬야 했어요!</div>
+  <svg viewBox="0 0 200 120"><text x="70" y="70" font-size="50">⏰</text><text x="20" y="110" font-size="14" fill="#ef4444" font-weight="bold">"돈을 어떻게 나누지?!"</text></svg>
+  <div class="bubble">B: 반반 나눠! &nbsp; A: 내가 더 이겼잖아!</div></div>
+ <div class="panel"><span class="no">3</span><div class="narr">수학자 파스칼과 페르마가 편지를 주고받아요.</div>
+  <svg viewBox="0 0 200 120"><text x="20" y="75" font-size="44">🧔</text><text x="80" y="65" font-size="30">✉️</text><text x="135" y="75" font-size="44">👨‍🦱</text></svg>
+  <div class="bubble think">"남은 판을 했다고 <b>상상</b>해 보자!"</div></div>
+ <div class="panel"><span class="no">4</span><div class="narr">상상한 나뭇가지 그림</div>
+  <svg viewBox="0 0 200 120" font-size="11"><line x1="15" y1="60" x2="70" y2="25" stroke="#222"/><line x1="15" y1="60" x2="70" y2="90" stroke="#222"/><text x="72" y="28" fill="#3b82f6">A승 → A우승 ½</text><text x="72" y="93">B승 → 2:2</text><line x1="125" y1="90" x2="150" y2="75" stroke="#222"/><line x1="125" y1="90" x2="150" y2="108" stroke="#222"/><text x="152" y="78" fill="#3b82f6">A ¼</text><text x="152" y="112" fill="#ef4444">B ¼</text></svg>
+  <div class="bubble">A 우승 = ½+¼ = <b>¾</b>, B = <b>¼</b> → <b>3 : 1로 나눠요!</b></div></div>
+</div>
+<div class="tip">💡 이렇게 "아직 안 일어난 일을 숫자로 계산하는 방법", 곧 <b>확률</b>이 생겼어요.</div>
+<h3>📊 통계는 "나라의 장부"에서 시작됐어요</h3>
+<p>옛날 나라들은 세금과 군인 때문에 사람 수, 땅, 곡식을 세었어요. 그래서 통계(statistics)에는 나라(state)라는 말이 들어 있어요. 1662년 영국의 존 그랜트는 런던의 사망 기록을 정리하다가 "남자아이가 조금 더 많이 태어난다"는 규칙을 찾았어요.</p>
+<h3>🗺️ 언제 무엇을 배울까?</h3>
+<table><tr><th>단계</th><th>배우는 것</th><th>한마디로</th></tr>
+<tr><td>초등</td><td>평균, 그래프, 가능성</td><td>대충 얼마나?</td></tr>
+<tr><td>중1</td><td>도수분포표, 히스토그램, 상대도수</td><td>자료 정리</td></tr>
+<tr><td>중2</td><td>경우의 수, 확률 기초</td><td>세고 나누기</td></tr>
+<tr><td>중3</td><td>중앙값, 최빈값, 분산, 표준편차, 산점도</td><td>얼마나 흩어졌나</td></tr>
+<tr><td><b>고등</b></td><td>① 경우의 수 → ② 확률 → ③ 통계</td><td>아래에서 자세히!</td></tr></table>
+</section>
+
+<!-- 1 -->
+<section id="s1">
+<h2>1단계. 경우의 수: 빠짐없이, 겹치지 않게 세기</h2>
+<h3>① 곱의 법칙: 옷 입기</h3>
+<svg viewBox="0 0 520 160" style="width:100%;max-width:520px">
+ <g font-size="22"><text x="10" y="35">👕</text><text x="10" y="90">👕</text><text x="10" y="145">👕</text></g>
+ <rect x="0" y="12" width="8" height="30" fill="#ef4444"/><rect x="0" y="67" width="8" height="30" fill="#3b82f6"/><rect x="0" y="122" width="8" height="30" fill="#facc15"/>
+ <g stroke="#94a3b8"><line x1="45" y1="28" x2="150" y2="18"/><line x1="45" y1="28" x2="150" y2="40"/><line x1="45" y1="83" x2="150" y2="73"/><line x1="45" y1="83" x2="150" y2="95"/><line x1="45" y1="138" x2="150" y2="128"/><line x1="45" y1="138" x2="150" y2="150"/></g>
+ <g font-size="13"><text x="155" y="22">👖 청바지</text><text x="155" y="44">👖 검정바지</text><text x="155" y="77">👖 청바지</text><text x="155" y="99">👖 검정바지</text><text x="155" y="132">👖 청바지</text><text x="155" y="154">👖 검정바지</text></g>
+ <text x="290" y="90" font-size="22" font-weight="bold" fill="#4338ca">3 × 2 = 6가지</text>
+</svg>
+<p>"이것 <b>그리고</b> 저것" → <b>곱하기</b>, "이것 <b>또는</b> 저것" → <b>더하기</b></p>
+<h3>② 순열(줄 세우기) vs 조합(뽑기만)</h3>
+<div class="comic">
+ <div class="panel"><span class="no">1</span><div class="narr">줄 세우기 (순열)</div>
+ <svg viewBox="0 0 200 120"><text x="20" y="60" font-size="34">🧒👧👦</text><text x="20" y="100" font-size="13">1등석 3명 × 2등석 2명 × 1명</text></svg>
+ <div class="bubble">3 × 2 × 1 = <b>6가지</b> (3!)</div></div>
+ <div class="panel"><span class="no">2</span><div class="narr">대표 2명 뽑기 (조합)</div>
+ <svg viewBox="0 0 200 120" font-size="15"><text x="15" y="35">(가,나) = (나,가)</text><text x="15" y="65">(가,다) = (다,가)</text><text x="15" y="95">(나,다) = (다,나)</text></svg>
+ <div class="bubble">순서 상관없으니 겹친 걸 빼면 <b>3가지</b></div></div>
+ <div class="panel"><span class="no">3</span><div class="narr">핵심!</div>
+ <svg viewBox="0 0 200 120"><text x="70" y="75" font-size="50">🔑</text></svg>
+ <div class="bubble">순서가 <b>중요</b>하면 순열,<br><b>상관없으면</b> 조합!</div></div>
+</div>
+<h3>③ 그 밖의 세기</h3>
+<table><tr><th>이름</th><th>예시</th><th>답</th></tr>
+<tr><td>중복순열</td><td>숫자 4자리 비밀번호</td><td>10⁴ = 10,000</td></tr>
+<tr><td>같은 것이 있는 순열</td><td>A, A, B 줄 세우기</td><td>AAB, ABA, BAA = 3</td></tr>
+<tr><td>중복조합</td><td>사탕 3종류 중 2개</td><td>AA BB CC AB AC BC = 6</td></tr></table>
+<h3>④ 파스칼의 삼각형 (이항정리) — 눌러서 줄을 늘려 보세요</h3>
+<div class="lab"><button onclick="pascalRows=Math.min(pascalRows+1,12);drawPascal()">한 줄 더 ➕</button><button class="gray" onclick="pascalRows=3;drawPascal()">처음으로</button>
+<pre id="pascal" style="text-align:center;font-size:1rem"></pre>
+<p class="small">위의 두 수를 더하면 아래 수! n번째 줄은 (a+b)ⁿ을 풀었을 때 앞에 붙는 숫자예요.</p></div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+<h2>2단계. 확률: 가능성을 숫자로</h2>
+<div class="ok"><b>확률 = 원하는 경우의 수 ÷ 모든 경우의 수</b><br><span class="small">(모든 경우가 똑같이 일어나기 쉬울 때만)</span></div>
+<p>주사위 짝수 = (2,4,6) 3가지 ÷ 6가지 = <b>½</b>. 확률은 늘 <b>0(절대 안 일어남) ~ 1(반드시 일어남)</b> 사이예요.</p>
+<svg viewBox="0 0 600 70" style="width:100%"><defs><linearGradient id="g1"><stop offset="0" stop-color="#94a3b8"/><stop offset="1" stop-color="#16a34a"/></linearGradient></defs><rect x="20" y="20" width="560" height="16" rx="8" fill="url(#g1)"/><g font-size="13"><text x="10" y="60">0 해가 서쪽에서 뜸</text><text x="250" y="60">½ 동전 앞면</text><text x="470" y="60">1 내일 해가 뜸</text></g></svg>
+
+<h3>③ "적어도 하나"는 거꾸로! (여사건)</h3>
+<p>동전 3번 중 적어도 한 번 앞면 = 1 − (모두 뒷면 ⅛) = <b>⅞</b></p>
+<h3>④ "또는"은 겹친 부분을 한 번 빼기</h3>
+<svg viewBox="0 0 360 170" style="width:100%;max-width:360px"><circle cx="130" cy="85" r="75" fill="#3b82f6" fill-opacity=".25" stroke="#3b82f6"/><circle cx="230" cy="85" r="65" fill="#ef4444" fill-opacity=".25" stroke="#ef4444"/><g font-size="15"><text x="75" y="80">2 4 8 10</text><text x="190" y="90" font-weight="bold">6</text><text x="250" y="80">3 9</text><text x="90" y="160" fill="#3b82f6">짝수 5장</text><text x="225" y="160" fill="#ef4444">3의 배수 3장</text></g></svg>
+<p>5 + 3 − 1(6을 두 번 셈) = 7 → <b>7/10</b></p>
+<h3>⑤ 조건부확률: 보는 범위를 좁히기</h3>
+<table><tr><th></th><th>안경 씀</th><th>안 씀</th><th>합</th></tr><tr><td>남</td><td>5</td><td>10</td><td>15</td></tr><tr><td>여</td><td style="background:#fde68a"><b>7</b></td><td>8</td><td>15</td></tr><tr><td>합</td><td style="background:#fde68a"><b>12</b></td><td>18</td><td>30</td></tr></table>
+<p>"안경 쓴 학생 중 여학생일 확률" → 전체를 <b>안경 쓴 12명</b>으로 좁혀서 <b>7/12</b></p>
+<h3>⑥ 연달아 일어날 확률은 곱하기 &nbsp; ⑦ 독립</h3>
+<div class="comic">
+ <div class="panel"><span class="no">1</span><div class="narr">빨강 3, 파랑 2 (다시 안 넣기)</div>
+ <svg viewBox="0 0 200 120"><circle cx="40" cy="60" r="14" fill="#ef4444"/><circle cx="72" cy="60" r="14" fill="#ef4444"/><circle cx="104" cy="60" r="14" fill="#ef4444"/><circle cx="136" cy="60" r="14" fill="#3b82f6"/><circle cx="168" cy="60" r="14" fill="#3b82f6"/></svg>
+ <div class="bubble">첫 번째 빨강: <b>3/5</b></div></div>
+ <div class="panel"><span class="no">2</span><div class="narr">하나 꺼냈더니…</div>
+ <svg viewBox="0 0 200 120"><circle cx="40" cy="60" r="14" fill="#ef4444" opacity=".2" stroke-dasharray="3" stroke="#222"/><circle cx="72" cy="60" r="14" fill="#ef4444"/><circle cx="104" cy="60" r="14" fill="#ef4444"/><circle cx="136" cy="60" r="14" fill="#3b82f6"/><circle cx="168" cy="60" r="14" fill="#3b82f6"/></svg>
+ <div class="bubble">두 번째 빨강: <b>2/4</b> → 3/5 × 2/4 = <b>3/10</b></div></div>
+ <div class="panel"><span class="no">3</span><div class="narr">그런데 동전은?</div>
+ <svg viewBox="0 0 200 120"><text x="20" y="70" font-size="38">🪙🪙🪙🪙🪙</text><text x="40" y="105" font-size="13">앞 앞 앞 앞 앞 …다음은?</text></svg>
+ <div class="bubble think">동전: "난 기억 못 해. 여전히 <b>½</b>야." → <b>독립</b></div></div>
+</div>
+<h3>⑧ 독립시행: 동전 3번 중 정확히 2번 앞면</h3>
+<p>(앞앞뒤)(앞뒤앞)(뒤앞앞) 3가지 × 각각 ⅛ = <b>3/8</b></p>
+
+<div class="lab" id="lab1">
+<h3>🧪 실험 1. 동전을 던져 보자! (큰 수의 법칙)</h3>
+<p>처음엔 앞면 비율이 들쭉날쭉해요. 많이 던질수록 <b>½(50%)</b>에 다가가는지 확인해 보세요.</p>
+<div class="coin" id="coin">?</div>
+<div style="text-align:center"><button onclick="flip(1)">1번 던지기</button><button onclick="flip(10)">10번</button><button onclick="flip(100)">100번</button><button class="pink" onclick="flip(1000)">1000번</button><button class="gray" onclick="resetCoin()">다시</button></div>
+<div class="stats"><div class="stat">던진 횟수<b id="cN">0</b></div><div class="stat">앞면<b id="cH">0</b></div><div class="stat">뒷면<b id="cT">0</b></div><div class="stat">앞면 비율<b id="cR">-</b></div></div>
+<canvas id="coinChart" width="800" height="260"></canvas>
+<p class="small">파란 선 = 지금까지 앞면 비율, 빨간 점선 = 50%. 컴퓨터가 무작위로 만든 결과예요(실제 동전 측정값 아님).</p>
+</div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+<h2>3단계. 통계: 자료로 짐작하기</h2>
+<h3>① 평균만 보면 속아요 (분산, 표준편차)</h3>
+<svg viewBox="0 0 600 140" style="width:100%">
+ <text x="5" y="40" font-size="14">A모둠</text><line x1="70" y1="35" x2="590" y2="35" stroke="#ccc"/><circle cx="330" cy="35" r="10" fill="#3b82f6"/><text x="342" y="25" font-size="12">50,50,50 (겹침)</text>
+ <text x="5" y="100" font-size="14">B모둠</text><line x1="70" y1="95" x2="590" y2="95" stroke="#ccc"/><circle cx="80" cy="95" r="10" fill="#ef4444"/><circle cx="330" cy="95" r="10" fill="#ef4444"/><circle cx="580" cy="95" r="10" fill="#ef4444"/>
+ <line x1="330" y1="10" x2="330" y2="125" stroke="#16a34a" stroke-dasharray="4"/><text x="300" y="138" font-size="12" fill="#16a34a">평균 50 (똑같음!)</text></svg>
+<p>평균은 같아도 B는 많이 흩어졌어요. 그래서 <b>표준편차</b>(평균에서 보통 떨어진 거리)가 필요해요. A는 0, B는 약 41.</p>
+<h3>② 확률분포와 ③ 기댓값</h3>
+<table><tr><th>동전 2번 앞면 개수 X</th><td>0</td><td>1</td><td>2</td></tr><tr><th>확률</th><td>¼</td><td>½</td><td>¼</td></tr></table>
+<p>기댓값 = 0×¼ + 1×½ + 2×¼ = <b>1</b></p>
+<div class="comic">
+ <div class="panel"><span class="no">1</span><div class="narr">복권 1,000원, 1/1000 확률로 50만 원</div><svg viewBox="0 0 200 120"><text x="60" y="80" font-size="50">🎟️</text></svg><div class="bubble">"이번엔 꼭 될 거야!"</div></div>
+ <div class="panel"><span class="no">2</span><div class="narr">기댓값 계산</div><svg viewBox="0 0 200 120" font-size="15"><text x="10" y="50">500,000 × 1/1000</text><text x="10" y="85" font-weight="bold" fill="#ef4444">= 500원</text></svg><div class="bubble think">1,000원 내고 평균 500원만 돌려받네…</div></div>
+ <div class="panel"><span class="no">3</span><div class="narr">결론</div><svg viewBox="0 0 200 120"><text x="70" y="80" font-size="50">🤔</text></svg><div class="bubble">오래 살수록 <b>손해</b>! 기댓값이 알려 줘요.</div></div>
+</div>
+<h3>④ 이항분포: 자유투 성공률 80%, 10번</h3>
+<p>평균 = n×p = 10×0.8 = <b>8번</b>, 분산 = n×p×(1−p) = 1.6</p>
+<h3>⑤ 정규분포 (종 모양) ⭐</h3>
+<canvas id="normal" width="800" height="260"></canvas>
+<p>평균 근처가 가장 많고, 양 끝은 드물어요. <b>±1 표준편차 안 약 68%</b>, <b>±2 안 약 95%</b>, ±3 안 약 99.7%. 그래프 아래 넓이가 곧 확률이에요.</p>
+<h3>💡 표준화: 다른 시험끼리 비교</h3>
+<table><tr><th></th><th>점수</th><th>평균</th><th>표준편차</th><th>Z</th></tr><tr><td>국어</td><td>80</td><td>70</td><td>5</td><td><b>2</b></td></tr><tr><td>수학</td><td>80</td><td>60</td><td>20</td><td>1</td></tr></table>
+<p>같은 80점이지만 국어를 더 잘 본 거예요. Z = (점수 − 평균) ÷ 표준편차</p>
+
+<div class="lab" id="lab2">
+<h3>🧪 실험 2. 공을 떨어뜨려 종 모양 그래프를 만들자 (갈톤 보드)</h3>
+<p>공이 못에 부딪힐 때마다 <b>왼쪽 ½, 오른쪽 ½</b>로 튕겨요. 오른쪽으로 몇 번 갔는지에 따라 칸이 정해져요(이항분포). 공이 많이 쌓이면 <b>종 모양</b>이 나타나요!</p>
+<div style="text-align:center"><button onclick="drop(1)">공 1개</button><button onclick="drop(20)">공 20개</button><button class="pink" onclick="drop(200)">공 200개</button><button class="green" id="pauseBtn" onclick="togglePause()">⏸ 멈춤</button><button class="gray" onclick="resetGalton()">다시</button></div>
+<label>못의 줄 수: <span id="rowsV">10</span></label><input type="range" id="rows" min="4" max="14" value="10" oninput="setRows(this.value)">
+<canvas id="galton" width="800" height="520"></canvas>
+<div class="stats"><div class="stat">떨어진 공<b id="gN">0</b></div><div class="stat">가운데 근처 비율<b id="gMid">-</b></div></div>
+<p class="small">빨간 곡선 = 이론상 정규분포 모양. 컴퓨터 무작위 시뮬레이션이에요(실제 측정값 아님).</p>
+</div>
+
+<h3>⑥ 모집단·표본·추정: 국 간보기 🍲</h3>
+<div class="comic">
+ <div class="panel"><span class="no">1</span><div class="narr">국 한 냄비 = 모집단</div><svg viewBox="0 0 200 120"><text x="60" y="85" font-size="56">🍲</text></svg><div class="bubble">다 먹어 볼 순 없어…</div></div>
+ <div class="panel"><span class="no">2</span><div class="narr">한 숟가락 = 표본</div><svg viewBox="0 0 200 120"><text x="70" y="85" font-size="56">🥄</text></svg><div class="bubble">잘 젓고 한 숟가락! 음, 짜다!</div></div>
+ <div class="panel"><span class="no">3</span><div class="narr">⚠️ 비유의 한계</div><svg viewBox="0 0 200 120"><text x="70" y="85" font-size="56">🎯</text></svg><div class="bubble">실제 조사는 <b>골고루 무작위로</b> 뽑아야 해요(임의추출).</div></div>
+</div>
+<p><b>신뢰구간 예:</b> 100명 평균 키 170cm, 표준편차 10 → 170 ± 1.96×(10÷√100) = <b>168.04 ~ 171.96cm</b> (신뢰도 95%)</p>
+<p class="small">"95%" = 같은 방법으로 100번 조사하면 약 95번은 구간 안에 진짜 평균이 들어간다는 뜻.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+<h2>4. 공장(품질)과 실험에서 쓰는 통계</h2>
+<table><tr><th>언제</th><th>무슨 일</th><th>생긴 방법</th></tr>
+<tr><td>1908 기네스 맥주</td><td>고셋이 보리 몇 자루로 판단, "Student"로 발표</td><td>t검정</td></tr>
+<tr><td>1920년대 영국 농장</td><td>피셔의 비료 실험</td><td>실험계획법, 분산분석</td></tr>
+<tr><td>1924 벨 연구소</td><td>슈하트가 들쭉날쭉한 부품 문제 해결</td><td>관리도</td></tr>
+<tr><td>1950년대 일본</td><td>데밍의 품질 교육</td><td>QC 7가지 도구, 다구치</td></tr>
+<tr><td>1980년대 모토로라</td><td>불량 백만 개 중 3.4개 목표</td><td>6시그마</td></tr></table>
+
+<h3>🏭 품질 분야</h3>
+<table><tr><th>도구</th><th>하는 일</th></tr>
+<tr><td>체크시트</td><td>불량을 표에 표시해 기록</td></tr><tr><td>히스토그램</td><td>측정값 퍼짐을 막대로 봄</td></tr><tr><td>파레토도</td><td>불량 원인을 많은 순으로 (80:20)</td></tr><tr><td>특성요인도</td><td>원인을 생선뼈처럼 정리</td></tr><tr><td>산점도</td><td>두 값이 함께 움직이나</td></tr><tr><td>층별</td><td>기계별·조별로 나눠 봄</td></tr><tr><td><b>관리도</b></td><td>공정이 평소와 다른지 감시</td></tr></table>
+<ul>
+<li><b>공정능력지수 Cp/Cpk</b>: 규격 폭 ÷ (6×표준편차). 1.33 이상이면 보통 괜찮다고 봐요. Cpk는 가운데에서 치우친 정도까지 따져요.</li>
+<li><b>샘플링 검사</b>: 200개 뽑아 불량 3개 이하면 합격 (이항분포 사용)</li>
+<li><b>Gage R&R</b>: 저울(측정기)부터 믿을 만한지 확인</li>
+<li><b>신뢰성 분석</b>: 가속수명시험, 와이블 분포로 고장 시기 예측</li>
+<li><b>6시그마</b>: 정의 → 측정 → 분석 → 개선 → 관리 (DMAIC)</li>
+</ul>
+
+<div class="lab" id="lab3">
+<h3>🧪 실험 3. 관리도: 공장의 체온계</h3>
+<p>과자 봉지 무게(평균 100g, 표준편차 1g)를 계속 재요. <b>"기계 이상 발생"</b>을 누르면 평균이 슬쩍 바뀌어요. 점이 선 밖으로 나가거나 한쪽에 7개 연속으로 찍히면 경고가 떠요!</p>
+<div style="text-align:center"><button onclick="ccRun()" id="ccBtn">▶ 측정 시작</button><button class="pink" onclick="ccShift=1.5">⚠ 기계 이상 발생</button><button class="green" onclick="ccShift=0">🔧 기계 수리</button><button class="gray" onclick="ccReset()">다시</button></div>
+<canvas id="cc" width="800" height="280"></canvas>
+<div id="ccMsg" class="ok">정상 운전 중이에요.</div>
+<p class="small">무작위 시뮬레이션이에요(실제 공장 측정값 아님). 정상이어도 아주 드물게(약 0.27%) 선 밖 점이 나올 수 있어요.</p>
+</div>
+
+<h3>🔬 실험 분야</h3>
+<div class="comic">
+ <div class="panel"><span class="no">1</span><div class="narr">🍵 홍차 맛보기 (피셔)</div><svg viewBox="0 0 200 120"><text x="10" y="75" font-size="34">☕☕☕☕</text><text x="10" y="110" font-size="34">☕☕☕☕</text></svg><div class="bubble">부인: "우유를 먼저 넣었는지 맛으로 알아요!"</div></div>
+ <div class="panel"><span class="no">2</span><div class="narr">찍어서 다 맞힐 확률은?</div><svg viewBox="0 0 200 120" font-size="16"><text x="10" y="50">8잔 중 4잔 고르기</text><text x="10" y="85" font-weight="bold" fill="#ef4444">1/70 ≈ 1.4%</text></svg><div class="bubble think">피셔: 너무 드문 일이네…</div></div>
+ <div class="panel"><span class="no">3</span><div class="narr">결론 (가설검정)</div><svg viewBox="0 0 200 120"><text x="70" y="85" font-size="56">✅</text></svg><div class="bubble">다 맞히면 "그냥 찍은 게 아니다!" (p값이 5%보다 작음)</div></div>
+</div>
+<table><tr><th>상황</th><th>방법</th></tr>
+<tr><td>두 그룹 평균 비교</td><td>t검정</td></tr><tr><td>전·후 비교</td><td>대응표본 t검정</td></tr><tr><td>세 그룹 이상</td><td>분산분석(ANOVA)</td></tr><tr><td>비율·개수 비교</td><td>카이제곱 검정</td></tr><tr><td>얼마나 바꾸면 얼마나 변하나</td><td>회귀분석</td></tr><tr><td>최적 조건을 적은 실험으로</td><td>실험계획법(요인배치, 다구치, 반응표면법)</td></tr><tr><td>웹 화면 A vs B</td><td>A/B 테스트</td></tr></table>
+<div class="warn">⚠️ 함께 움직인다고 원인은 아니에요. 아이스크림 판매와 물놀이 사고는 같이 늘지만, 진짜 원인은 <b>더운 날씨</b>예요.</div>
+<p><b>실험계획법</b>: 온도·시간·반죽 3가지를 각각 2단계로 → 2×2×2 = <b>8번</b>만 실험해도 각 효과와 서로 얽힌 효과(교호작용)를 알 수 있어요. 피셔의 3원칙 = <b>랜덤화 · 반복 · 블록화</b>.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+<h2>5. 어디에 쓰일까? 🌍</h2>
+<table><tr><th>분야</th><th>이렇게 써요</th><th>개념</th></tr>
+<tr><td>☔ 일기예보</td><td>비 올 확률 70%</td><td>통계적 확률</td></tr>
+<tr><td>🗳️ 여론조사</td><td>1,000명으로 전체 짐작</td><td>표본, 신뢰구간</td></tr>
+<tr><td>🏥 병원</td><td>검사 양성일 때 진짜 병일 확률</td><td>조건부확률</td></tr>
+<tr><td>🛡️ 보험</td><td>보험료 계산</td><td>기댓값</td></tr>
+<tr><td>🎮 게임 뽑기</td><td>평균 몇 번 해야 나오나</td><td>확률, 기댓값</td></tr>
+<tr><td>📧 스팸 필터</td><td>이 단어가 있으면 스팸일 확률</td><td>조건부확률</td></tr>
+<tr><td>🤖 AI 챗봇</td><td>다음 말을 확률로 고름</td><td>확률분포</td></tr>
+<tr><td>🏭 공장</td><td>관리도, 샘플링 검사</td><td>정규분포, 이항분포</td></tr>
+<tr><td>📝 수능</td><td>표준점수, 백분위</td><td>표준화</td></tr></table>
+<h3>💪 수포자 비법: 문제 속 단어 번역기</h3>
+<table><tr><th>이 말이 나오면</th><th>이렇게!</th></tr>
+<tr><td>순서대로, 줄 세우기, 자리</td><td>순열</td></tr><tr><td>뽑기, 고르기, 대표</td><td>조합</td></tr><tr><td>적어도 하나</td><td>1 − (하나도 없을 확률)</td></tr><tr><td>~일 때</td><td>조건부확률(범위 좁히기)</td></tr><tr><td>n번 중 k번</td><td>이항분포</td></tr><tr><td>평균적으로</td><td>기댓값</td></tr></table>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+<h2>6. 쉬운 퀴즈 ✏️</h2>
+<div id="quizBox"></div>
+<p id="score" class="res"></p>
+</section>
+</main>
+<footer>수포자를 위한 확률과 통계 · 실험은 컴퓨터 무작위 시뮬레이션이에요.</footer>
+
+<script>
+// ===== 파스칼 =====
+let pascalRows=3;
+function drawPascal(){let rows=[[1]];for(let i=1;i<=pascalRows;i++){const p=rows[i-1],r=[1];for(let j=1;j<i;j++)r.push(p[j-1]+p[j]);r.push(1);rows.push(r);}
+document.getElementById('pascal').textContent=rows.map((r,i)=>'n='+i+':  '+r.join('   ')).join('\n');}
+drawPascal();
+
+// ===== 동전 =====
+let cH=0,cT=0,hist=[];
+function flip(k){let last='';for(let i=0;i<k;i++){if(Math.random()<.5){cH++;last='앞';}else{cT++;last='뒤';}hist.push(cH/(cH+cT));}
+const c=document.getElementById('coin');c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');c.textContent=last;updCoin();}
+function resetCoin(){cH=cT=0;hist=[];document.getElementById('coin').textContent='?';updCoin();}
+function updCoin(){const n=cH+cT;cN.textContent=n;document.getElementById('cH').textContent=cH;document.getElementById('cT').textContent=cT;cR.textContent=n?(cH/n*100).toFixed(1)+'%':'-';
+const cv=document.getElementById('coinChart'),g=cv.getContext('2d'),W=cv.width,H=cv.height,L=50,B=30;g.clearRect(0,0,W,H);
+g.fillStyle='#334155';g.font='14px sans-serif';['100%','50%','0%'].forEach((t,i)=>g.fillText(t,5,15+i*(H-B-10)/2+5));
+g.strokeStyle='#ef4444';g.setLineDash([6,5]);g.beginPath();g.moveTo(L,10+(H-B-10)/2);g.lineTo(W-10,10+(H-B-10)/2);g.stroke();g.setLineDash([]);
+if(n){g.fillText('던진 횟수: '+n,W-150,H-8);g.strokeStyle='#3b82f6';g.lineWidth=2;g.beginPath();
+for(let i=0;i<n;i++){const x=L+(W-L-10)*(n===1?0:i/(n-1)),y=10+(1-hist[i])*(H-B-10);i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();g.lineWidth=1;}}
+updCoin();
+
+// ===== 정규분포 그림 =====
+(function(){const cv=document.getElementById('normal'),g=cv.getContext('2d'),W=cv.width,H=cv.height,f=x=>Math.exp(-x*x/2);
+const X=x=>W/2+x*(W/8),Y=y=>H-40-y*(H-70);
+[[3,'#dbeafe'],[2,'#93c5fd'],[1,'#3b82f6']].forEach(([s,c])=>{g.fillStyle=c;g.beginPath();g.moveTo(X(-s),Y(0));for(let x=-s;x<=s;x+=.02)g.lineTo(X(x),Y(f(x)));g.lineTo(X(s),Y(0));g.fill();});
+g.strokeStyle='#1e293b';g.lineWidth=2;g.beginPath();for(let x=-4;x<=4;x+=.02){x===-4?g.moveTo(X(x),Y(f(x))):g.lineTo(X(x),Y(f(x)));}g.stroke();
+g.fillStyle='#1e293b';g.font='15px sans-serif';g.textAlign='center';['-3σ','-2σ','-1σ','평균','+1σ','+2σ','+3σ'].forEach((t,i)=>g.fillText(t,X(i-3),H-18));
+g.fillStyle='#fff';g.font='bold 18px sans-serif';g.fillText('68%',X(0),Y(.45));g.fillStyle='#1e3a8a';g.font='14px sans-serif';g.fillText('95%까지',X(1.5),Y(.1));g.fillText('99.7%',X(2.5),Y(.06));})();
+
+// ===== 갈톤 보드 =====
+let gRows=10,bins=[],balls=[],queue=0,paused=false,gTotal=0;
+const gc=document.getElementById('galton'),gg=gc.getContext('2d');
+function setRows(v){gRows=+v;rowsV.textContent=v;resetGalton();}
+function resetGalton(){bins=new Array(gRows+1).fill(0);balls=[];queue=0;gTotal=0;updG();}
+function drop(k){queue+=k;}
+function togglePause(){paused=!paused;pauseBtn.textContent=paused?'▶ 다시 움직이기':'⏸ 멈춤';}
+function geo(){const W=gc.width,top=30,boardH=250,dx=Math.min(50,(W-80)/(gRows+1)),dy=boardH/gRows;return{W,top,dx,dy,cx:W/2,binTop:top+boardH+20};}
+function newBall(){const path=[];for(let i=0;i<gRows;i++)path.push(Math.random()<.5?1:0);return{path,t:0};}
+function ballPos(b,G){const step=Math.floor(b.t),fr=b.t-step;let k=0;for(let i=0;i<Math.min(step,gRows);i++)k+=b.path[i];
+const xAt=(row,kk)=>G.cx+(kk-row/2)*G.dx;
+if(step>=gRows)return{x:xAt(gRows,k),y:G.top+gRows*G.dy+fr*20};
+const k2=k+b.path[step];const x=xAt(step,k)+(xAt(step+1,k2)-xAt(step,k))*fr;const y=G.top+step*G.dy+fr*G.dy-Math.sin(fr*Math.PI)*G.dy*.35;return{x,y};}
+function loop(){const G=geo();
+if(!paused){let spawn=Math.min(queue,queue>50?4:1);if(balls.length<120)for(let i=0;i<spawn;i++){balls.push(newBall());queue--;}
+const sp=queue>50?.35:.12;for(const b of balls)b.t+=sp;
+balls=balls.filter(b=>{if(b.t>=gRows+1){bins[b.path.reduce((a,c)=>a+c,0)]++;gTotal++;return false;}return true;});updG();}
+drawG(G);requestAnimationFrame(loop);}
+function updG(){gN.textContent=gTotal;if(!gTotal){gMid.textContent='-';return;}const m=gRows/2,lo=Math.floor(m-Math.sqrt(gRows)/2),hi=Math.ceil(m+Math.sqrt(gRows)/2);let s=0;for(let i=lo;i<=hi;i++)s+=bins[i]||0;gMid.textContent=(s/gTotal*100).toFixed(0)+'%';}
+function drawG(G){const H=gc.height;gg.clearRect(0,0,G.W,H);gg.fillStyle='#64748b';
+for(let r=0;r<gRows;r++)for(let k=0;k<=r;k++){gg.beginPath();gg.arc(G.cx+(k-r/2)*G.dx,G.top+r*G.dy+G.dy*.5,4,0,7);gg.fill();}
+const max=Math.max(1,...bins),binH=H-G.binTop-30;
+for(let k=0;k<=gRows;k++){const x=G.cx+(k-gRows/2)*G.dx;const h=bins[k]/max*binH;gg.fillStyle='#3b82f6';gg.fillRect(x-G.dx*.4,H-30-h,G.dx*.8,h);
+gg.fillStyle='#334155';gg.font='12px sans-serif';gg.textAlign='center';gg.fillText(k,x,H-12);}
+if(gTotal>20){const n=gRows,mu=n/2,sd=Math.sqrt(n)/2,pk=1/(sd*Math.sqrt(2*Math.PI));gg.strokeStyle='#ef4444';gg.lineWidth=2;gg.beginPath();
+for(let x=-0.5;x<=n+.5;x+=.05){const y=Math.exp(-((x-mu)**2)/(2*sd*sd))/(sd*Math.sqrt(2*Math.PI))/pk*binH*(pk*gTotal/max);const px=G.cx+(x-n/2)*G.dx,py=H-30-Math.min(y,binH+20);x===-0.5?gg.moveTo(px,py):gg.lineTo(px,py);}gg.stroke();gg.lineWidth=1;}
+gg.fillStyle='#ec4899';for(const b of balls){const p=ballPos(b,G);gg.beginPath();gg.arc(p.x,p.y,5,0,7);gg.fill();}
+gg.fillStyle='#334155';gg.font='13px sans-serif';gg.textAlign='left';gg.fillText('칸 번호 = 오른쪽으로 튕긴 횟수',8,H-G.binTop>0?G.binTop-4:20);}
+resetGalton();loop();
+
+// ===== 관리도 =====
+let ccData=[],ccShift=0,ccTimer=null;
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function ccRun(){if(ccTimer){clearInterval(ccTimer);ccTimer=null;ccBtn.textContent='▶ 측정 계속';return;}ccBtn.textContent='⏸ 멈춤';ccTimer=setInterval(()=>{ccData.push(100+ccShift+gauss());if(ccData.length>40)ccData.shift();drawCC();},400);}
+function ccReset(){ccData=[];ccShift=0;drawCC();}
+function drawCC(){const cv=document.getElementById('cc'),g=cv.getContext('2d'),W=cv.width,H=cv.height,L=60,Y=v=>H/2-(v-100)*(H-40)/9;g.clearRect(0,0,W,H);
+g.font='13px sans-serif';[[103,'#ef4444','상한 103g'],[100,'#16a34a','평균 100g'],[97,'#ef4444','하한 97g']].forEach(([v,c,t])=>{g.strokeStyle=c;g.setLineDash(v===100?[]:[6,5]);g.beginPath();g.moveTo(L,Y(v));g.lineTo(W-10,Y(v));g.stroke();g.fillStyle=c;g.fillText(t,2,Y(v)-4);});g.setLineDash([]);
+const step=(W-L-20)/39;g.strokeStyle='#94a3b8';g.beginPath();ccData.forEach((v,i)=>{const x=L+i*step,y=Y(Math.max(95.6,Math.min(104.4,v)));i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();
+let out=false,run=0,side=0,runMax=0;ccData.forEach((v,i)=>{const o=v>103||v<97;if(o)out=true;const s=v>100?1:-1;run=s===side?run+1:1;side=s;runMax=Math.max(runMax,run);
+g.fillStyle=o?'#ef4444':'#3b82f6';g.beginPath();g.arc(L+i*step,Y(Math.max(95.6,Math.min(104.4,v))),o?7:5,0,7);g.fill();});
+const last=ccData.slice(-12);let lo=false,lr=0,ls=0;last.forEach(v=>{if(v>103||v<97)lo=true;const s=v>100?1:-1;lr=s===ls?lr+1:1;ls=s;if(lr>=7)lo=lo||'run';});
+const m=document.getElementById('ccMsg');
+if(lo===true){m.className='warn';m.innerHTML='🚨 점이 관리선 밖으로 나갔어요! 기계를 점검하세요.';}
+else if(lo==='run'){m.className='warn';m.innerHTML='⚠️ 점이 평균선 한쪽에 7개 이상 연속! 무언가 서서히 바뀌고 있어요.';}
+else{m.className='ok';m.innerHTML=ccData.length?'정상 운전 중이에요. (최근 12개 점 기준)':'정상 운전 중이에요.';}}
+drawCC();
+
+// ===== 퀴즈 =====
+const Q=[
+['윗옷 4벌, 바지 3벌로 입는 방법은?',['7가지','12가지','1가지'],1,'"그리고"니까 곱하기 → 4×3=12'],
+['반 30명 중 대표 2명 뽑기. 순서가 중요할까?',['중요해요(순열)','상관없어요(조합)'],1,'대표는 뽑기만 하니까 조합!'],
+['동전을 5번 연속 앞면이 나왔어요. 다음에 앞면이 나올 확률은?',['½','더 낮아요','더 높아요'],0,'동전은 기억 못 해요. 독립이라 ½!'],
+['"적어도 한 번"이 나오면 어떻게 생각할까?',['다 더해요','1에서 "한 번도 없음"을 빼요'],1,'여사건: 거꾸로 생각하기'],
+['1,000원 복권 기댓값이 500원이면?',['사면 이득','오래 사면 손해'],1,'평균 500원만 돌려받아요'],
+['정규분포에서 평균 ±2σ 안에 들어가는 비율은 약?',['68%','95%','50%'],1,'±1σ 68%, ±2σ 95%'],
+['관리도에서 점이 선 밖으로 나가면?',['그냥 무시','기계를 점검'],1,'우연으론 약 0.27%뿐이라 이상 신호예요'],
+['아이스크림 판매와 물놀이 사고가 같이 늘어요. 아이스크림이 사고 원인일까?',['맞아요','아니에요, 더운 날씨가 원인'],1,'상관관계 ≠ 원인']];
+let score=0,answered=0;const qb=document.getElementById('quizBox');
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='quiz';d.innerHTML='<b>Q'+(i+1)+'. '+q[0]+'</b><br>';
+q[1].forEach((o,j)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;answered++;const r=d.querySelector('.res');
+if(j===q[2]){score++;r.textContent='⭕ 정답! '+q[3];r.style.color='#16a34a';}else{r.textContent='❌ 아쉬워요. '+q[3];r.style.color='#ef4444';}
+document.getElementById('score').textContent='점수: '+score+' / '+answered+(answered===Q.length?' — 끝! 수고했어요 🎉':'');};d.appendChild(b);});
+const r=document.createElement('div');r.className='res';d.appendChild(r);qb.appendChild(d);});
+</script>
+</body>
+</html>

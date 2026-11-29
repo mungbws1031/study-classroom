@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>확률과 통계 이야기 — 초등학생을 위한 학습 페이지</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f6f8fc;color:#222;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+header{background:linear-gradient(135deg,#3f6ad8,#7b5cd6);color:#fff;padding:32px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.9rem}
+main{max-width:920px;margin:0 auto;padding:16px}
+nav.toc,section{background:#fff;border-radius:14px;padding:20px 22px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+nav.toc ol{margin:0;padding-left:22px}
+nav.toc a{color:#3f6ad8}
+h2{color:#3f4fb0;border-bottom:3px solid #e3e8ff;padding-bottom:6px;font-size:1.4rem}
+h3{color:#5a3fb0;font-size:1.1rem;margin-top:22px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid #d6dcef;padding:6px 8px;text-align:center}
+th{background:#eef2ff}
+.tbl{overflow-x:auto}
+.box{background:#fff8e6;border-left:5px solid #f2b632;padding:10px 14px;border-radius:8px;margin:12px 0}
+.limit{background:#fdeeee;border-left:5px solid #e06666;padding:10px 14px;border-radius:8px;margin:12px 0}
+.later{background:#eaf7ee;border-left:5px solid #4caf50;padding:8px 14px;border-radius:8px;margin:12px 0}
+.timeline{list-style:none;padding:0;margin:0;border-left:4px solid #b9c4f5}
+.timeline li{position:relative;padding:4px 0 14px 20px}
+.timeline li::before{content:"";position:absolute;left:-10px;top:10px;width:16px;height:16px;border-radius:50%;background:#7b5cd6}
+.timeline b.y{color:#3f6ad8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{border:1px solid #e1e6f5;border-radius:10px;padding:12px;background:#fbfcff}
+.card h4{margin:0 0 6px}
+canvas{width:100%;max-width:640px;display:block;margin:8px auto;background:#fdfdff;border:1px solid #d6dcef;border-radius:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+button{font:inherit;padding:8px 14px;border:none;border-radius:8px;background:#3f6ad8;color:#fff;cursor:pointer}
+button.alt{background:#555}
+.read{text-align:center;font-weight:bold;color:#3f4fb0}
+svg{max-width:100%;height:auto;display:block;margin:6px auto}
+.note{font-size:.88rem;color:#666;text-align:center}
+footer{text-align:center;color:#555;font-size:.85rem;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎲 확률과 통계 이야기</h1>
+<p>숫자를 모아서 세상을 읽는 방법 — 어떻게 시작됐고, 누가 만들었고, 어디에 쓰일까?</p>
+</header>
+<main>
+<nav class="toc">
+<b>차례</b>
+<ol>
+<li><a href="#s1">왜, 어떻게 처음 생겼나? (근원 질문)</a></li>
+<li><a href="#s2">누가 만들었나? (연표)</a></li>
+<li><a href="#s3">어디에 쓰이나?</a></li>
+<li><a href="#s4">가운데 값 찾기: 평균·중앙값·최빈값</a></li>
+<li><a href="#s5">그림으로 보기: 막대·원·꺾은선 그래프</a></li>
+<li><a href="#s6">얼마나 퍼져 있나: 범위와 흩어짐</a></li>
+<li><a href="#s7">일부만 보고 전체 짐작하기: 표본조사</a></li>
+<li><a href="#s8">얼마나 일어날까: 확률 (동전 실험)</a></li>
+<li><a href="#s9">종 모양 쌓기: 정규분포 (골턴 보드 실험)</a></li>
+<li><a href="#s10">정리</a></li>
+</ol>
+</nav>
+
+<!-- 1 -->
+<section id="s1">
+<h2>1. 왜, 어떻게 처음 생겼나?</h2>
+<p>통계와 확률은 처음부터 "수학 공부"로 생긴 게 아니에요. 사람들이 <b>진짜 곤란한 질문</b>에 답하려다 생겼어요. 세 가지 질문이 출발점이었어요.</p>
+
+<h3>질문 ① "우리나라에 사람이 몇 명이지? 세금은 얼마나 걷힐까?"</h3>
+<p>아주 옛날 이집트, 중국, 로마 같은 나라의 왕은 사람 수, 곡식 양, 병사 수를 알아야 했어요. 그래서 집집마다 다니며 <b>사람 수를 세었어요</b>(인구조사). 이렇게 나라(state)에 필요한 숫자를 모은 것이 <b>통계(statistics)</b>라는 말의 뿌리예요.</p>
+<div class="tbl"><table>
+<tr><th>단계</th><th>하는 일</th><th>예시</th></tr>
+<tr><td>1</td><td>세기</td><td>마을마다 사람 수를 센다</td></tr>
+<tr><td>2</td><td>모으기</td><td>마을 숫자를 모아 나라 전체를 만든다</td></tr>
+<tr><td>3</td><td>정리하기</td><td>표로 만들어 어느 마을이 큰지 본다</td></tr>
+<tr><td>4</td><td>결정하기</td><td>큰 마을에 우물·길을 더 만든다</td></tr>
+</table></div>
+
+<h3>질문 ② "주사위 놀이를 중간에 그만두면 돈을 어떻게 나누지?"</h3>
+<p>1654년 프랑스에서 한 놀이꾼이 수학자 <b>파스칼</b>에게 물었어요. "먼저 3번 이기면 이기는 놀이를 하다가, 내가 2번, 친구가 1번 이긴 상태에서 그만뒀어요. 판돈을 어떻게 나눠야 공평하죠?" 파스칼은 친구 수학자 <b>페르마</b>와 <b>편지</b>를 주고받으며 답을 찾았어요. 이것이 <b>확률(probability)</b>의 시작으로 꼽혀요.</p>
+<p>둘의 생각을 쉽게 풀면 이래요. "아직 안 한 판들이 어떻게 될 수 있는지 <b>모든 경우</b>를 늘어놓고 세어 보자!"</p>
+<div class="tbl"><table>
+<tr><th>다음 판들</th><th>누가 3승?</th></tr>
+<tr><td>내가 이김</td><td>나 (바로 끝)</td></tr>
+<tr><td>친구 이김 → 내가 이김</td><td>나</td></tr>
+<tr><td>친구 이김 → 친구 이김</td><td>친구</td></tr>
+</table></div>
+<p>동전처럼 반반 이긴다고 하면, 첫 줄은 2번 중 1번(½), 둘째·셋째 줄은 각각 4번 중 1번(¼)씩 일어나요. 그래서 내가 이길 가능성은 ½ + ¼ = <b>¾</b>, 친구는 <b>¼</b>. 판돈을 <b>3 : 1</b>로 나누면 공평해요.</p>
+
+<h3>질문 ③ "사람들은 몇 살까지 살까? 보험료는 얼마로 정할까?"</h3>
+<p>1662년 영국 런던의 단추 장사꾼 <b>존 그랜트</b>는 교회가 매주 발표하던 "이번 주에 돌아가신 분 목록"(사망표)을 모아 꼼꼼히 셌어요. 그리고 "100명이 태어나면 몇 살까지 몇 명이 살아 있나"를 표로 만들었어요(생명표).</p>
+<div class="tbl"><table>
+<tr><th>나이</th><th>0살</th><th>6살</th><th>16살</th><th>26살</th><th>36살</th><th>46살</th><th>56살</th><th>66살</th><th>76살</th></tr>
+<tr><td>살아 있는 사람(100명 중)</td><td>100</td><td>64</td><td>40</td><td>25</td><td>16</td><td>10</td><td>6</td><td>3</td><td>1</td></tr>
+</table></div>
+<p class="note">그랜트(1662)의 생명표. 약 360년 전 런던은 병이 많아 지금보다 훨씬 짧게 살았어요. 오늘날 우리나라와 비교하면 안 돼요.</p>
+<p>한 사람이 언제 아플지는 아무도 몰라요. 그런데 <b>많은 사람을 모으면 규칙이 보여요</b>. 이 생각 덕분에 나중에 <b>보험</b>이 생겼어요. 많은 사람이 조금씩 돈을 모아 두고, 사고 난 사람을 도와주는 거예요.</p>
+<div class="box">💡 <b>핵심 한 줄</b>: 하나는 몰라도, <b>많이 모으면</b> 보인다. 이것이 통계와 확률의 가장 큰 생각이에요.</div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+<h2>2. 누가 만들었나? (연표)</h2>
+<p>확률과 통계는 한 사람이 만든 게 아니라, 수백 년 동안 여러 사람이 <b>이어 달리기</b>하듯 만들었어요.</p>
+<ul class="timeline">
+<li><b class="y">1654</b> <b>파스칼 · 페르마</b> (프랑스) — 편지로 "놀이 중간에 판돈 나누기"를 풀어 확률의 문을 열었어요.</li>
+<li><b class="y">1657</b> <b>하위헌스</b> (네덜란드) — 확률을 다룬 첫 책을 써서, "평균적으로 얼마를 받을까"(기댓값)를 정리했어요.</li>
+<li><b class="y">1662</b> <b>존 그랜트</b> (영국) — 사망표를 세어 첫 생명표를 만들었어요. 통계의 아버지 중 한 명이에요.</li>
+<li><b class="y">1713</b> <b>야코프 베르누이</b> (스위스) — "많이 던질수록 비율이 진짜 확률에 가까워진다"(큰 수의 법칙)를 증명했어요. (그가 죽은 뒤 책이 나왔어요.)</li>
+<li><b class="y">1733</b> <b>드무아브르</b> (프랑스 출신, 영국에서 활동) — 동전을 아주 많이 던지면 결과가 <b>종 모양</b>으로 모인다는 것을 처음 찾았어요.</li>
+<li><b class="y">1809</b> <b>가우스</b> (독일) — 별·행성을 잴 때 생기는 작은 실수들이 종 모양을 이룬다는 걸 썼어요. 그래서 종 모양을 "가우스 분포"라고도 불러요.</li>
+<li><b class="y">1812</b> <b>라플라스</b> (프랑스) — 확률을 한데 모은 큰 책을 써서, 확률을 천문학·인구 문제에 널리 썼어요.</li>
+<li><b class="y">1858</b> <b>나이팅게일</b> (영국) — 전쟁터 병원에서 병사들이 다친 것보다 <b>더러운 병원 때문에 병들어</b> 더 많이 죽는다는 걸 그림 그래프로 보여 줘서, 병원을 깨끗하게 바꾸었어요.</li>
+<li><b class="y">1873~1889</b> <b>골턴</b> (영국) — 공이 핀에 부딪히며 종 모양으로 쌓이는 <b>골턴 보드</b>를 만들고, 부모·자녀 키를 비교했어요.</li>
+<li><b class="y">1900</b> <b>칼 피어슨</b> (영국) — 숫자로 "이 결과가 우연인지" 따지는 방법을 만들고, 1911년 대학에 처음으로 통계학과를 세웠어요.</li>
+<li><b class="y">1925~1935</b> <b>로널드 피셔</b> (영국) — 밭을 나눠 비료를 공정하게 비교하는 <b>실험 설계</b>를 만들었어요. 오늘날 신약 시험의 바탕이에요.</li>
+</ul>
+<div class="tbl"><table>
+<tr><th>시대</th><th>주로 한 일</th></tr>
+<tr><td>1600년대</td><td>놀이·사망표에서 시작 (확률과 통계가 태어남)</td></tr>
+<tr><td>1700~1800년대</td><td>큰 수의 법칙, 종 모양 발견 (규칙을 찾음)</td></tr>
+<tr><td>1850~1900년대</td><td>병원·유전·농업에 사용 (생활 속으로)</td></tr>
+<tr><td>지금</td><td>컴퓨터·인공지능과 만남</td></tr>
+</table></div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+<h2>3. 어디에 쓰이나?</h2>
+<div class="grid">
+<div class="card"><h4>☔ 날씨 예보</h4>"내일 비 올 확률 70%"는 <b>오늘과 비슷한 날씨가 100번 있었다면 약 70번은 비가 왔다</b>는 뜻이에요. 30번은 안 왔으니, 우산을 챙겨도 비가 안 올 수 있어요.</div>
+<div class="card"><h4>🛡️ 보험</h4>1,000명 중 1년에 약 1명이 사고가 난다면, 1,000명이 1만 원씩 모으면 1,000만 원으로 그 1명을 도울 수 있어요. 그랜트의 생각이 이어진 거예요.</div>
+<div class="card"><h4>💊 의학 · 신약 시험</h4>사람들을 제비뽑기로 두 무리로 나눠, 한쪽은 새 약, 한쪽은 가짜 약(겉만 같은 약)을 먹어요. 나은 사람 수를 비교해서 약이 정말 효과 있는지 봐요. (피셔의 방법)</div>
+<div class="card"><h4>🗳️ 선거 여론조사</h4>모든 사람에게 묻지 않고 약 1,000명에게만 물어서 전체 생각을 짐작해요. (7칸 표본조사)</div>
+<div class="card"><h4>⚾ 스포츠</h4>타율 0.300은 "10번 쳐서 약 3번 안타". 선수의 기록을 모아 작전을 짜요.</div>
+<div class="card"><h4>🎮 게임</h4>"아이템 뽑기 1%"는 100번 뽑아도 꼭 나온다는 뜻이 아니에요! 100번 뽑아도 못 받을 확률이 약 37%나 돼요. (계산법은 중·고등학교에서 배워요)</div>
+<div class="card"><h4>🤖 AI(인공지능)</h4>AI는 많은 자료를 보고 "이 사진이 고양이일 가능성이 몇 %"처럼 확률로 답을 골라요. 그래서 AI도 틀릴 수 있어요.</div>
+<div class="card"><h4>🏪 가게 · 학교</h4>가게는 많이 팔린 물건(최빈값)을 더 들여놓고, 학교는 급식 선호도를 조사해 메뉴를 정해요.</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+<h2>4. 가운데 값 찾기: 평균·중앙값·최빈값</h2>
+<p>숫자가 잔뜩 있을 때, "보통 이쯤이야"라고 <b>한 숫자로 말하는 방법</b>이 세 가지 있어요. 예시: 우리 반 친구 7명이 일주일 동안 읽은 책 수.</p>
+<div class="tbl"><table>
+<tr><th>친구</th><th>가</th><th>나</th><th>다</th><th>라</th><th>마</th><th>바</th><th>사</th></tr>
+<tr><td>책(권)</td><td>2</td><td>3</td><td>3</td><td>4</td><td>5</td><td>6</td><td>12</td></tr>
+</table></div>
+<h3>① 고르게 나누면? (평균)</h3>
+<p>1단계: 모두 더해요. 2+3+3+4+5+6+12 = <b>35</b><br>2단계: 사람 수로 나눠요. 35 ÷ 7 = <b>5권</b></p>
+<div class="limit">🍞 비유: 책을 모두 한 바구니에 모았다가 똑같이 나눠 준 양이에요. <b>한계</b>: 실제로 책을 나눠 준 것은 아니에요. 그리고 12권처럼 아주 큰 값 하나가 평균을 확 끌어올려요. 7명 중 5명은 5권 이하인데도 평균은 5권이에요.</div>
+<h3>② 줄 세웠을 때 한가운데는? (중앙값)</h3>
+<p>1단계: 작은 순서로 세워요: 2, 3, 3, <b>4</b>, 5, 6, 12<br>2단계: 딱 가운데(4번째)가 <b>4권</b>. 12가 100이 되어도 중앙값은 그대로 4예요. 그래서 큰 값에 덜 흔들려요.</p>
+<p>사람 수가 짝수면 가운데 두 수의 한가운데를 써요. 예: 2, 4, 6, 8 → (4+6)÷2 = 5</p>
+<h3>③ 가장 많이 나온 값은? (최빈값)</h3>
+<p>3권이 2번 나와서 가장 많아요 → 최빈값은 <b>3권</b>. 신발 가게에서 "가장 많이 팔리는 크기"를 알 때 좋아요.</p>
+<div class="tbl"><table>
+<tr><th>방법</th><th>답</th><th>좋을 때</th></tr>
+<tr><td>평균</td><td>5권</td><td>값들이 고르게 퍼져 있을 때</td></tr>
+<tr><td>중앙값</td><td>4권</td><td>아주 크거나 작은 값이 섞였을 때</td></tr>
+<tr><td>최빈값</td><td>3권</td><td>"가장 인기 있는 것"을 알고 싶을 때</td></tr>
+</table></div>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+<h2>5. 그림으로 보기: 막대·원·꺾은선 그래프</h2>
+<p>숫자를 그림으로 바꾸면 한눈에 보여요. 예시: 우리 반 25명이 좋아하는 과일.</p>
+<div class="tbl"><table>
+<tr><th>과일</th><th>사과</th><th>딸기</th><th>바나나</th><th>포도</th></tr>
+<tr><td>사람 수</td><td>5</td><td>10</td><td>6</td><td>4</td></tr>
+</table></div>
+<h3>막대그래프 — 크기 비교</h3>
+<svg viewBox="0 0 360 200" role="img" aria-label="막대그래프">
+<line x1="40" y1="170" x2="340" y2="170" stroke="#333"/><line x1="40" y1="20" x2="40" y2="170" stroke="#333"/>
+<rect x="60" y="120" width="45" height="50" fill="#e06666"/><rect x="130" y="70" width="45" height="100" fill="#f48fb1"/>
+<rect x="200" y="110" width="45" height="60" fill="#f2c232"/><rect x="270" y="130" width="45" height="40" fill="#8e6cd6"/>
+<text x="82" y="188" font-size="12" text-anchor="middle">사과</text><text x="152" y="188" font-size="12" text-anchor="middle">딸기</text>
+<text x="222" y="188" font-size="12" text-anchor="middle">바나나</text><text x="292" y="188" font-size="12" text-anchor="middle">포도</text>
+<text x="82" y="114" font-size="12" text-anchor="middle">5</text><text x="152" y="64" font-size="12" text-anchor="middle">10</text>
+<text x="222" y="104" font-size="12" text-anchor="middle">6</text><text x="292" y="124" font-size="12" text-anchor="middle">4</text>
+</svg>
+<h3>원그래프 — 전체 중 몇 %?</h3>
+<p>딸기 10명 ÷ 25명 = 0.4 → <b>40%</b>. 사과 20%, 바나나 24%, 포도 16%. 다 더하면 100%예요.</p>
+<svg viewBox="0 0 360 200" role="img" aria-label="원그래프" id="c5Pie"></svg>
+<h3>꺾은선그래프 — 시간에 따라 어떻게 변하나</h3>
+<p>예: 강낭콩 키(cm) — 1주 2, 2주 5, 3주 9, 4주 12, 5주 14</p>
+<svg viewBox="0 0 360 200" role="img" aria-label="꺾은선그래프">
+<line x1="40" y1="170" x2="340" y2="170" stroke="#333"/><line x1="40" y1="20" x2="40" y2="170" stroke="#333"/>
+<polyline points="70,160 135,145 200,125 265,110 330,100" fill="none" stroke="#3f6ad8" stroke-width="3" transform="translate(0,0) scale(1,1)"/>
+<g fill="#3f6ad8"><circle cx="70" cy="160" r="4"/><circle cx="135" cy="145" r="4"/><circle cx="200" cy="125" r="4"/><circle cx="265" cy="110" r="4"/><circle cx="330" cy="100" r="4"/></g>
+<g font-size="12" text-anchor="middle"><text x="70" y="188">1주</text><text x="135" y="188">2주</text><text x="200" y="188">3주</text><text x="265" y="188">4주</text><text x="330" y="188">5주</text>
+<text x="70" y="152">2</text><text x="135" y="137">5</text><text x="200" y="117">9</text><text x="265" y="102">12</text><text x="330" y="92">14</text></g>
+</svg>
+<div class="tbl"><table>
+<tr><th>그래프</th><th>이럴 때 써요</th></tr>
+<tr><td>막대</td><td>무엇이 가장 많은지 비교</td></tr>
+<tr><td>원</td><td>전체 중 얼마만큼인지(비율)</td></tr>
+<tr><td>꺾은선</td><td>시간에 따른 변화</td></tr>
+</table></div>
+<div class="limit">⚠️ 그래프도 속일 수 있어요. 세로 눈금을 0이 아닌 곳에서 시작하면 작은 차이가 크게 보여요. 눈금을 꼭 확인해요!</div>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+<h2>6. 얼마나 퍼져 있나: 범위와 흩어짐</h2>
+<p>두 모둠의 줄넘기 기록(번)을 볼까요? 평균은 둘 다 <b>30번</b>이에요.</p>
+<div class="tbl"><table>
+<tr><th>모둠</th><th colspan="5">기록</th><th>평균</th></tr>
+<tr><td>A</td><td>28</td><td>29</td><td>30</td><td>31</td><td>32</td><td>30</td></tr>
+<tr><td>B</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>30</td></tr>
+</table></div>
+<p>평균은 같아도 느낌은 아주 달라요. A는 다들 비슷하고, B는 들쭉날쭉해요.</p>
+<h3>가장 큰 값 − 가장 작은 값 (범위)</h3>
+<p>A: 32 − 28 = <b>4</b> &nbsp; B: 50 − 10 = <b>40</b> → B가 훨씬 넓게 <b>흩어져</b> 있어요(흩어짐, 산포).</p>
+<h3>평균에서 얼마나 떨어졌나</h3>
+<p>각 기록이 평균(30)에서 몇 칸 떨어졌는지 재 보면, A는 0~2칸, B는 0~20칸이에요. 떨어진 거리를 평균 내면 A는 1.2, B는 12예요.</p>
+<div class="later">📘 이것을 더 정확하게 재는 "분산·표준편차"는 중·고등학교에서 배워요.</div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+<h2>7. 일부만 보고 전체 짐작하기: 표본조사</h2>
+<p>국 맛을 볼 때 냄비 전체를 다 먹지 않고 <b>잘 저은 뒤 한 숟가락</b>만 먹어 보죠? 그게 표본조사예요.</p>
+<div class="tbl"><table>
+<tr><th>말</th><th>뜻</th><th>국 예시</th></tr>
+<tr><td>전체(모집단)</td><td>알고 싶은 모두</td><td>냄비 속 국 전체</td></tr>
+<tr><td>일부(표본)</td><td>실제로 조사한 몇 명</td><td>한 숟가락</td></tr>
+<tr><td>골고루 뽑기(무작위 추출)</td><td>누구나 뽑힐 기회가 같게</td><td>잘 젓기</td></tr>
+</table></div>
+<h3>단계별 예시: 학교 600명이 좋아하는 운동</h3>
+<p>1단계: 이름표를 상자에 넣고 <b>제비뽑기로 60명</b>을 뽑아요.<br>2단계: 60명 중 축구 24명 → 24 ÷ 60 = 40%<br>3단계: 전체도 비슷할 거라 짐작해요: 600 × 40% = 약 <b>240명</b></p>
+<div class="limit">🍲 국 비유의 한계: 국은 저으면 정말 고르게 섞이지만, 사람은 저을 수 없어요. 축구부 교실에서만 물으면 결과가 한쪽으로 쏠려요(치우침). 그래서 <b>골고루 뽑기</b>가 가장 중요해요. 또 표본조사 답은 정확한 값이 아니라 "약"이에요.</div>
+<div class="later">📘 "몇 % 정도 틀릴 수 있다"(오차 범위)를 계산하는 법은 중·고등학교에서 배워요.</div>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+<h2>8. 얼마나 일어날까: 확률 (동전 실험)</h2>
+<p>확률은 <b>어떤 일이 일어날 가능성을 0부터 1 사이 수</b>로 나타낸 거예요. 0은 "절대 안 일어남", 1은 "반드시 일어남".</p>
+<div class="tbl"><table>
+<tr><th>사건</th><th>모든 경우</th><th>원하는 경우</th><th>확률</th></tr>
+<tr><td>동전 앞면</td><td>2 (앞, 뒤)</td><td>1</td><td>1/2</td></tr>
+<tr><td>주사위 6</td><td>6</td><td>1</td><td>1/6</td></tr>
+<tr><td>주사위 짝수</td><td>6</td><td>3 (2,4,6)</td><td>3/6 = 1/2</td></tr>
+<tr><td>주사위 7</td><td>6</td><td>0</td><td>0</td></tr>
+</table></div>
+<p>그런데 동전을 10번 던지면 꼭 5번 앞면이 나올까요? 아니에요! 직접 해 봐요.</p>
+<h3>🧪 실험: 동전을 계속 던지면 앞면 비율은?</h3>
+<canvas id="c8Canvas" width="640" height="360"></canvas>
+<div class="btns">
+<button id="c8Play">▶ 던지기 시작</button>
+<button id="c8Pause" class="alt">⏸ 멈춤</button>
+<button id="c8Fast">⏩ 100번 한꺼번에</button>
+<button id="c8Reset" class="alt">↺ 처음부터</button>
+</div>
+<p class="read" id="c8Read">던진 횟수 0 · 앞면 0 · 비율 –</p>
+<p>왼쪽 위에서 동전이 떨어지고(아래로 당기는 <b style="color:#d33">빨간 화살표 = 땅이 당기는 힘, 중력</b>), 오른쪽 그래프에 앞면 비율이 찍혀요. 처음에는 위아래로 크게 출렁이다가, 많이 던질수록 <b>0.5(절반) 선 가까이</b> 모여요. 이것이 베르누이가 증명한 <b>큰 수의 법칙</b>이에요.</p>
+<div class="limit">⚠️ 이 실험은 컴퓨터가 "반반 확률"로 정한 <b>흉내 실험</b>이에요. <b>실제 측정값이 아니에요.</b> 진짜 동전은 모양·던지는 법에 따라 아주 조금 다를 수 있어요. 화살표 길이도 힘의 실제 크기가 아니라 방향만 보여 줘요.</div>
+<div class="box">💡 "앞면이 5번 연속 나왔으니 이번엔 뒷면이겠지?" — 아니에요! 동전은 기억이 없어서 다음 번도 여전히 1/2이에요.</div>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+<h2>9. 종 모양 쌓기: 정규분포 (골턴 보드 실험)</h2>
+<p>공이 핀에 부딪힐 때마다 왼쪽이나 오른쪽으로 반반씩 튕긴다고 해 봐요. 핀이 여러 줄이면 공은 어디에 많이 모일까요?</p>
+<h3>단계별로 생각하기 (핀 2줄)</h3>
+<div class="tbl"><table>
+<tr><th>가는 길</th><th>도착 칸</th></tr>
+<tr><td>왼 → 왼</td><td>맨 왼쪽</td></tr>
+<tr><td>왼 → 오, 오 → 왼</td><td>가운데 (길이 2가지!)</td></tr>
+<tr><td>오 → 오</td><td>맨 오른쪽</td></tr>
+</table></div>
+<p>가운데로 가는 길이 더 많아서 가운데에 공이 더 많이 모여요. 핀 줄이 많아질수록 길의 수는 1, 2, 1 → 1, 3, 3, 1 → 1, 4, 6, 4, 1 … 처럼 가운데가 커져요. 그래서 <b>가운데가 높고 양쪽이 낮은 종 모양</b>이 생겨요. 이 모양을 <b>정규분포</b>라고 해요.</p>
+<h3>🧪 실험: 골턴 보드</h3>
+<canvas id="c9Canvas" width="640" height="480"></canvas>
+<div class="btns">
+<button id="c9Play">▶ 공 떨어뜨리기</button>
+<button id="c9Pause" class="alt">⏸ 멈춤</button>
+<button id="c9Reset" class="alt">↺ 처음부터</button>
+</div>
+<p class="read" id="c9Read">떨어진 공 0개</p>
+<p>공마다 <b style="color:#d33">빨간 화살표(중력, 아래로)</b>와 핀에 부딪힐 때 튕기는 방향을 보여 주는 <b style="color:#1b7a5a">초록 화살표(핀이 미는 힘)</b>가 붙어 있어요. 아래 칸에 공이 쌓이면 파란 점선의 종 모양과 점점 비슷해져요.</p>
+<div class="limit">⚠️ 이 실험은 컴퓨터 <b>흉내</b>예요. <b>실제 측정값이 아니에요.</b> 진짜 공은 서로 부딪히고 여러 번 튕기지만, 여기서는 "핀마다 왼쪽·오른쪽 반반"으로 단순하게 만들었어요. 화살표 길이는 힘의 실제 크기가 아니에요.</div>
+<h3>종 모양은 어디서 보일까?</h3>
+<div class="tbl"><table>
+<tr><th>예</th><th>왜 종 모양?</th></tr>
+<tr><td>같은 나이 어린이의 키</td><td>보통 키가 가장 많고, 아주 크거나 작은 친구는 적어요</td></tr>
+<tr><td>빵 한 봉지의 무게</td><td>기계가 조금씩 다르게 담아 기준 무게 근처에 모여요</td></tr>
+<tr><td>여러 번 잰 길이</td><td>작은 실수들이 쌓여요 (가우스)</td></tr>
+</table></div>
+<div class="limit">모든 것이 종 모양은 아니에요. 용돈, 집값처럼 한쪽으로 길게 늘어진 자료도 많아요.</div>
+<div class="later">📘 종 모양의 식, "평균에서 얼마나 떨어지면 몇 %" 같은 계산은 중·고등학교에서 배워요.</div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+<h2>10. 정리</h2>
+<div class="tbl"><table>
+<tr><th>질문</th><th>한 줄 답</th></tr>
+<tr><td>왜 생겼나?</td><td>나라 살림(인구·세금), 놀이 판돈 나누기, 수명·보험 문제</td></tr>
+<tr><td>누가?</td><td>파스칼·페르마에서 시작해 그랜트, 베르누이, 가우스, 나이팅게일, 피셔 등이 이어 달림</td></tr>
+<tr><td>어디에?</td><td>날씨, 보험, 약, 선거, 스포츠, 게임, AI</td></tr>
+<tr><td>어떻게?</td><td>가운데 값(평균·중앙값·최빈값), 그래프, 흩어짐, 표본조사, 확률, 종 모양</td></tr>
+<tr><td>가장 큰 생각</td><td>하나는 몰라도, 많이 모으면 규칙이 보인다</td></tr>
+</table></div>
+</section>
+</main>
+<footer>실험 화면은 모두 컴퓨터 흉내이며 실제 측정값이 아닙니다.</footer>
+
+<script>
+/* ===== 5장: 원그래프 ===== */
+(function(){
+  var c5Data=[["사과",5,"#e06666"],["딸기",10,"#f48fb1"],["바나나",6,"#f2c232"],["포도",4,"#8e6cd6"]];
+  var c5Svg=document.getElementById("c5Pie"),c5Tot=25,c5A=-Math.PI/2,cx=110,cy=100,r=80,h="";
+  c5Data.forEach(function(d,i){
+    var a2=c5A+d[1]/c5Tot*Math.PI*2,large=(a2-c5A)>Math.PI?1:0;
+    h+='<path d="M'+cx+','+cy+' L'+(cx+r*Math.cos(c5A)).toFixed(1)+','+(cy+r*Math.sin(c5A)).toFixed(1)+' A'+r+','+r+' 0 '+large+' 1 '+(cx+r*Math.cos(a2)).toFixed(1)+','+(cy+r*Math.sin(a2)).toFixed(1)+' Z" fill="'+d[2]+'" stroke="#fff"/>';
+    h+='<rect x="220" y="'+(40+i*30)+'" width="14" height="14" fill="'+d[2]+'"/><text x="240" y="'+(52+i*30)+'" font-size="13">'+d[0]+' '+(d[1]/c5Tot*100)+'%</text>';
+    c5A=a2;
+  });
+  c5Svg.innerHTML=h;
+})();
+
+/* 공통: 화살표 */
+function cmArrow(ctx,x1,y1,x2,y2,col){
+  var a=Math.atan2(y2-y1,x2-x1);
+  ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-8*Math.cos(a-0.45),y2-8*Math.sin(a-0.45));
+  ctx.lineTo(x2-8*Math.cos(a+0.45),y2-8*Math.sin(a+0.45));ctx.closePath();ctx.fill();
+}
+
+/* ===== 8장: 동전 실험 ===== */
+var c8={n:0,heads:0,hist:[],run:false,t:0,coinFace:1,maxN:1000};
+function c8Pos(t){ /* t: 0~1 낙하 진행 */ var tt=Math.min(Math.max(t,0),1); return {x:90,y:50+tt*tt*180,spin:tt*Math.PI*6}; }
+function c8Toss(){ var h=Math.random()<0.5?1:0; c8.n++; c8.heads+=h; c8.coinFace=h; c8.hist.push(c8.heads/c8.n); if(c8.hist.length>c8.maxN)c8.hist.shift(); }
+function c8Draw(){
+  var cv=document.getElementById("c8Canvas"),ctx=cv.getContext("2d");
+  ctx.clearRect(0,0,640,360);
+  ctx.fillStyle="#eef2ff";ctx.fillRect(10,10,160,340);
+  ctx.fillStyle="#999";ctx.fillRect(20,245,140,6);
+  var p=c8Pos(c8.t),sq=Math.abs(Math.cos(p.spin));
+  ctx.save();ctx.translate(p.x,p.y);ctx.scale(1,Math.max(sq,0.12));
+  ctx.beginPath();ctx.arc(0,0,22,0,Math.PI*2);ctx.fillStyle=c8.coinFace?"#f2c232":"#c0c0c0";ctx.fill();ctx.strokeStyle="#8a6d00";ctx.lineWidth=2;ctx.stroke();
+  ctx.restore();
+  if(c8.t<1) cmArrow(ctx,p.x+34,p.y-14,p.x+34,p.y+26,"#d33");
+  ctx.fillStyle="#333";ctx.font="14px sans-serif";ctx.textAlign="center";
+  ctx.fillText(c8.n?(c8.coinFace?"앞면!":"뒷면!"):"대기 중",90,285);
+  ctx.font="12px sans-serif";ctx.fillStyle="#d33";ctx.fillText("↓ 중력",90,312);
+  /* 그래프 */
+  var gx=210,gy=30,gw=410,gh=290;
+  ctx.strokeStyle="#333";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx,gy+gh);ctx.lineTo(gx+gw,gy+gh);ctx.stroke();
+  ctx.setLineDash([6,4]);ctx.strokeStyle="#4caf50";ctx.beginPath();ctx.moveTo(gx,gy+gh/2);ctx.lineTo(gx+gw,gy+gh/2);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="#333";ctx.textAlign="right";ctx.font="12px sans-serif";
+  ctx.fillText("1",gx-4,gy+4);ctx.fillText("0.5",gx-4,gy+gh/2+4);ctx.fillText("0",gx-4,gy+gh+4);
+  ctx.textAlign="center";ctx.fillText("던진 횟수 →",gx+gw/2,gy+gh+20);
+  ctx.textAlign="left";ctx.fillText("앞면 비율",gx+6,gy+12);
+  var L=c8.hist.length;
+  if(L>0){ctx.strokeStyle="#3f6ad8";ctx.lineWidth=2;ctx.beginPath();
+    for(var i=0;i<L;i++){var x=gx+(L>1?i/(L-1):0)*gw,y=gy+gh*(1-c8.hist[i]);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}
+  document.getElementById("c8Read").textContent="던진 횟수 "+c8.n+" · 앞면 "+c8.heads+" · 비율 "+(c8.n?(c8.heads/c8.n).toFixed(3):"–");
+}
+function c8Step(){ if(c8.run){ c8.t+=0.08; if(c8.t>=1){ c8Toss(); c8.t=0; } } c8Draw(); requestAnimationFrame(c8Step); }
+document.getElementById("c8Play").onclick=function(){c8.run=true;};
+document.getElementById("c8Pause").onclick=function(){c8.run=false;};
+document.getElementById("c8Fast").onclick=function(){for(var i=0;i<100;i++)c8Toss();c8.t=1;c8Draw();};
+document.getElementById("c8Reset").onclick=function(){c8.n=0;c8.heads=0;c8.hist=[];c8.t=0;c8.run=false;c8Draw();};
+
+/* ===== 9장: 골턴 보드 ===== */
+var c9={rows:10,bins:[],balls:[],dropped:0,run:false,timer:0,maxBalls:400};
+var c9W=640,c9H=480,c9Top=40,c9Gap=24,c9Sp=40;
+function c9Reset(){c9.bins=[];for(var i=0;i<=c9.rows;i++)c9.bins.push(0);c9.balls=[];c9.dropped=0;}
+function c9PegX(r,k){return c9W/2+(k-r/2)*c9Sp;}
+function c9PegY(r){return c9Top+r*c9Gap;}
+function c9New(){var path=[];for(var i=0;i<c9.rows;i++)path.push(Math.random()<0.5?0:1);return {path:path,s:0};}
+/* 공 위치: s(0~rows) 진행 값으로 계산 */
+function c9BallPos(b,s){
+  var r=Math.min(Math.floor(s),c9.rows),f=s-r,k=0;
+  for(var i=0;i<r&&i<c9.rows;i++)k+=b.path[i];
+  var x0=c9PegX(r,k),y0=c9PegY(r)-8;
+  if(r>=c9.rows) return {x:x0,y:y0+f*60,dir:0,r:r,k:k};
+  var dir=b.path[r]?1:-1;
+  return {x:x0+dir*f*c9Sp/2,y:y0+f*c9Gap,dir:dir,r:r,k:k};
+}
+function c9Draw(){
+  var cv=document.getElementById("c9Canvas"),ctx=cv.getContext("2d");
+  ctx.clearRect(0,0,c9W,c9H);
+  ctx.fillStyle="#555";
+  for(var r=0;r<c9.rows;r++)for(var k=0;k<=r;k++){ctx.beginPath();ctx.arc(c9PegX(r,k),c9PegY(r),3.5,0,Math.PI*2);ctx.fill();}
+  var baseY=c9H-20,binTop=c9PegY(c9.rows)+20,maxH=baseY-binTop;
+  ctx.strokeStyle="#bbb";ctx.lineWidth=1;
+  for(var i=0;i<=c9.rows+1;i++){var x=c9PegX(c9.rows,i)-c9Sp/2;ctx.beginPath();ctx.moveTo(x,binTop);ctx.lineTo(x,baseY);ctx.stroke();}
+  var mx=1;c9.bins.forEach(function(v){if(v>mx)mx=v;});
+  var scale=Math.min(4,maxH/mx);
+  ctx.fillStyle="#7b5cd6";
+  c9.bins.forEach(function(v,i){var h=v*scale;ctx.fillRect(c9PegX(c9.rows,i)-c9Sp/2+3,baseY-h,c9Sp-6,h);});
+  /* 기대 종 모양 */
+  if(c9.dropped>0){ctx.setLineDash([5,4]);ctx.strokeStyle="#3f6ad8";ctx.lineWidth=2;ctx.beginPath();
+    for(var i=0;i<=c9.rows;i++){var e=c9.dropped*c9Comb(c9.rows,i)/Math.pow(2,c9.rows),y=baseY-e*scale,x=c9PegX(c9.rows,i);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();ctx.setLineDash([]);}
+  ctx.strokeStyle="#333";ctx.beginPath();ctx.moveTo(20,baseY);ctx.lineTo(c9W-20,baseY);ctx.stroke();
+  /* 공과 화살표 */
+  c9.balls.forEach(function(b,idx){
+    var p=c9BallPos(b,b.s);
+    ctx.fillStyle="#e07b39";ctx.beginPath();ctx.arc(p.x,p.y,6,0,Math.PI*2);ctx.fill();
+    if(idx<6){cmArrow(ctx,p.x,p.y+8,p.x,p.y+26,"#d33");
+      if(p.dir!==0)cmArrow(ctx,p.x+p.dir*8,p.y,p.x+p.dir*24,p.y,"#2a8");}
+  });
+  document.getElementById("c9Read").textContent="떨어진 공 "+c9.dropped+"개"+(c9.dropped>=c9.maxBalls?" (가득 참 — 처음부터를 눌러요)":"");
+}
+function c9Comb(n,k){var r=1;for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return r;}
+function c9Update(dt){
+  c9.timer+=dt;
+  if(c9.timer>0.12&&c9.dropped+c9.balls.length<c9.maxBalls){c9.timer=0;c9.balls.push(c9New());}
+  for(var i=c9.balls.length-1;i>=0;i--){var b=c9.balls[i];b.s+=dt*6;
+    if(b.s>=c9.rows+1){var k=0;b.path.forEach(function(v){k+=v;});c9.bins[k]++;c9.dropped++;c9.balls.splice(i,1);}}
+}
+function c9Step(){if(c9.run)c9Update(1/60);c9Draw();requestAnimationFrame(c9Step);}
+document.getElementById("c9Play").onclick=function(){c9.run=true;};
+document.getElementById("c9Pause").onclick=function(){c9.run=false;};
+document.getElementById("c9Reset").onclick=function(){c9Reset();c9.run=false;c9Draw();};
+c9Reset();
+c8Draw();c9Draw();
+requestAnimationFrame(c8Step);requestAnimationFrame(c9Step);
+</script>
+</body>
+</html>

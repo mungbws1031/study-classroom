@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자석은 전기를 끌어당길까? — 아주 쉽게 그림으로</title>
+<style>
+:root{--bg:#f6f3ec;--ink:#1f2a44;--sub:#5b6478;--red:#e2483d;--blue:#2f6fe0;--yellow:#ffc83d;--green:#2fb67c;--purple:#7a5af8;--copper:#c9772f;--line:#e3ddd0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;word-break:keep-all;font-size:18px}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px 60px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(246,243,236,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:940px;margin:0 auto;padding:8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px;color:var(--sub)}
+button{font:inherit;cursor:pointer;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:7px 16px;font-weight:800;font-size:16px}
+button:hover{background:#eef1f8}
+button.on{background:var(--yellow)}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.25;margin:30px 0 10px;text-align:center}
+.hero{background:#fff;border:4px solid var(--red);border-radius:24px;padding:18px;text-align:center;margin:0 0 14px}
+.hero .big{font-size:clamp(24px,4.5vw,34px);font-weight:900;line-height:1.35}
+.hero .big u{text-decoration-color:var(--red);text-decoration-thickness:5px}
+.hero p{margin:8px 0 0;color:var(--sub)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 6px;font-size:15px}
+.legend span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px 12px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--blue);vertical-align:-1px}
+.road{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 0;font-size:15px}
+.road a{text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:4px 10px;font-weight:700}
+section{background:#fff;border-radius:24px;padding:22px 20px 20px;margin:24px 0;box-shadow:0 3px 0 var(--line)}
+.step{display:inline-block;background:var(--ink);color:#fff;border-radius:10px;padding:2px 12px;font-weight:800;font-size:15px}
+h2{margin:8px 0 6px;font-size:clamp(23px,4vw,29px);line-height:1.35}
+.desc{margin:0 0 14px;color:#38425c}
+.box{background:#f7f9fc;border-radius:18px;padding:10px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel h3{margin:8px 0 2px;font-size:20px}
+.panel p{margin:0;font-size:16px;color:#38425c}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.status{font-weight:800;font-size:18px;padding:10px 14px;border-radius:14px;background:#eef1f8;min-height:48px;display:flex;align-items:center;margin-top:10px}
+.status.hot{background:#fff3c4}
+.status.no{background:#eceef3}
+.key{background:#f4f8ff;border-left:7px solid var(--blue);border-radius:12px;padding:12px 14px;margin-top:14px}
+.key.green{background:#effaf4;border-color:var(--green)}
+.key.yellow{background:#fff8e1;border-color:var(--yellow)}
+.key.red{background:#fff6f5;border-color:var(--red)}
+.limit{font-size:15px;color:#6b4a12;background:#fff3d6;border-radius:10px;padding:8px 12px;margin-top:8px}
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.story div{background:#faf8f3;border:2px dashed var(--line);border-radius:14px;padding:10px 12px;font-size:16px}
+.story .ic{font-size:30px;display:block;line-height:1.2}
+.life{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.life div{background:#faf8f3;border-radius:14px;padding:10px 12px;font-size:16px}
+.life .ic{font-size:30px;display:block;line-height:1.2}
+.life b{display:block}
+input[type=range]{width:min(320px,100%);accent-color:var(--red);height:28px}
+label.sl{font-weight:800;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quiz .q{border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px}
+.quiz .q p{margin:0 0 8px;font-weight:800}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.quiz .opts button{font-size:16px}
+.quiz .opts button.right{background:#c8f0da;border-color:#17694a}
+.quiz .opts button.wrong{background:#ffd9d5;border-color:#b8322a}
+.quiz .ex{margin-top:8px;font-size:16px;display:none}
+.quiz .q.done .ex{display:block}
+.summary{background:var(--ink);color:#fff}
+.summary h2{color:#fff}
+.rows{display:grid;gap:10px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:center;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px}
+.row .l{font-size:22px;font-weight:900}
+.row .r{font-size:17px}
+.oneline{margin-top:16px;background:var(--yellow);color:var(--ink);border-radius:16px;padding:16px;font-size:21px;font-weight:900;text-align:center;line-height:1.5}
+.note{font-size:14px;color:var(--sub);text-align:center;margin-top:18px}
+/* 1단계: 알갱이 */
+.jig{animation:jig 1.2s ease-in-out infinite}
+.jig:nth-child(2n){animation-delay:-.4s}.jig:nth-child(3n){animation-delay:-.8s}
+@keyframes jig{0%,100%{transform:translate(0,0)}50%{transform:translate(1.5px,-1.5px)}}
+/* 3단계: 외르스테드 */
+#oe .flow{opacity:0;transition:opacity .5s}
+#oe.on .flow{opacity:1}
+#needle{transform-box:view-box;transform-origin:170px 150px;transition:transform 1.4s cubic-bezier(.3,1.5,.5,1)}
+#oe.on #needle{transform:rotate(75deg)}
+#lever{transform-box:view-box;transform-origin:250px 20px;transition:transform .4s;transform:rotate(-32deg)}
+#oe.on #lever{transform:rotate(0)}
+.ringa{animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-34}}
+.scrap{transition:transform .9s cubic-bezier(.5,0,.3,1)}
+#oe.on .scrap{transform:translateY(var(--dy))}
+#craneSpark{opacity:0;transition:opacity .4s}
+#oe.on #craneSpark{opacity:1}
+/* 2단계 */
+#m2,#items{transition:transform .9s ease-in-out}
+#a2,.meh{transition:opacity .4s}
+.it{display:none}.it.show{display:inline}
+/* 5단계 */
+.pole{animation:pole 2.4s ease-in-out infinite}
+@keyframes pole{0%,100%{opacity:.35}50%{opacity:1}}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+@media (max-width:760px){
+ .two,.story,.life{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr}
+ section{padding:18px 14px}
+ .topbar .hint{display:none}
+ body{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+ <span class="hint">🎬 그림이 움직여요. 이해를 돕는 그림이고 <b>실제로 잰 값이 아니에요.</b></span>
+ <button id="pauseBtn" aria-pressed="false">⏸ 그림 멈추기</button>
+</div></div>
+
+<div class="wrap">
+<h1>🧲 자석은 왜<br>전기를 끌어당길까?</h1>
+
+<div class="hero">
+ <div class="big">결론부터 말하면,<br>자석은 전기를 <u>끌어당기지 않아요!</u></div>
+ <p>그런데 전기가 <b>달릴 때</b>는 자석과 서로 영향을 주고받아요.<br>그래서 끌어당기는 것처럼 보일 때가 있어요. 6단계로 천천히 알아봐요.</p>
+ <div class="road">
+  <a href="#s1">1 전기는 뭘까?</a><a href="#s2">2 자석은 뭘 당길까?</a><a href="#s3">3 놀라운 발견</a><a href="#s4">4 거꾸로도 돼요</a><a href="#s5">5 옆으로 휘어요</a><a href="#s6">6 퀴즈</a>
+ </div>
+</div>
+
+<div class="legend">
+ <span><i class="dot"></i> 파란 점 = 전기 알갱이</span>
+ <span><b style="color:#c0362c">➜</b> 빨간 화살표 = 힘(밀거나 당기는 것)</span>
+ <span><b style="color:#7a5af8">⋯</b> 보라 점선 = 보이지 않는 자석 힘</span>
+</div>
+
+<!-- 1단계 -->
+<section id="s1">
+ <span class="step">1단계</span>
+ <h2>먼저, 전기는 뭘까요?</h2>
+ <p class="desc">세상 모든 물건 속에는 눈에 안 보일 만큼 아주아주 작은 <b>전기 알갱이</b>(전자)가 들어 있어요. 이 알갱이는 두 가지 모습으로 있어요.</p>
+ <div class="two">
+  <div class="panel">
+   <div class="box">
+    <svg viewBox="0 0 260 200" role="img" aria-label="풍선 위에 전기 알갱이들이 가만히 붙어 있는 그림">
+     <ellipse cx="130" cy="86" rx="62" ry="74" fill="#ff9fb2" stroke="#d45d77" stroke-width="4"/>
+     <path d="M130,160 q-8,12 4,22 q10,8 -2,16" fill="none" stroke="#5b6478" stroke-width="2"/>
+     <g fill="#2f6fe0">
+      <circle class="jig" cx="100" cy="60" r="7"/><circle class="jig" cx="140" cy="44" r="7"/><circle class="jig" cx="162" cy="82" r="7"/>
+      <circle class="jig" cx="112" cy="100" r="7"/><circle class="jig" cx="150" cy="118" r="7"/><circle class="jig" cx="96" cy="132" r="7"/>
+     </g>
+    </svg>
+   </div>
+   <h3>🧍 가만히 있는 전기 알갱이</h3>
+   <p>풍선을 머리에 문지르면 알갱이가 풍선에 <b>가만히 붙어</b> 있어요. 그래서 머리카락이 풍선에 달라붙어요. 이것을 <b>정전기</b>라고 해요.</p>
+  </div>
+  <div class="panel">
+   <div class="box">
+    <svg viewBox="0 0 260 200" role="img" aria-label="건전지에 연결한 전선 속을 전기 알갱이들이 줄지어 달리는 그림">
+     <path id="runP" d="M40,40 L220,40 L220,160 L40,160 Z" fill="none" stroke="#c9772f" stroke-width="10" stroke-linejoin="round" opacity=".55"/>
+     <rect x="16" y="70" width="48" height="60" rx="7" fill="#ffc83d" stroke="#1f2a44" stroke-width="3"/>
+     <text x="40" y="106" text-anchor="middle" font-size="14" font-weight="900">건전지</text>
+     <g fill="#2f6fe0">
+      <circle r="6"><animateMotion dur="4s" repeatCount="indefinite" begin="0s"><mpath href="#runP"/></animateMotion></circle>
+      <circle r="6"><animateMotion dur="4s" repeatCount="indefinite" begin="-.67s"><mpath href="#runP"/></animateMotion></circle>
+      <circle r="6"><animateMotion dur="4s" repeatCount="indefinite" begin="-1.33s"><mpath href="#runP"/></animateMotion></circle>
+      <circle r="6"><animateMotion dur="4s" repeatCount="indefinite" begin="-2s"><mpath href="#runP"/></animateMotion></circle>
+      <circle r="6"><animateMotion dur="4s" repeatCount="indefinite" begin="-2.67s"><mpath href="#runP"/></animateMotion></circle>
+      <circle r="6"><animateMotion dur="4s" repeatCount="indefinite" begin="-3.33s"><mpath href="#runP"/></animateMotion></circle>
+     </g>
+     <text x="130" y="105" text-anchor="middle" font-size="15" font-weight="800" fill="#5b6478">전선</text>
+    </svg>
+   </div>
+   <h3>🏃 줄지어 달리는 전기 알갱이</h3>
+   <p>건전지에 전선을 이으면 알갱이들이 전선을 따라 <b>줄지어 달려요.</b> 이것을 <b>흐르는 전기</b>(전류)라고 해요. 전등, 휴대폰, 텔레비전은 모두 달리는 전기로 움직여요.</p>
+  </div>
+ </div>
+ <div class="key">👉 기억할 것은 하나예요. 전기는 <b>가만히 있을 때</b>도 있고, <b>달릴 때</b>도 있어요. 이 차이가 오늘 이야기의 열쇠예요!</div>
+ <div class="limit">⚠️ 그림의 한계: 진짜 전기 알갱이는 너무 작아서 눈에 안 보이고, 그림보다 셀 수 없이 많아요. 또 전선 속 알갱이 하나하나는 생각보다 아주 천천히 움직여요.</div>
+</section>
+
+<!-- 2단계 -->
+<section id="s2">
+ <span class="step">2단계</span>
+ <h2>자석은 무엇을 끌어당길까요?</h2>
+ <p class="desc">물건을 하나 골라 보세요. 자석이 다가가서 끌어당기는지 볼 수 있어요.</p>
+ <div class="box">
+  <svg viewBox="0 0 520 190" role="img" aria-label="자석을 여러 물건에 가까이 가져가는 실험">
+   <g id="m2">
+    <rect x="20" y="70" width="50" height="44" rx="5" fill="#e2483d"/><rect x="70" y="70" width="50" height="44" rx="5" fill="#2f6fe0"/>
+    <text x="45" y="99" text-anchor="middle" fill="#fff" font-weight="900" font-size="18">N</text><text x="95" y="99" text-anchor="middle" fill="#fff" font-weight="900" font-size="18">S</text>
+    <text x="70" y="62" text-anchor="middle" font-size="15" font-weight="800">🧲 자석</text>
+   </g>
+   <g id="items">
+    <g id="a2" opacity="0"><line x1="380" y1="40" x2="326" y2="40" stroke="#e2483d" stroke-width="6"/><polygon points="328,30 308,40 328,50" fill="#e2483d"/><text x="356" y="26" text-anchor="middle" font-size="14" font-weight="900" fill="#e2483d">당기는 힘</text></g>
+    <g class="it show" id="it-clip">
+     <rect x="330" y="72" width="110" height="40" rx="20" fill="none" stroke="#7c8597" stroke-width="6"/>
+     <rect x="345" y="82" width="80" height="20" rx="10" fill="none" stroke="#7c8597" stroke-width="5"/>
+     <text x="385" y="140" text-anchor="middle" font-size="15" font-weight="800">📎 클립 (철)</text>
+    </g>
+    <g class="it" id="it-coin">
+     <circle cx="385" cy="92" r="34" fill="#d9894a" stroke="#9c5a26" stroke-width="4"/>
+     <text x="385" y="100" text-anchor="middle" font-size="22" font-weight="900" fill="#7a3f12">10</text>
+     <text x="385" y="146" text-anchor="middle" font-size="15" font-weight="800">🪙 10원 동전</text>
+    </g>
+    <g class="it" id="it-paper">
+     <rect x="345" y="56" width="80" height="72" rx="4" fill="#fff" stroke="#9aa3b5" stroke-width="3"/>
+     <g stroke="#c9cfdb" stroke-width="3"><line x1="355" y1="74" x2="415" y2="74"/><line x1="355" y1="90" x2="415" y2="90"/><line x1="355" y1="106" x2="400" y2="106"/></g>
+     <text x="385" y="150" text-anchor="middle" font-size="15" font-weight="800">📄 종이</text>
+    </g>
+    <g class="it" id="it-balloon">
+     <ellipse cx="385" cy="84" rx="40" ry="48" fill="#ff9fb2" stroke="#d45d77" stroke-width="3"/>
+     <g fill="#2f6fe0"><circle cx="368" cy="70" r="6"/><circle cx="398" cy="62" r="6"/><circle cx="378" cy="100" r="6"/><circle cx="402" cy="94" r="6"/></g>
+     <text x="385" y="152" text-anchor="middle" font-size="15" font-weight="800">🎈 정전기 풍선</text>
+    </g>
+   </g>
+   <text class="meh" id="meh" x="385" y="182" text-anchor="middle" font-size="16" font-weight="900" fill="#5b6478" opacity="0">😐 꿈쩍도 안 해요</text>
+  </svg>
+ </div>
+ <div class="ctrl" id="pick">
+  <button data-it="clip">📎 클립 (철)</button>
+  <button data-it="coin">🪙 10원 동전</button>
+  <button data-it="paper">📄 종이</button>
+  <button data-it="balloon">🎈 정전기 풍선</button>
+ </div>
+ <div class="status" id="s2Status">👆 위 버튼을 눌러 물건을 골라 보세요.</div>
+ <div class="key yellow">🎈 <b>정전기 풍선을 꼭 눌러 보세요!</b> 풍선에는 전기 알갱이가 잔뜩 붙어 있어요. 그래도 자석은 꿈쩍도 하지 않아요. <b>가만히 있는 전기는 자석이 끌어당기지 않기</b> 때문이에요.</div>
+ <div class="key">🔍 <b>왜 철만 붙을까요?</b> 철 속에는 아주아주 작은 자석들이 잔뜩 숨어 있어요. 평소에는 제멋대로 ↗↙↑← 서 있다가, 자석이 다가오면 모두 한 방향으로 →→→ 줄을 서요. 그러면 철 전체가 잠깐 자석처럼 되어서 착 붙어요.</div>
+</section>
+
+<!-- 3단계 -->
+<section id="s3">
+ <span class="step">3단계 · 1820년</span>
+ <h2>놀라운 발견: 달리는 전기는 자석 힘을 만들어요</h2>
+ <div class="story">
+  <div><span class="ic">🧭</span>옛날 사람들은 전기와 자석이 <b>완전히 다른 것</b>이라고 생각했어요.</div>
+  <div><span class="ic">👨‍🏫</span>덴마크의 <b>외르스테드</b> 선생님이 수업 중에 나침반 옆 전선에 전기를 흘렸어요.</div>
+  <div><span class="ic">😲</span>그러자 <b>나침반 바늘이 휙 돌았어요!</b> 둘이 서로 관계가 있다는 걸 처음 알게 됐어요.</div>
+ </div>
+ <p class="desc">나침반 바늘은 <b>아주 작은 자석</b>이에요. 그래서 늘 북쪽을 가리켜요. 스위치를 켜서 직접 해 보세요!</p>
+ <div id="oe">
+  <div class="two" style="grid-template-columns:1.5fr 1fr">
+   <div class="box">
+    <svg viewBox="0 0 440 300" role="img" aria-label="전선에 전기가 흐르면 나침반 바늘이 돌아가는 그림">
+     <circle cx="170" cy="150" r="88" fill="#fff" stroke="#9aa3b5" stroke-width="4"/>
+     <text x="170" y="82" text-anchor="middle" font-size="16" font-weight="900" fill="#e2483d">북</text>
+     <text x="170" y="230" text-anchor="middle" font-size="14" fill="#5b6478">남</text>
+     <text x="102" y="156" text-anchor="middle" font-size="14" fill="#5b6478">서</text>
+     <text x="238" y="156" text-anchor="middle" font-size="14" fill="#5b6478">동</text>
+     <g id="needle">
+      <polygon points="170,90 160,150 180,150" fill="#e2483d"/>
+      <polygon points="170,210 160,150 180,150" fill="#aeb6c6"/>
+      <circle cx="170" cy="150" r="6" fill="#1f2a44"/>
+     </g>
+     <path d="M170,285 L170,20 L250,20 M290,20 L380,20 L380,120 M380,180 L380,285 L170,285" fill="none" stroke="#c9772f" stroke-width="7" stroke-linejoin="round" opacity=".6"/>
+     <line id="lever" x1="250" y1="20" x2="292" y2="20" stroke="#1f2a44" stroke-width="6" stroke-linecap="round"/>
+     <circle cx="250" cy="20" r="5" fill="#1f2a44"/><circle cx="290" cy="20" r="5" fill="#1f2a44"/>
+     <text x="270" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#5b6478">스위치</text>
+     <rect x="356" y="120" width="48" height="60" rx="6" fill="#ffc83d" stroke="#1f2a44" stroke-width="3"/>
+     <text x="380" y="156" text-anchor="middle" font-size="14" font-weight="900">건전지</text>
+     <g class="flow">
+      <g fill="none" stroke="#7a5af8" stroke-width="3" stroke-dasharray="10 7">
+       <ellipse class="ringa" cx="170" cy="44" rx="34" ry="9"/>
+       <ellipse class="ringa" cx="170" cy="258" rx="34" ry="9"/>
+      </g>
+      <path id="loopP" d="M170,285 L170,20 L380,20 L380,285 Z" fill="none" stroke="none"/>
+      <g fill="#2f6fe0">
+       <circle r="6"><animateMotion dur="5s" repeatCount="indefinite" begin="0s"><mpath href="#loopP"/></animateMotion></circle>
+       <circle r="6"><animateMotion dur="5s" repeatCount="indefinite" begin="-1s"><mpath href="#loopP"/></animateMotion></circle>
+       <circle r="6"><animateMotion dur="5s" repeatCount="indefinite" begin="-2s"><mpath href="#loopP"/></animateMotion></circle>
+       <circle r="6"><animateMotion dur="5s" repeatCount="indefinite" begin="-3s"><mpath href="#loopP"/></animateMotion></circle>
+       <circle r="6"><animateMotion dur="5s" repeatCount="indefinite" begin="-4s"><mpath href="#loopP"/></animateMotion></circle>
+      </g>
+      <text x="212" y="250" font-size="14" font-weight="900" fill="#7a5af8">보이지 않는</text>
+      <text x="212" y="268" font-size="14" font-weight="900" fill="#7a5af8">자석 힘</text>
+     </g>
+     <text x="128" y="66" text-anchor="end" font-size="13" font-weight="700" fill="#5b6478">나침반 위를 지나는 전선 →</text>
+    </svg>
+   </div>
+   <div>
+    <div class="box">
+     <svg viewBox="0 0 240 220" role="img" aria-label="전기를 켜면 크레인 끝의 쇠판이 자석이 되어 고철을 들어 올리는 그림">
+      <line x1="120" y1="0" x2="120" y2="40" stroke="#1f2a44" stroke-width="4"/>
+      <rect x="70" y="40" width="100" height="24" rx="6" fill="#8a93a6" stroke="#1f2a44" stroke-width="3"/>
+      <text x="120" y="57" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">전자석</text>
+      <text id="craneSpark" x="182" y="58" font-size="20">⚡</text>
+      <g fill="#6d7486" stroke="#1f2a44" stroke-width="2">
+       <rect class="scrap" style="--dy:-118px" x="84" y="182" width="28" height="16" rx="3"/>
+       <rect class="scrap" style="--dy:-126px" x="114" y="190" width="22" height="14" rx="3"/>
+       <rect class="scrap" style="--dy:-112px" x="138" y="176" width="24" height="20" rx="3"/>
+       <circle class="scrap" style="--dy:-118px" cx="104" cy="196" r="9"/>
+      </g>
+      <line x1="40" y1="206" x2="200" y2="206" stroke="#9aa3b5" stroke-width="4"/>
+     </svg>
+    </div>
+    <p style="margin:6px 0 0;font-size:15px"><b>🏗 생활 속 예: 고철 크레인</b><br>같은 스위치로 움직여요. 전기를 켜면 쇠판이 자석이 되어 고철을 들어 올리고, 끄면 툭 떨어뜨려요. 이렇게 전기로 만든 자석을 <b>전자석</b>이라고 해요.</p>
+   </div>
+  </div>
+  <div class="ctrl"><button id="oeBtn">🔌 스위치 켜기</button></div>
+  <div class="status" id="oeStatus">스위치가 꺼져 있어요 → 바늘은 북쪽을 가리켜요.</div>
+ </div>
+ <div class="key green">👉 <b>전기 알갱이가 달리면, 전선 둘레에 보이지 않는 자석 힘이 생겨요.</b> (어려운 말로 자기장이라고 해요) 그 힘이 작은 자석인 나침반 바늘을 돌린 거예요.</div>
+</section>
+
+<!-- 4단계 -->
+<section id="s4">
+ <span class="step">4단계 · 1831년</span>
+ <h2>거꾸로도 돼요: 움직이는 자석은 전기를 만들어요</h2>
+ <p class="desc">영국의 <b>패러데이</b>는 궁금했어요. “전기로 자석 힘을 만들 수 있다면, 자석으로 전기도 만들 수 있지 않을까?” 그래서 빙빙 감은 전선(코일) 속으로 자석을 넣었다 뺐다 해 봤어요. <b>전구</b>를 잘 보세요.</p>
+ <div class="box">
+  <svg viewBox="0 0 560 250" role="img" aria-label="코일에 자석을 넣었다 뺐다 하면 전구가 켜지는 그림">
+   <circle id="bGlow" cx="377" cy="38" r="40" fill="#ffd84d" opacity="0"/>
+   <path d="M300,98 L300,66 L360,66 M394,66 L454,66 L454,98" fill="none" stroke="#c9772f" stroke-width="5" stroke-linejoin="round"/>
+   <circle id="bGlass" cx="377" cy="38" r="22" fill="#fff" stroke="#1f2a44" stroke-width="3"/>
+   <path d="M368,44 q4,-12 9,0 q5,-12 9,0" fill="none" stroke="#1f2a44" stroke-width="2"/>
+   <rect x="365" y="58" width="24" height="12" rx="2" fill="#9aa3b5" stroke="#1f2a44" stroke-width="2"/>
+   <text x="420" y="30" font-size="15" font-weight="900">전구</text>
+   <path id="fPath" d="M300,98 L300,66 L360,66 L377,48 L394,66 L454,66 L454,98" fill="none" stroke="none"/>
+   <g id="coilBack" fill="none" stroke="#a65e22" stroke-width="5"></g>
+   <g id="fMag">
+    <rect x="0" y="128" width="66" height="44" rx="4" fill="#2f6fe0"/>
+    <rect x="66" y="128" width="66" height="44" rx="4" fill="#e2483d"/>
+    <text x="33" y="157" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">S</text>
+    <text x="99" y="157" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">N</text>
+    <g id="fArrow" opacity="0"><line x1="44" y1="114" x2="84" y2="114" stroke="#1f2a44" stroke-width="5"/><polygon points="84,105 100,114 84,123" fill="#1f2a44"/></g>
+   </g>
+   <g id="coilFront" fill="none" stroke="#c9772f" stroke-width="5"></g>
+   <g id="fDots" fill="#2f6fe0"></g>
+   <text x="377" y="232" text-anchor="middle" font-size="15" fill="#5b6478">코일 (빙빙 감은 전선)</text>
+  </svg>
+ </div>
+ <div class="ctrl">
+  <label class="sl">🖐 자석을 직접 밀어 보세요 <input type="range" id="fSlider" min="0" max="100" value="0" aria-label="자석 위치"></label>
+  <button id="fAuto" class="on">🔁 저절로 움직이기</button>
+ </div>
+ <div class="status" id="fStatus">자석이 가만히 있어요 → 전구 꺼짐</div>
+ <div class="two" style="margin-top:12px">
+  <div class="key red" style="margin-top:0">🛑 <b>자석이 가만히 있으면</b> → 코일 안에 쏙 들어가 있어도 전구가 <b>꺼져</b> 있어요.</div>
+  <div class="key green" style="margin-top:0">🏃 <b>자석이 움직이면</b> → 전선 속 알갱이가 달리기 시작해서 전구가 <b>반짝!</b> 넣을 때와 뺄 때 알갱이가 달리는 방향이 반대예요.</div>
+ </div>
+ <div class="life">
+  <div><span class="ic">🚲</span><b>자전거 발전기 전등</b>바퀴가 돌면 안에 있는 자석이 돌아서 불이 켜져요. 바퀴가 멈추면 불도 꺼져요.</div>
+  <div><span class="ic">🏭</span><b>발전소</b>커다란 자석과 전선을 빙글빙글 돌려서 우리 집에 오는 전기를 만들어요.</div>
+  <div><span class="ic">🔦</span><b>흔들이 손전등</b>흔들면 안에서 자석이 코일 속을 왔다 갔다 하면서 전기를 만들어요.</div>
+ </div>
+ <div class="key">👉 <b>자석을 움직이면 전기 알갱이가 달려요.</b> 이 원리로 전기를 만드는 기계를 <b>발전기</b>라고 해요.</div>
+</section>
+
+<!-- 5단계 -->
+<section id="s5">
+ <span class="step">5단계</span>
+ <h2>달리는 전기 알갱이는 자석 옆에서 옆으로 휘어요</h2>
+ <p class="desc">이제 질문의 답에 가까워졌어요. 달리는 전기 알갱이 옆에 자석이 있으면 어떻게 될까요? 알갱이는 자석 쪽으로 <b>끌려가는 게 아니라 옆으로 휘어요.</b></p>
+ <div class="box">
+  <svg viewBox="0 0 520 230" role="img" aria-label="날아가던 전기 알갱이가 자석의 힘을 받아 옆으로 휘는 그림">
+   <g id="bMag" opacity=".25">
+    <rect x="200" y="40" width="130" height="150" rx="12" fill="#efeafd" stroke="#7a5af8" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="265" y="30" text-anchor="middle" font-size="14" font-weight="900" fill="#7a5af8">🧲 자석 (화면 뒤쪽에 있어요)</text>
+   </g>
+   <rect x="10" y="94" width="60" height="32" rx="6" fill="#1f2a44"/><text x="40" y="146" text-anchor="middle" font-size="13" fill="#5b6478">알갱이 발사기</text>
+   <rect x="470" y="20" width="22" height="190" rx="6" fill="#d8dde8" stroke="#1f2a44" stroke-width="2"/><text x="481" y="226" text-anchor="middle" font-size="13" fill="#5b6478">벽</text>
+   <path id="tvPath" d="M70,110 L470,110" fill="none" stroke="#2f6fe0" stroke-width="2" opacity=".35"/>
+   <g id="tvDots" fill="#2f6fe0"></g>
+   <circle id="tvSpot" cx="470" cy="110" r="9" fill="#2fb67c" opacity=".9"/>
+   <g id="fDown" opacity="0"><line x1="296" y1="122" x2="296" y2="150" stroke="#e2483d" stroke-width="6"/><polygon points="287,148 296,166 305,148" fill="#e2483d"/><text x="310" y="150" text-anchor="start" font-size="14" font-weight="900" fill="#e2483d" stroke="#fff" stroke-width="5" paint-order="stroke">옆으로 미는 힘</text></g>
+   <g id="fUp" opacity="0"><line x1="296" y1="98" x2="296" y2="70" stroke="#e2483d" stroke-width="6"/><polygon points="287,72 296,54 305,72" fill="#e2483d"/><text x="310" y="80" text-anchor="start" font-size="14" font-weight="900" fill="#e2483d" stroke="#fff" stroke-width="5" paint-order="stroke">옆으로 미는 힘</text></g>
+  </svg>
+ </div>
+ <div class="ctrl">
+  <button id="tvBtn">🧲 자석 가져오기</button>
+  <button id="flipBtn" disabled>🔄 자석 뒤집기</button>
+ </div>
+ <div class="status" id="tvStatus">자석이 없어요 → 알갱이가 똑바로 날아가요.</div>
+ <div class="key">🎳 <b>비유:</b> 똑바로 굴러가는 공 옆에서 바람이 훅 불면, 공이 옆으로 휘어요. 자석이 달리는 알갱이에게 하는 일이 이와 비슷해요.
+  <div class="limit">⚠️ 비유의 한계: 바람은 멈춰 있는 공도 밀어요. 하지만 자석은 <b>가만히 있는 알갱이는 밀지 않고, 달리는 알갱이만</b> 옆으로 밀어요. 또 자석을 뒤집으면 휘는 방향도 반대로 바뀌어요.</div>
+ </div>
+ <div class="two" style="margin-top:14px">
+  <div>
+   <div class="box">
+    <svg viewBox="0 0 260 200" role="img" aria-label="모터 안에서 전선이 자석 사이에서 밀려 빙글빙글 도는 그림">
+     <rect x="10" y="50" width="50" height="100" rx="6" fill="#e2483d"/><text x="35" y="106" text-anchor="middle" fill="#fff" font-weight="900" font-size="20">N</text>
+     <rect x="200" y="50" width="50" height="100" rx="6" fill="#2f6fe0"/><text x="225" y="106" text-anchor="middle" fill="#fff" font-weight="900" font-size="20">S</text>
+     <g style="transform-box:view-box;transform-origin:130px 100px;animation:spin 3s linear infinite">
+      <rect x="85" y="60" width="90" height="80" rx="8" fill="none" stroke="#c9772f" stroke-width="7"/>
+      <circle cx="130" cy="100" r="7" fill="#1f2a44"/>
+      <g fill="#2f6fe0"><circle cx="85" cy="85" r="5"/><circle cx="175" cy="115" r="5"/><circle cx="110" cy="60" r="5"/><circle cx="150" cy="140" r="5"/></g>
+     </g>
+     <path d="M130,22 A80,80 0 0 1 205,58" fill="none" stroke="#e2483d" stroke-width="5"/><polygon points="198,48 212,66 194,64" fill="#e2483d"/>
+     <text x="130" y="190" text-anchor="middle" font-size="14" font-weight="800" fill="#5b6478">밀리고 또 밀려서 빙글빙글</text>
+    </svg>
+   </div>
+   <p style="margin:6px 0 0;font-size:16px"><b>🌀 모터 (선풍기, 장난감 자동차)</b><br>전선 속을 달리는 알갱이가 자석에게 계속 옆으로 밀려서 전선이 빙글빙글 돌아요.</p>
+  </div>
+  <div>
+   <div class="box">
+    <svg viewBox="0 0 520 260" role="img" aria-label="태양에서 온 전기 알갱이가 지구 자석을 따라 북극과 남극으로 모여 오로라를 만드는 그림">
+     <rect width="520" height="260" rx="10" fill="#0f1733"/>
+     <g fill="#fff" opacity=".6"><circle cx="120" cy="30" r="1.5"/><circle cx="420" cy="230" r="1.5"/><circle cx="480" cy="40" r="1.5"/><circle cx="200" cy="236" r="1.2"/><circle cx="160" cy="200" r="1"/></g>
+     <circle cx="0" cy="130" r="62" fill="#ffc83d"/><text x="14" y="136" font-size="18" font-weight="900" fill="#1f2a44">태양</text>
+     <g fill="none" stroke="#7a5af8" stroke-width="2" opacity=".7" stroke-dasharray="6 5">
+      <path d="M340,84 C240,-10 240,270 340,176"/><path d="M340,84 C440,-10 440,270 340,176"/>
+     </g>
+     <circle cx="340" cy="130" r="46" fill="#2f6fe0"/><path d="M314,110 q14,-14 28,-4 q10,12 -4,20 q-14,8 -20,-6z M346,140 q14,-6 18,8 q-4,14 -18,8z" fill="#2fb67c"/>
+     <text x="340" y="136" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">지구</text>
+     <path class="pole" d="M316,92 Q340,70 364,92" fill="none" stroke="#5dffa8" stroke-width="8" stroke-linecap="round"/>
+     <path class="pole" d="M316,168 Q340,190 364,168" fill="none" stroke="#5dffa8" stroke-width="8" stroke-linecap="round" style="animation-delay:-1.2s"/>
+     <path id="auN" d="M64,115 C150,110 200,50 250,42 C290,38 320,60 336,86" fill="none"/>
+     <path id="auS" d="M64,145 C150,150 200,210 250,218 C290,222 320,200 336,174" fill="none"/>
+     <g fill="#ffd36b">
+      <circle r="5"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#auN"/></animateMotion></circle>
+      <circle r="5"><animateMotion dur="3s" begin="-1.5s" repeatCount="indefinite"><mpath href="#auN"/></animateMotion></circle>
+      <circle r="5"><animateMotion dur="3s" begin="-.7s" repeatCount="indefinite"><mpath href="#auS"/></animateMotion></circle>
+      <circle r="5"><animateMotion dur="3s" begin="-2.2s" repeatCount="indefinite"><mpath href="#auS"/></animateMotion></circle>
+     </g>
+     <text x="400" y="66" font-size="16" font-weight="900" fill="#5dffa8">북극 오로라</text>
+     <text x="400" y="206" font-size="16" font-weight="900" fill="#5dffa8">남극 오로라</text>
+     <text x="286" y="250" font-size="14" fill="#c9cfe0">보라 점선 = 지구의 자석 힘</text>
+    </svg>
+   </div>
+   <p style="margin:6px 0 0;font-size:16px"><b>🌌 오로라</b><br>지구는 커다란 자석이에요. 태양에서 날아온 전기 알갱이들이 지구의 자석 힘 때문에 휘어서 북극과 남극 쪽으로 모여요. 그 알갱이가 하늘의 공기와 부딪히면 빛이 나요.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 6단계 퀴즈 -->
+<section id="s6" class="quiz">
+ <span class="step">6단계</span>
+ <h2>퀴즈로 확인해요 ✏️</h2>
+ <p class="desc">답을 눌러 보세요. 틀려도 괜찮아요. 설명이 나와요.</p>
+ <div class="q" data-ans="b">
+  <p>Q1. 정전기가 붙은 풍선에 자석을 가까이 대면?</p>
+  <div class="opts"><button data-v="a">자석에 착 붙어요</button><button data-v="b">아무 일도 없어요</button><button data-v="c">풍선이 터져요</button></div>
+  <div class="ex">💡 <b>정답: 아무 일도 없어요.</b> 풍선의 전기 알갱이는 가만히 있어요. 자석은 가만히 있는 전기를 끌어당기지 않아요. (2단계)</div>
+ </div>
+ <div class="q" data-ans="a">
+  <p>Q2. 나침반 위 전선에 전기를 흘리면 나침반 바늘은?</p>
+  <div class="opts"><button data-v="a">휙 돌아가요</button><button data-v="b">그대로 북쪽을 가리켜요</button><button data-v="c">녹아 버려요</button></div>
+  <div class="ex">💡 <b>정답: 휙 돌아가요.</b> 달리는 전기 알갱이가 전선 둘레에 보이지 않는 자석 힘을 만들어서 바늘을 돌려요. (3단계)</div>
+ </div>
+ <div class="q" data-ans="c">
+  <p>Q3. 자석을 코일 속에 넣고 그대로 가만히 두면 전구는?</p>
+  <div class="opts"><button data-v="a">계속 밝게 켜져요</button><button data-v="b">점점 더 밝아져요</button><button data-v="c">꺼져 있어요</button></div>
+  <div class="ex">💡 <b>정답: 꺼져 있어요.</b> 자석이 <b>움직일 때만</b> 전기가 생겨요. 가만히 있으면 전구가 꺼져요. (4단계)</div>
+ </div>
+ <div class="q" data-ans="b">
+  <p>Q4. 날아가는 전기 알갱이 옆에 자석이 있으면?</p>
+  <div class="opts"><button data-v="a">자석 쪽으로 끌려가요</button><button data-v="b">옆으로 휘어요</button><button data-v="c">그 자리에 멈춰요</button></div>
+  <div class="ex">💡 <b>정답: 옆으로 휘어요.</b> 자석은 달리는 알갱이를 끌어당기는 게 아니라 옆으로 밀어요. 모터와 오로라가 이 원리예요. (5단계)</div>
+ </div>
+</section>
+
+<section class="summary">
+ <h2>⭐ 한눈에 정리</h2>
+ <div class="rows">
+  <div class="row"><div class="l">🎈 가만히 있는 전기 + 🧲</div><div class="r">😐 <b>아무 일도 없어요.</b> 자석은 끌어당기지 않아요.</div></div>
+  <div class="row"><div class="l">🏃 달리는 전기 ➜ 🧲</div><div class="r">전선 둘레에 <b>자석 힘이 생겨요.</b> (전자석, 고철 크레인)</div></div>
+  <div class="row"><div class="l">🧲 움직이는 자석 ➜ ⚡</div><div class="r">전선 속 알갱이가 <b>달리기 시작해요.</b> (발전기, 자전거 전등)</div></div>
+  <div class="row"><div class="l">🏃 달리는 전기 + 🧲 ➜ ↪</div><div class="r">끌려가지 않고 <b>옆으로 휘어요.</b> (모터, 오로라)</div></div>
+ </div>
+ <div class="oneline">자석은 전기를 끌어당기지 않아요.<br>전기와 자석은 <u>움직일 때만</u> 서로 영향을 줘요!</div>
+</section>
+
+<p class="note">※ 그림은 이해를 돕기 위한 모형이에요. 바늘 각도, 휘는 정도, 속도는 실제로 잰 값이 아니에요.<br>※ 5단계에서 실제로 휘는 방향은 자석의 N극·S극이 어느 쪽을 보느냐에 따라 달라져요.</p>
+</div>
+
+<script>
+(function(){
+ var NS='http://www.w3.org/2000/svg';
+ var paused=false;
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var pBtn=document.getElementById('pauseBtn');
+ function setPause(p){
+  paused=p;document.body.classList.toggle('paused',p);
+  pBtn.textContent=p?'▶ 다시 움직이기':'⏸ 그림 멈추기';
+  pBtn.setAttribute('aria-pressed',p?'true':'false');pBtn.classList.toggle('on',p);
+  document.querySelectorAll('svg').forEach(function(s){if(s.pauseAnimations){p?s.pauseAnimations():s.unpauseAnimations();}});
+ }
+ pBtn.addEventListener('click',function(){setPause(!paused);});
+
+ /* 2단계: 자석 갖다 대기 */
+ var msgs={
+  clip:['hot','📎 착! 붙었어요. 클립은 철이라서 자석이 끌어당겨요.'],
+  coin:['no','🪙 꿈쩍도 안 해요. 10원 동전은 철이 아닌 금속(구리·알루미늄)이라 안 붙어요.'],
+  paper:['no','📄 꿈쩍도 안 해요. 종이는 철이 아니라서 안 붙어요.'],
+  balloon:['no','🎈 꿈쩍도 안 해요! 전기 알갱이가 잔뜩 붙어 있어도, 가만히 있는 전기는 자석이 끌어당기지 않아요.']
+ };
+ var m2=document.getElementById('m2'),items=document.getElementById('items'),a2=document.getElementById('a2'),meh=document.getElementById('meh'),s2=document.getElementById('s2Status');
+ var timers=[];
+ function clearT(){timers.forEach(clearTimeout);timers=[];}
+ document.querySelectorAll('#pick button').forEach(function(b){
+  b.addEventListener('click',function(){
+   clearT();var it=b.getAttribute('data-it');
+   document.querySelectorAll('#pick button').forEach(function(x){x.classList.toggle('on',x===b);});
+   document.querySelectorAll('.it').forEach(function(g){g.classList.toggle('show',g.id==='it-'+it);});
+   m2.style.transition='none';items.style.transition='none';m2.style.transform='';items.style.transform='';
+   a2.setAttribute('opacity','0');meh.setAttribute('opacity','0');
+   s2.className='status';s2.textContent='🧲 자석이 다가가요…';
+   void m2.getBoundingClientRect();
+   m2.style.transition='';items.style.transition='';
+   timers.push(setTimeout(function(){m2.style.transform='translateX(110px)';},60));
+   timers.push(setTimeout(function(){
+    if(it==='clip'){a2.setAttribute('opacity','1');timers.push(setTimeout(function(){items.style.transform='translateX(-100px)';},350));}
+    else{meh.setAttribute('opacity','1');}
+    s2.className='status '+msgs[it][0];s2.textContent=msgs[it][1];
+   },1050));
+  });
+ });
+
+ /* 3단계: 스위치 */
+ var oe=document.getElementById('oe'),oeBtn=document.getElementById('oeBtn'),oeS=document.getElementById('oeStatus');
+ oeBtn.addEventListener('click',function(){
+  var on=!oe.classList.contains('on');oe.classList.toggle('on',on);oeBtn.classList.toggle('on',on);
+  oeBtn.textContent=on?'🔌 스위치 끄기':'🔌 스위치 켜기';
+  oeS.textContent=on?'⚡ 전기 알갱이가 달려요 → 나침반 바늘이 휙! 크레인도 고철을 착!':'스위치가 꺼져 있어요 → 바늘은 북쪽을 가리켜요.';
+  oeS.classList.toggle('hot',on);
+ });
+
+ /* 4단계: 코일과 전구 */
+ var back=document.getElementById('coilBack'),front=document.getElementById('coilFront');
+ for(var i=0;i<8;i++){
+  var cx=300+i*22;
+  var pb=document.createElementNS(NS,'path');pb.setAttribute('d','M'+cx+',98 A10,52 0 0,0 '+cx+',202');back.appendChild(pb);
+  var pf=document.createElementNS(NS,'path');pf.setAttribute('d','M'+cx+',98 A10,52 0 0,1 '+cx+',202');front.appendChild(pf);
+ }
+ var fPath=document.getElementById('fPath'),fLen=fPath.getTotalLength(),fDots=document.getElementById('fDots'),fd=[];
+ for(var j=0;j<6;j++){var c=document.createElementNS(NS,'circle');c.setAttribute('r','5');fDots.appendChild(c);fd.push(c);}
+ var fBase=0;
+ var fMag=document.getElementById('fMag'),fS=document.getElementById('fStatus'),fArrow=document.getElementById('fArrow');
+ var bGlow=document.getElementById('bGlow'),bGlass=document.getElementById('bGlass');
+ var slider=document.getElementById('fSlider'),fAuto=document.getElementById('fAuto');
+ var auto=true,target=0,pos=0,vel=0,autoT=0,lastState='';
+ slider.addEventListener('input',function(){auto=false;fAuto.classList.remove('on');target=slider.value/100;});
+ fAuto.addEventListener('click',function(){auto=true;autoT=0;fAuto.classList.add('on');});
+ function smooth(x){return x*x*(3-2*x);}
+ function autoPos(t){t=t%5.6;if(t<1.4)return 0;if(t<2.6)return smooth((t-1.4)/1.2);if(t<4)return 1;if(t<5.2)return 1-smooth((t-4)/1.2);return 0;}
+
+ /* 5단계: 휘는 알갱이 */
+ var tvOn=false,sign=1,bend=0,tvBtn=document.getElementById('tvBtn'),flipBtn=document.getElementById('flipBtn'),tvS=document.getElementById('tvStatus');
+ var tvDots=document.getElementById('tvDots'),tvPath=document.getElementById('tvPath'),tvSpot=document.getElementById('tvSpot');
+ var fDown=document.getElementById('fDown'),fUp=document.getElementById('fUp'),bMag=document.getElementById('bMag');
+ var dots=[];for(var k=0;k<9;k++){var d=document.createElementNS(NS,'circle');d.setAttribute('r','6');tvDots.appendChild(d);dots.push({x:70+k*45,el:d});}
+ function tvText(){
+  if(!tvOn)tvS.textContent='자석이 없어요 → 알갱이가 똑바로 날아가요.';
+  else tvS.textContent=sign>0?'🧲 자석이 있어요 → 알갱이가 끌려가지 않고 옆(아래)으로 휘어요!':'🔄 자석을 뒤집었어요 → 이번엔 반대쪽(위)으로 휘어요!';
+  tvS.classList.toggle('hot',tvOn);
+ }
+ tvBtn.addEventListener('click',function(){
+  tvOn=!tvOn;tvBtn.classList.toggle('on',tvOn);tvBtn.textContent=tvOn?'🧲 자석 치우기':'🧲 자석 가져오기';
+  flipBtn.disabled=!tvOn;bMag.setAttribute('opacity',tvOn?'1':'.25');tvText();
+ });
+ flipBtn.addEventListener('click',function(){sign=-sign;tvText();});
+ var A=0.0013;
+ function yAt(x){var dd=0;if(x>200&&x<=330)dd=A*(x-200)*(x-200);else if(x>330)dd=A*16900+2*A*130*(x-330);return 110+dd*bend;}
+
+ /* 퀴즈 */
+ document.querySelectorAll('.quiz .q').forEach(function(q){
+  var ans=q.getAttribute('data-ans');
+  q.querySelectorAll('.opts button').forEach(function(b){
+   b.addEventListener('click',function(){
+    q.querySelectorAll('.opts button').forEach(function(x){x.classList.remove('right','wrong');});
+    var v=b.getAttribute('data-v');
+    b.classList.add(v===ans?'right':'wrong');
+    if(v!==ans){var r=q.querySelector('[data-v="'+ans+'"]');if(r)r.classList.add('right');}
+    q.classList.add('done');
+   });
+  });
+ });
+
+ var last=null;
+ function frame(ts){
+  if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
+  if(!paused){
+   var prev=pos;
+   if(auto){autoT+=dt;pos=autoPos(autoT);slider.value=Math.round(pos*100);}
+   else{pos+=(target-pos)*Math.min(1,dt*8);}
+   var v=dt>0?(pos-prev)/dt:0;vel+=(v-vel)*Math.min(1,dt*12);
+   fMag.setAttribute('transform','translate('+(30+250*pos).toFixed(1)+',0)');
+   var mag=Math.min(1,Math.abs(vel)/0.9);
+   bGlow.setAttribute('opacity',(mag*0.9).toFixed(2));
+   bGlass.setAttribute('fill',mag>0.15?'#fff3a6':'#fff');
+   fBase=(fBase+vel*dt*260+fLen*10)%fLen;
+   fd.forEach(function(c,ii){var p=fPath.getPointAtLength((fBase+ii*fLen/6)%fLen);c.setAttribute('cx',p.x.toFixed(1));c.setAttribute('cy',p.y.toFixed(1));});
+   var st=Math.abs(vel)<0.06?'still':(vel>0?'in':'out');
+   fArrow.setAttribute('opacity',st==='still'?'0':'1');
+   fArrow.setAttribute('transform',st==='out'?'translate(144,0) scale(-1,1)':'');
+   if(st!==lastState){lastState=st;
+    fS.textContent=st==='still'?'🛑 자석이 가만히 있어요 → 전구 꺼짐':(st==='in'?'➡️ 자석이 들어가요 → 알갱이가 달려서 전구 반짝!':'⬅️ 자석이 나와요 → 또 반짝! (알갱이는 반대로 달려요)');
+    fS.classList.toggle('hot',st!=='still');}
+   bend+=((tvOn?sign:0)-bend)*Math.min(1,dt*4);
+   dots.forEach(function(o){o.x+=170*dt;if(o.x>470)o.x-=400;o.el.setAttribute('cx',o.x.toFixed(1));o.el.setAttribute('cy',yAt(o.x).toFixed(1));});
+   var pth='M70,110';for(var xx=80;xx<=470;xx+=10)pth+=' L'+xx+','+yAt(xx).toFixed(1);tvPath.setAttribute('d',pth);
+   tvSpot.setAttribute('cy',yAt(470).toFixed(1));
+   fDown.setAttribute('opacity',bend>.5?'1':'0');fUp.setAttribute('opacity',bend<-.5?'1':'0');
+  }
+  requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+ if(reduce)setPause(true);
+})();
+</script>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+</body>
+</html>

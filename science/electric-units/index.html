@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만화로 보는 전기 단위 한눈에 보기 – 쥴, 와트, 볼트, 암페어, 킬로와트시</title>
+<style>
+:root{
+  --bg:#f7f9fc; --card:#ffffff; --ink:#1f2937; --muted:#5b6475; --line:#dfe5ee;
+  --j:#c2410c; --jbg:#fff1e6;   /* 쥴 = 주황 */
+  --w:#1864ab; --wbg:#e7f1fc;   /* 와트 = 파랑 */
+  --v:#237032; --vbg:#e9f7ec;   /* 볼트 = 초록 */
+  --a:#7048e8; --abg:#f0ecfd;   /* 암페어 = 보라 */
+  --o:#c2255c; --obg:#fde8ef;   /* 옴 = 분홍 */
+  --k:#0b6e7f; --kbg:#e3f7f9;   /* kWh = 청록 */
+  --warn:#b45309; --warnbg:#fff7e0;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px;word-break:keep-all}
+a{color:var(--w)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.hero{background:linear-gradient(135deg,#1c2b4a,#2b4c7e);color:#fff;padding:42px 0 30px}
+header.hero h1{margin:0 0 6px;font-size:clamp(26px,4.4vw,40px);line-height:1.3}
+header.hero p{margin:0;color:#dbe6f7}
+.bigtwo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.bigtwo div{border-radius:var(--radius);padding:16px 18px;color:var(--ink)}
+.bigtwo .bj{background:var(--jbg);border-left:8px solid var(--j)}
+.bigtwo .bw{background:var(--wbg);border-left:8px solid var(--w)}
+.bigtwo b{font-size:22px}
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav.toc .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;align-items:center}
+nav.toc a{flex:0 0 auto;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;background:#eef2f8;color:var(--ink)}
+nav.toc a:hover,nav.toc a:focus{background:#dbe6f7}
+#globalAnim{flex:0 0 auto;margin-left:auto;position:sticky;right:0;box-shadow:-8px 0 8px #fff}
+section{padding:34px 0 10px}
+section h2{font-size:clamp(22px,3.4vw,30px);margin:0 0 6px;line-height:1.35}
+section h2 .num{display:inline-block;min-width:38px;height:38px;line-height:38px;text-align:center;border-radius:50%;background:#1c2b4a;color:#fff;font-size:18px;margin-right:8px;vertical-align:middle}
+.lead{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 2px 8px rgba(20,40,80,.04)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tag{display:inline-block;font-weight:700;border-radius:8px;padding:0 8px;font-size:.95em}
+.tJ{background:var(--jbg);color:var(--j)} .tW{background:var(--wbg);color:var(--w)}
+.tV{background:var(--vbg);color:var(--v)} .tA{background:var(--abg);color:var(--a)}
+.tO{background:var(--obg);color:var(--o)} .tK{background:var(--kbg);color:var(--k)}
+.note{background:var(--warnbg);border:1px solid #f3d27a;border-radius:12px;padding:12px 14px;font-size:15px;color:#5c3d00;margin:12px 0}
+.note b{color:var(--warn)}
+.formula{font-size:clamp(18px,2.6vw,24px);font-weight:800;text-align:center;background:#f2f5fa;border-radius:12px;padding:12px;margin:10px 0}
+.small{font-size:14px;color:var(--muted)}
+button,.btn{font:inherit;font-size:15px;border:1px solid #b9c5d8;background:#fff;border-radius:10px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+button:hover{background:#f0f4fa}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.flip:focus-visible{outline:3px solid #f59f00;outline-offset:2px}
+button.primary{background:#1c2b4a;color:#fff;border-color:#1c2b4a}
+button.primary:hover{background:#2b4c7e}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.ctrl label{font-size:15px}
+input[type=range]{width:100%;max-width:320px;accent-color:#1c2b4a}
+input[type=number],select{font:inherit;font-size:15px;padding:5px 8px;border:1px solid #b9c5d8;border-radius:8px;background:#fff;color:var(--ink)}
+input[type=number]{width:90px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+th{background:#f2f5fa}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll-x{overflow-x:auto}
+svg text{font-family:inherit}
+.out{font-size:22px;font-weight:800}
+/* 이야기 카드 */
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.story .card{margin:0;text-align:center}
+.story .emo{font-size:44px;line-height:1.2}
+.story h4{margin:6px 0}
+/* 과학자 카드 */
+.flip{perspective:900px;cursor:pointer;min-height:210px;border:none;background:none;padding:0;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;min-height:210px;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:12px;border:2px solid var(--line);background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.flip .b{transform:rotateY(180deg);font-size:14px;line-height:1.55;justify-content:flex-start}
+.flip .unit{font-size:30px;font-weight:900}
+.flip .who{font-size:14px;color:var(--muted)}
+.flip .hint{font-size:12px;color:var(--muted);margin-top:6px}
+/* 타임라인 */
+.tl{position:relative;margin:10px 0 0;padding-left:26px}
+.tl:before{content:"";position:absolute;left:9px;top:4px;bottom:4px;width:4px;background:#cfd8e6;border-radius:4px}
+.tl li{list-style:none;position:relative;margin:0 0 12px}
+.tl li:before{content:"";position:absolute;left:-23px;top:7px;width:14px;height:14px;border-radius:50%;background:#2b4c7e;border:3px solid #fff;box-shadow:0 0 0 2px #2b4c7e}
+.tl b{display:inline-block;min-width:76px}
+/* 막대 */
+.bar{height:28px;background:#eef2f8;border-radius:8px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;width:0;border-radius:8px;transition:width .15s linear}
+.bar span{position:absolute;left:10px;top:2px;font-size:14px;font-weight:700}
+.apples{font-size:26px;letter-spacing:2px;min-height:40px}
+/* 멀티탭 */
+.appl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.appl label{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;background:#fff;font-size:15px}
+.appl label.sel{border-color:var(--w);background:var(--wbg)}
+.appl input{width:18px;height:18px}
+.meter{height:34px;border-radius:10px;background:#eef2f8;position:relative;overflow:hidden;margin-top:10px}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:0;transition:width .3s,background .3s}
+.meter .lim{position:absolute;top:-4px;bottom:-4px;width:3px;background:#c92a2a}
+.meter span{position:absolute;left:10px;top:4px;font-weight:800}
+/* 짝 카드 */
+.pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pairs .flip{min-height:170px}
+.pairs .flip .in{min-height:170px}
+.pairs .f{font-size:26px;font-weight:900}
+.pairs .b{font-size:15px;justify-content:center}
+/* 퀴즈 */
+.q{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.q p{margin:0 0 8px;font-weight:700}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px}
+.q button.ok{background:#d3f9d8;border-color:#2f9e44;color:#1b5e20}
+.q button.no{background:#ffe3e3;border-color:#c92a2a;color:#8a1c1c}
+.q .fb{margin-top:8px;font-size:15px;min-height:1.2em}
+footer{margin:30px 0 0;padding:24px 0 40px;background:#1c2b4a;color:#dbe6f7;font-size:14px}
+footer h3{color:#fff;margin-top:0}
+canvas{width:100%;height:auto;display:block;border-radius:12px;background:#f5f9ff}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;margin-top:6px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.dot{width:14px;height:14px;border-radius:4px;display:inline-block}
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.readouts div{border-radius:12px;padding:10px;text-align:center}
+.readouts b{display:block;font-size:22px}
+
+/* ===== 만화 ===== */
+.em{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.cast{display:grid;grid-template-columns:auto repeat(3,1fr);gap:10px;margin-top:16px;align-items:center}
+.cast .ct{color:#ffd43b;font-size:15px}
+.castc{background:#fff;color:#1f2937;border:2.5px solid #222;border-radius:14px;padding:8px 10px;display:flex;gap:10px;align-items:center}
+.castc svg{width:52px;height:68px;flex:0 0 auto}
+.castc b{font-size:17px}header.hero .castc p{margin:0;font-size:13px;color:#495057;line-height:1.4}
+details.comic{margin:6px 0 18px;background:#fffaf0 radial-gradient(#efe0bf 1.1px,transparent 1.3px) 0 0/14px 14px;border:3px solid #222;border-radius:16px;padding:10px 14px 18px}
+details.comic>summary{cursor:pointer;font-weight:900;font-size:18px;padding:4px 2px;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+details.comic>summary::-webkit-details-marker{display:none}
+details.comic>summary::before{content:"▼";font-size:13px;transition:transform .2s}
+details.comic:not([open])>summary::before{transform:rotate(-90deg)}
+details.comic .cnt{background:#ffd43b;border:2px solid #222;border-radius:999px;padding:0 9px;font-size:14px}
+details.comic .hint{font-size:13px;font-weight:400;color:#555;margin-left:auto}
+.comic .panels{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;margin-top:16px}
+.comic .panel{margin:0;background:#fff;border:3px solid #222;border-radius:6px;box-shadow:5px 5px 0 #222;padding:12px;display:flex;flex-direction:column;gap:10px;position:relative}
+.comic .pn{position:absolute;top:-14px;left:-12px;background:#ffd43b;border:2.5px solid #222;border-radius:50%;width:32px;height:32px;font-weight:900;display:grid;place-items:center;font-size:15px}
+.comic .cap{background:#fff3bf;border:2px solid #222;padding:6px 10px;font-size:15.5px;border-radius:3px;line-height:1.6}
+.comic svg.scene{width:100%;height:auto;display:block;border:2px solid #222;border-radius:4px;background:#fff}
+.comic .scene text{font-family:"Pretendard","Malgun Gothic","Noto Sans KR",sans-serif}
+.comic .scene text.em{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.comic .nm{font-size:13px;font-weight:800;fill:#222;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.comic .bub{position:relative;align-self:flex-start;max-width:94%;background:var(--bb,#fff);border:2.5px solid #222;border-radius:18px;padding:6px 13px 8px;font-size:16px;margin-top:6px;line-height:1.6}
+.comic .bub::before,.comic .bub::after{content:"";position:absolute;left:24px;border:10px solid transparent}
+.comic .bub::before{top:-21px;border-bottom-color:#222}
+.comic .bub::after{top:-16px;border-bottom-color:var(--bb,#fff)}
+.comic .bub.r{align-self:flex-end}.comic .bub.r::before,.comic .bub.r::after{left:auto;right:24px}
+.comic .who{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:#444;margin-bottom:1px}
+.comic .av{width:26px;height:26px;border-radius:50%;background:#fff;border:1.5px solid #222}
+.comic .pbtn{position:absolute;top:-15px;right:12px;font-size:12px;padding:2px 8px;border:2px solid #222;background:#fff;font-weight:700;color:#222}
+.csum{display:flex;gap:12px;align-items:center;background:#fff9db;border:3px solid #222;border-radius:16px;padding:12px 16px;margin:18px 0 4px;box-shadow:4px 4px 0 #f08c00}
+.csum svg{width:50px;height:66px;flex:0 0 auto}
+.csum .st{display:block;font-size:14px;color:#a35b00}
+.csum p{margin:0;font-size:17px}
+.comic .spin{transform-box:fill-box;transform-origin:center;animation:c-spin 3s linear infinite}
+.comic .spinslow{transform-box:fill-box;transform-origin:center;animation:c-spin 14s linear infinite}
+@keyframes c-spin{to{transform:rotate(360deg)}}
+.comic .fall{animation:c-fall 4s ease-in infinite}
+@keyframes c-fall{0%{transform:translateY(0)}85%,100%{transform:translateY(72px)}}
+.comic .str{transform-box:fill-box;transform-origin:top;animation:c-str 4s ease-in infinite}
+@keyframes c-str{0%{transform:scaleY(1)}85%,100%{transform:scaleY(4.27)}}
+.comic .therm{transform-box:fill-box;transform-origin:bottom;animation:c-therm 4s ease-in infinite}
+@keyframes c-therm{0%{transform:scaleY(.45)}85%,100%{transform:scaleY(.62)}}
+.comic .smoke{transform-box:fill-box;transform-origin:center;animation:c-smoke 2.4s ease-out infinite}
+.comic .smoke.d2{animation-delay:.8s}.comic .smoke.d3{animation-delay:1.6s}
+@keyframes c-smoke{0%{transform:translate(0,0) scale(.6);opacity:.9}100%{transform:translate(8px,-34px) scale(1.5);opacity:0}}
+.comic .flow{animation:c-flow 1s linear infinite}.comic .flowslow{animation:c-flow 3.5s linear infinite}
+@keyframes c-flow{to{stroke-dashoffset:-36}}
+.comic .slideA{animation:c-slideA 3s linear infinite}.comic .slideB{animation:c-slideB 1s linear infinite}
+@keyframes c-slideA{to{transform:translateX(60px)}}@keyframes c-slideB{to{transform:translateX(20px)}}
+.comic .bob{animation:c-bob 1.2s ease-in-out infinite alternate}@keyframes c-bob{to{transform:translateY(-6px)}}
+.comic .climbS{animation:c-climbS 9s linear infinite}.comic .climbF{animation:c-climbF 9s linear infinite}
+@keyframes c-climbS{0%{transform:translate(0,0)}88%,100%{transform:translate(220px,-120px)}}
+@keyframes c-climbF{0%{transform:translate(0,0)}22%,100%{transform:translate(220px,-120px)}}
+.comic .grow{transform-box:fill-box;transform-origin:left;animation:c-grow 3s ease-out infinite}
+@keyframes c-grow{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
+.comic .drive{animation:c-drive 3s linear infinite}@keyframes c-drive{0%{transform:translateX(0)}100%{transform:translateX(-250px)}}
+.comic .blink{animation:c-blink 1s steps(2) infinite}@keyframes c-blink{50%{opacity:.3}}
+.comic .glow{animation:c-glow 1.4s ease-in-out infinite alternate}@keyframes c-glow{to{opacity:.35}}
+.comic .blow{animation:c-blow .8s linear infinite}@keyframes c-blow{0%{transform:translateX(0);opacity:1}100%{transform:translateX(-10px);opacity:.15}}
+.comic .panel.wide{grid-column:1/-1}
+.comic .panel.side{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}.comic .panel.side .st{display:flex;flex-direction:column;gap:10px}
+.comic .part{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:8px 0 -4px}
+.comic .part span{background:#222;color:#ffd43b;font-weight:900;font-size:17px;border-radius:8px;padding:3px 12px;flex:0 0 auto}
+.comic .part::after{content:"";flex:1;border-top:3px dashed #222}
+.comic .jgS{animation:c-jgS 1.6s ease-in-out infinite alternate}@keyframes c-jgS{0%{transform:translate(-1.5px,1px)}50%{transform:translate(1.5px,-1.5px)}100%{transform:translate(1px,2px)}}
+.comic .jgF{animation:c-jgF .26s linear infinite alternate}@keyframes c-jgF{0%{transform:translate(-5px,3px)}33%{transform:translate(4px,-5px)}66%{transform:translate(-3px,-2px)}100%{transform:translate(5px,4px)}}
+.comic .k1{animation-delay:-.4s;animation-direction:alternate-reverse}.comic .k2{animation-delay:-.9s}
+.comic .rub{animation:c-rub .35s ease-in-out infinite alternate}@keyframes c-rub{to{transform:translateX(8px)}}
+.steps li{margin-bottom:7px}
+.comic .feath{animation:c-feath 4.5s ease-in-out infinite}@keyframes c-feath{0%{transform:translate(170px,50px)}35%{transform:translate(0,0)}50%{transform:translate(0,0)}100%{transform:translate(250px,-70px)}}
+.comic .drift{animation:c-drift 3.2s linear infinite}@keyframes c-drift{0%{transform:translateX(0);opacity:0}10%{opacity:1}88%{opacity:1}100%{transform:translateX(360px);opacity:0}}
+.comic .swing{transform-box:fill-box;transform-origin:center;animation:c-swing 2.4s ease-in-out infinite alternate}@keyframes c-swing{0%{transform:rotate(0)}100%{transform:rotate(45deg)}}
+.htl{list-style:none;padding:0 0 0 4px;margin:12px 0 6px;border-left:4px solid #ffd43b}
+.htl li{position:relative;padding:2px 0 12px 20px}
+.htl li::before{content:"";position:absolute;left:-12px;top:8px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #f59f00}
+.htl .yr{font-weight:900;color:#a35b00}
+.htl .got{display:block;background:#f2f5fa;border-radius:8px;padding:4px 10px;margin-top:4px;font-size:15px}
+#ohmNeedle{transform-origin:210px 56px;transition:transform .6s ease}
+@media (prefers-reduced-motion:reduce){#ohmNeedle{transition:none}}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.comic .pop{transform-box:fill-box;transform-origin:center;animation:c-pop 1.3s ease-in-out infinite alternate}@keyframes c-pop{to{transform:scale(1.13)}}
+body.cpaused .comic *,.comic .panel.paused *{animation-play-state:paused!important}
+@media(max-width:760px){.comic .panels{grid-template-columns:1fr}.comic .panel.side{grid-template-columns:1fr}.cast{grid-template-columns:repeat(3,1fr);gap:6px}.cast .ct{grid-column:1/-1}.castc{flex-direction:column;text-align:center;gap:2px;padding:6px 4px}.castc svg{width:40px;height:52px}.castc b{font-size:15px}header.hero .castc p{font-size:11.5px}details.comic{padding:8px 10px 16px}details.comic .hint{display:none}}
+
+/* ===== 11장 노선도 ===== */
+.comic .scene.mob{display:none}@media(max-width:760px){.comic .scene.dsk{display:none}.comic .scene.mob{display:block}}
+.comic .hop{animation:c-hop 2.4s ease-in-out infinite}@keyframes c-hop{0%,15%{transform:translateX(0)}70%,100%{transform:translateX(102px)}}
+.comic .push{animation:c-push 1.6s ease-in-out infinite alternate}@keyframes c-push{to{transform:translateX(58px)}}
+.rbtns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.rbtns button{border:2.5px solid var(--c);color:var(--c);font-weight:800;background:#fff}
+.rbtns button.on{background:var(--c);color:#fff}
+.rmap{display:grid;grid-template-columns:118px repeat(4,1fr);row-gap:6px;align-items:center;margin:4px 0 14px}
+.rmap .hd{text-align:center;font-weight:900;font-size:15px;line-height:1.3;padding-bottom:6px}
+.rmap .hd span{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.rmap .rname{font-weight:900;font-size:14px;color:var(--c);transition:opacity .2s}
+.rmap .rc{position:relative;min-height:52px;display:flex;align-items:center;justify-content:center;transition:opacity .2s}
+.rmap .rc::before{content:"";position:absolute;left:0;right:0;top:50%;height:8px;margin-top:-4px;background:var(--c);z-index:0}
+.rmap .rc.first::before{left:50%}.rmap .rc.last::before{right:50%}.rmap .rc.none::before{display:none}
+.rmap .stp{position:relative;z-index:1;border:3px solid var(--c);background:#fff;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;line-height:1.35;max-width:94%;color:var(--ink)}
+.rmap .dim{opacity:.22}
+.rdetail h4{margin:0 0 8px;font-size:19px}
+.rsteps{list-style:none;padding:0;margin:0}
+.rsteps li{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 0 12px;border-left:6px solid var(--c);padding-left:14px;position:relative}
+.rsteps li::before{content:"";position:absolute;left:-13px;top:14px;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--c)}
+.rsteps li.pass{opacity:.7}.rsteps li.pass::before{background:var(--c);border-color:#fff;box-shadow:0 0 0 2px var(--c);width:12px;height:12px;left:-9px;top:18px}
+.rbadge b{display:block;font-size:16px}.rbadge span{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.terms span{font-size:13px;background:#f2f5fa;border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.rgo{display:inline-block;margin-top:6px;font-size:14px;font-weight:700}
+details.rq{margin-top:10px;border:2.5px solid var(--c);border-radius:12px;padding:8px 12px;background:#fff}
+details.rq summary{cursor:pointer;font-weight:800}
+details.rq p{margin:8px 0 0}
+.symt td:first-child{white-space:nowrap}
+@media(max-width:760px){.rmap{display:none}.rsteps li{grid-template-columns:1fr;gap:4px}.symt{font-size:13.5px}.symt th,.symt td{padding:7px 4px}.symt td:first-child{white-space:normal}}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .grid2,.grid3,.story,.bigtwo,.pairs{grid-template-columns:1fr}
+  .grid5{grid-template-columns:repeat(2,1fr)}
+  .readouts{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.flip .in,.bar i,.meter i{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#222"/></marker>
+  <!-- 도윤/하루 (옷 색 = currentColor) -->
+  <symbol id="kid" viewBox="0 0 100 140">
+    <rect x="36" y="116" width="11" height="22" rx="5" fill="#2b3a67" stroke="#222" stroke-width="2"/>
+    <rect x="53" y="116" width="11" height="22" rx="5" fill="#2b3a67" stroke="#222" stroke-width="2"/>
+    <path d="M30 122 Q28 84 50 82 Q72 84 70 122 Z" fill="currentColor" stroke="#222" stroke-width="2.5"/>
+    <circle cx="50" cy="48" r="32" fill="#ffe0c2" stroke="#222" stroke-width="2.5"/>
+    <path d="M18 46 Q16 13 50 14 Q84 13 82 46 Q77 30 64 27 Q56 36 40 33 Q27 33 18 46Z" fill="#3b2a20" stroke="#222" stroke-width="2"/>
+    <circle cx="28" cy="60" r="5" fill="#ff8787" opacity=".55"/><circle cx="72" cy="60" r="5" fill="#ff8787" opacity=".55"/>
+  </symbol>
+  <symbol id="arms" viewBox="0 0 100 140">
+    <path d="M32 92 Q20 104 24 118 M68 92 Q80 104 76 118" fill="none" stroke="#222" stroke-width="9" stroke-linecap="round"/>
+    <path d="M32 92 Q20 104 24 118 M68 92 Q80 104 76 118" fill="none" stroke="#ffe0c2" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="armup" viewBox="0 0 100 140">
+    <path d="M32 92 Q20 104 24 118 M68 92 Q80 78 80 58" fill="none" stroke="#222" stroke-width="9" stroke-linecap="round"/>
+    <path d="M32 92 Q20 104 24 118 M68 92 Q80 78 80 58" fill="none" stroke="#ffe0c2" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <!-- 찌릿이 (전기 요정) -->
+  <symbol id="zz" viewBox="0 0 100 140">
+    <path d="M54 2 L40 26 L52 26 L44 46 L66 18 L54 18 L60 2Z" fill="#ffd43b" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M16 84 L4 72 M84 84 L96 72" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="38" cy="132" rx="10" ry="6" fill="#f59f00" stroke="#222" stroke-width="2"/>
+    <ellipse cx="62" cy="132" rx="10" ry="6" fill="#f59f00" stroke="#222" stroke-width="2"/>
+    <circle cx="50" cy="80" r="38" fill="#ffd43b" stroke="#222" stroke-width="3"/>
+    <circle cx="27" cy="88" r="6" fill="#ff8787" opacity=".6"/><circle cx="73" cy="88" r="6" fill="#ff8787" opacity=".6"/>
+  </symbol>
+  <!-- 과학자/어른 (넥타이 색 = currentColor) -->
+  <symbol id="sci" viewBox="0 0 100 140">
+    <rect x="36" y="118" width="11" height="20" rx="4" fill="#495057" stroke="#222" stroke-width="2"/>
+    <rect x="53" y="118" width="11" height="20" rx="4" fill="#495057" stroke="#222" stroke-width="2"/>
+    <path d="M26 124 Q24 84 50 81 Q76 84 74 124Z" fill="#fff" stroke="#222" stroke-width="2.5"/>
+    <path d="M44 83 L50 106 L56 83Z" fill="currentColor" stroke="#222" stroke-width="1.5"/>
+    <path d="M30 92 Q18 106 22 120 M70 92 Q82 106 78 120" fill="none" stroke="#222" stroke-width="10" stroke-linecap="round"/>
+    <path d="M30 92 Q18 106 22 120 M70 92 Q82 106 78 120" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="22" cy="122" r="5" fill="#ffe0c2" stroke="#222" stroke-width="1.5"/><circle cx="78" cy="122" r="5" fill="#ffe0c2" stroke="#222" stroke-width="1.5"/>
+    <circle cx="50" cy="48" r="31" fill="#ffe0c2" stroke="#222" stroke-width="2.5"/>
+    <path d="M20 54 Q11 34 27 22 Q22 40 29 47Z M80 54 Q89 34 73 22 Q78 40 71 47Z" fill="#ced4da" stroke="#222" stroke-width="2"/>
+    <path d="M33 21 Q50 9 67 21 Q50 16 33 21Z" fill="#ced4da" stroke="#222" stroke-width="2"/>
+    <circle cx="38" cy="50" r="9.5" fill="none" stroke="#222" stroke-width="2"/><circle cx="62" cy="50" r="9.5" fill="none" stroke="#222" stroke-width="2"/>
+    <path d="M47.5 50 H52.5" stroke="#222" stroke-width="2"/>
+  </symbol>
+  <!-- 표정 -->
+  <symbol id="f-smile" viewBox="0 0 100 140"><circle cx="38" cy="50" r="4" fill="#222"/><circle cx="62" cy="50" r="4" fill="#222"/><path d="M41 62 Q50 71 59 62" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="f-grin" viewBox="0 0 100 140"><path d="M32 52 Q38 44 44 52 M56 52 Q62 44 68 52" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M39 60 Q50 78 61 60 Z" fill="#e03131" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+  <symbol id="f-wow" viewBox="0 0 100 140"><path d="M30 37 Q38 31 45 36 M55 36 Q62 31 70 37" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/><circle cx="38" cy="50" r="6" fill="#222"/><circle cx="40" cy="48" r="2" fill="#fff"/><circle cx="62" cy="50" r="6" fill="#222"/><circle cx="64" cy="48" r="2" fill="#fff"/><ellipse cx="50" cy="67" rx="5" ry="7" fill="#7a1f1f" stroke="#222" stroke-width="2"/></symbol>
+  <symbol id="f-hmm" viewBox="0 0 100 140"><path d="M31 42 L44 43 M56 39 Q62 34 69 39" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/><circle cx="38" cy="50" r="4" fill="#222"/><circle cx="62" cy="50" r="4" fill="#222"/><path d="M42 66 Q46 62 50 65 Q54 68 58 64" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="f-worry" viewBox="0 0 100 140"><path d="M31 41 L44 37 M56 37 L69 41" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/><circle cx="38" cy="50" r="4" fill="#222"/><circle cx="62" cy="50" r="4" fill="#222"/><path d="M42 68 Q50 61 58 68" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="f-angry" viewBox="0 0 100 140"><path d="M30 38 L45 44 M55 44 L70 38" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="51" r="4" fill="#222"/><circle cx="62" cy="51" r="4" fill="#222"/><path d="M42 67 L58 65" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="f-wink" viewBox="0 0 100 140"><path d="M32 51 Q38 45 44 51" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="50" r="4" fill="#222"/><path d="M40 60 Q50 74 60 60 Z" fill="#e03131" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>⚡ 전기 단위, 만화와 그림으로 한 번에 이해하기</h1>
+    <p>쥴(J) · 와트(W) · 볼트(V) · 암페어(A) · 옴(Ω) · 킬로와트시(kWh) · mAh</p>
+    <div class="bigtwo">
+      <div class="bj"><b>🔋 쥴(J) = 에너지의 "양"</b><br>모두 얼마나 썼나? 자동차로 치면 <b>간 거리(km)</b></div>
+      <div class="bw"><b>🚀 와트(W) = 쓰는 "빠르기"</b><br>1초에 얼마나 쓰나? 자동차로 치면 <b>속도(km/h)</b></div>
+    </div>
+    <div class="cast" id="cast"></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="목차">
+  <div class="wrap">
+    <a href="#why">1 왜 생겼나</a><a href="#joule">2 쥴</a><a href="#watt">3 와트</a>
+    <a href="#vao">4 볼트·암페어·옴</a><a href="#vxa">5 W=V×A</a><a href="#kwh">6 kWh·요금</a>
+    <a href="#bat">7 배터리</a><a href="#food">8 칼로리</a><a href="#pairs">9 헷갈리는 짝</a><a href="#sum">10 총정리·퀴즈</a><a href="#next">11 중·고등학교로</a>
+    <button id="globalAnim" type="button" aria-pressed="false">⏸ 모든 움직임 멈춤</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1. 왜 생겼나 -->
+<section id="why">
+  <h2><span class="num">1</span>단위는 왜 생겼을까?</h2>
+  <p class="lead">"얼마나?"를 모두가 똑같이 말하려고 생겼어요. 도윤이와 하루의 <b>뼘 싸움</b>에서 시작하는 12컷 만화로 따라가 봐요.</p>
+  <div class="card">
+    <h3 style="margin-top:0">👆 카드를 눌러 보세요: 단위 이름의 주인</h3>
+    <div class="grid5" id="sciCards">
+      <button class="flip" type="button" aria-label="와트 카드 뒤집기"><div class="in">
+        <div class="f" style="border-color:var(--w)"><div class="unit" style="color:var(--w)">W</div><div>와트</div><div class="who">제임스 와트 (영국)</div><div class="hint">눌러서 뒤집기</div></div>
+        <div class="b" style="border-color:var(--w)"><b>증기기관을 크게 개선</b>기계를 팔려고 "말 몇 마리 몫인지(마력)"를 재는 법을 만들었어요. 그래서 <b>빠르기</b> 단위에 이름이 붙었어요.</div>
+      </div></button>
+      <button class="flip" type="button" aria-label="쥴 카드 뒤집기"><div class="in">
+        <div class="f" style="border-color:var(--j)"><div class="unit" style="color:var(--j)">J</div><div>쥴</div><div class="who">제임스 줄 (영국)</div><div class="hint">눌러서 뒤집기</div></div>
+        <div class="b" style="border-color:var(--j)"><b>움직임과 열이 같은 것임을 증명</b>추를 떨어뜨려 물을 휘저으면 물이 따뜻해진다는 실험으로 "에너지"를 숫자로 보여 줬어요.</div>
+      </div></button>
+      <button class="flip" type="button" aria-label="볼트 카드 뒤집기"><div class="in">
+        <div class="f" style="border-color:var(--v)"><div class="unit" style="color:var(--v)">V</div><div>볼트</div><div class="who">알레산드로 볼타 (이탈리아)</div><div class="hint">눌러서 뒤집기</div></div>
+        <div class="b" style="border-color:var(--v)"><b>최초의 전지를 만듦 (1800년)</b>금속판과 소금물 적신 천을 쌓아서 전기를 계속 밀어내는 장치를 만들었어요. 그래서 <b>미는 힘</b> 단위가 됐어요.</div>
+      </div></button>
+      <button class="flip" type="button" aria-label="암페어 카드 뒤집기"><div class="in">
+        <div class="f" style="border-color:var(--a)"><div class="unit" style="color:var(--a)">A</div><div>암페어</div><div class="who">앙드레마리 앙페르 (프랑스)</div><div class="hint">눌러서 뒤집기</div></div>
+        <div class="b" style="border-color:var(--a)"><b>전류와 자석의 관계를 연구</b>전기가 흐르는 전선끼리 서로 당기거나 미는 것을 연구했어요. 그래서 <b>흐르는 양</b> 단위가 됐어요.</div>
+      </div></button>
+      <button class="flip" type="button" aria-label="옴 카드 뒤집기"><div class="in">
+        <div class="f" style="border-color:var(--o)"><div class="unit" style="color:var(--o)">Ω</div><div>옴</div><div class="who">게오르크 옴 (독일)</div><div class="hint">눌러서 뒤집기</div></div>
+        <div class="b" style="border-color:var(--o)"><b>옴의 법칙을 찾음</b>미는 힘(V), 흐르는 양(A), 막는 정도(Ω) 사이의 규칙을 실험으로 찾았어요. 그래서 <b>막는 정도</b> 단위가 됐어요.</div>
+      </div></button>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 쥴 -->
+<section id="joule">
+  <h2><span class="num">2</span><span class="tag tJ">쥴 J</span> 에너지의 "양"</h2>
+  <p class="lead">1840년대 영국, 맥주 공장집 아들 제임스 줄이 한 실험부터 볼게요.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">🎬 줄의 실험 (애니메이션)</h3>
+      <svg id="jouleSvg" viewBox="0 0 360 260" role="img" aria-label="추가 떨어지면 줄이 날개를 돌리고 물이 데워지는 실험 그림">
+        <!-- 도르래 -->
+        <circle cx="310" cy="30" r="14" fill="#adb5bd"/>
+        <line x1="110" y1="30" x2="296" y2="30" stroke="#495057" stroke-width="2"/>
+        <line id="jRope" x1="324" y1="30" x2="324" y2="70" stroke="#495057" stroke-width="2"/>
+        <g id="jWeight"><rect x="306" y="70" width="36" height="36" rx="5" fill="#495057"/><text x="324" y="93" fill="#fff" font-size="13" text-anchor="middle">추</text></g>
+        <!-- 축 -->
+        <line x1="110" y1="30" x2="110" y2="190" stroke="#495057" stroke-width="4"/>
+        <!-- 통 -->
+        <rect x="40" y="110" width="140" height="120" rx="10" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>
+        <g id="jPaddle" transform="translate(110 175)">
+          <rect x="-50" y="-6" width="100" height="12" rx="3" fill="#868e96"/>
+          <rect x="-6" y="-30" width="12" height="60" rx="3" fill="#868e96" opacity=".6"/>
+        </g>
+        <!-- 온도계 -->
+        <rect x="200" y="120" width="18" height="110" rx="9" fill="#fff" stroke="#adb5bd" stroke-width="2"/>
+        <rect id="jTherm" x="204" y="200" width="10" height="26" rx="5" fill="#e03131"/>
+        <circle cx="209" cy="232" r="11" fill="#e03131"/>
+        <text x="228" y="140" font-size="13" fill="#495057">온도계</text>
+        <text id="jTemp" x="228" y="160" font-size="15" font-weight="700" fill="#e03131">+0.00℃</text>
+        <text x="58" y="250" font-size="13" fill="#1971c2">물 + 날개</text>
+        <text id="jStep" x="10" y="20" font-size="14" font-weight="700" fill="#c2410c">① 추가 떨어진다</text>
+      </svg>
+      <div class="ctrl"><button type="button" id="jouleBtn">⏸ 멈춤</button><span class="small">움직임 빠르기와 온도 숫자는 이해를 돕기 위한 것이에요(실제 측정값 아님). 실제로는 아주 조금, 1℃도 안 되게 올라가요.</span></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">무엇을 알아냈을까?</h3>
+      <ol>
+        <li><b>추가 떨어진다</b> (높이 에너지)</li>
+        <li><b>날개가 돈다</b> (움직이는 에너지)</li>
+        <li><b>물이 따뜻해진다</b> (열 에너지): 날개가 물 알갱이를 더 빨리 흔들어서예요. 아래 🔍 돋보기 그림에서 볼 수 있어요.</li>
+      </ol>
+      <p>그때까지 사람들은 "움직이는 힘"과 "열"을 <b>전혀 다른 것</b>이라고 생각했어요. 줄은 둘이 <b>같은 것이고 모양만 바뀐다</b>는 걸 숫자로 보여 줬어요.</p>
+      <p>이렇게 모양을 바꾸며 옮겨 다니는 것이 <b>에너지</b>예요. 그 양을 재는 단위에 줄의 이름을 붙여 <span class="tag tJ">쥴(J)</span>이라고 해요.</p>
+      <div class="note"><b>정식 정의:</b> 1J = 1뉴턴(N)의 힘으로 물건을 1m 밀 때 드는 에너지</div>
+    </div>
+  </div>
+
+  <div class="card" id="warmCard">
+    <h3 style="margin-top:0">🔍 날개가 돌면 물은 왜 따뜻해질까? (돋보기로 크게 본 그림)</h3>
+    <p>줄의 물통 속 물을 아주아주 크게 확대했다고 생각해 보세요. <b>🌀 날개 돌리기</b>를 누르면 무슨 일이 생기는지 볼 수 있어요.</p>
+    <div class="grid2">
+      <div>
+        <canvas id="heat" width="520" height="320" role="img" aria-label="크게 확대한 물통 속에서 날개가 돌며 물 알갱이를 치면, 맞은 알갱이가 빨라지고 다른 알갱이와 부딪히며 전체가 빨라지고 온도계가 올라가는 그림"></canvas>
+        <div class="ctrl">
+          <button type="button" class="primary" id="heatPaddle">🌀 날개 돌리기</button>
+          <button type="button" id="heatBtn">⏸ 멈춤</button>
+          <button type="button" id="heatReset">↺ 처음부터</button>
+        </div>
+        <div class="meter"><i id="heatBar"></i><span id="heatTxt">알갱이 평균 빠르기: 처음의 1.0배</span></div>
+        <p class="small" id="heatMsg" aria-live="polite">지금은 날개가 멈춰 있어요. 그래도 알갱이들은 늘 조금씩 흔들려요.</p>
+        <div class="legend"><span><i class="dot" style="background:#74c0fc"></i>느린 알갱이</span><span><i class="dot" style="background:#ff922b"></i>빨라진 알갱이</span><span><i class="dot" style="background:#fff;border:3px solid #f59f00"></i>방금 날개에 맞음</span><span><i class="dot" style="background:#adb5bd"></i>칸막이</span></div>
+      </div>
+      <div>
+        <ol class="steps">
+          <li><b>물은 아주 작은 알갱이(물 분자)가 모인 거예요.</b> 너무 작아서 보통 현미경으로도 안 보여요. 물 한 방울 속 알갱이 수가 지구의 모든 바닷가 모래알 수보다 많다고 해요.</li>
+          <li><b>알갱이들은 늘 흔들려요.</b> 물이 가만히 있어 보여도, 속에서는 알갱이들이 쉬지 않고 흔들리며 서로 부딪혀요.</li>
+          <li><b>날개가 알갱이를 툭툭 쳐요.</b> 맞은 알갱이는 더 빨라지고, 옆 알갱이와 부딪히면서 빠르기를 나눠 줘요. 당구공이 부딪히는 것과 비슷해요.</li>
+          <li><b>칸막이가 물이 통째로 도는 걸 막아요.</b> 줄의 물통 안에는 움직이지 않는 칸막이가 있었어요. 그래서 물이 날개와 함께 빙글빙글 돌지 못하고, 서로 부딪히며 마구 섞였어요.</li>
+          <li><b>알갱이가 빨리 흔들릴수록 = 온도가 높아요.</b> 온도계는 알갱이들이 평균적으로 얼마나 빨리 흔들리는지를 재는 도구예요.</li>
+        </ol>
+        <div class="formula" style="font-size:17px">추의 높이 에너지 → 날개의 움직이는 에너지 → 물 알갱이의 흔들림 (= 열 에너지)</div>
+      </div>
+    </div>
+    <h3 style="margin:16px 0 6px">✋ 우리 주변에서도 똑같은 일이 일어나요</h3>
+    <table>
+      <tr><th>해 보기</th><th>무슨 일이 생길까?</th><th>왜 그럴까?</th></tr>
+      <tr><td>🤲 추운 날 손바닥을 빠르게 비비기</td><td>손이 따뜻해져요</td><td>비비는 움직임이 손바닥 알갱이를 더 빨리 흔들어요</td></tr>
+      <tr><td>✏️ 지우개로 종이를 세게 여러 번 문지르기</td><td>지우개 끝이 따뜻해져요</td><td>문지르는 움직임이 열로 바뀌어요</td></tr>
+      <tr><td>🚲 내리막에서 자전거 브레이크를 오래 잡기</td><td>바퀴 테나 브레이크가 뜨거워져요 (바로 만지면 데일 수 있어요!)</td><td>달리던 자전거의 움직이는 에너지가 열로 바뀌면서 자전거가 느려져요</td></tr>
+    </table>
+    <div class="note"><b>그림의 한계:</b> 알갱이의 크기·색깔·빠르기·개수는 이해를 돕기 위한 것이에요(실제 측정값 아님). 진짜 물 알갱이는 색이 없고, 훨씬 더 많고, 실온에서도 1초에 수백 m를 움직일 만큼 빨라요. 날개를 멈춰도 물은 바로 식지 않고, 주변으로 열이 조금씩 빠져나가며 천천히 식어요. 이 그림은 그 과정을 빨리 감기로 보여 줘요.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">🍎 1쥴 감 잡기: 사과 들어 올리기</h3>
+    <p>사과 1개(약 100g)를 바닥에서 1m 들어 올리면 약 <b>1J</b>이에요. 슬라이더를 움직여 보세요.</p>
+    <div class="grid2">
+      <div>
+        <label for="appleN">사과 개수: <b id="appleNv">1</b>개</label><br><input id="appleN" type="range" min="1" max="20" value="1">
+        <br><label for="appleH">들어 올리는 높이: <b id="appleHv">1</b>m</label><br><input id="appleH" type="range" min="1" max="10" value="1">
+      </div>
+      <div>
+        <div class="apples" id="appleVis" aria-hidden="true">🍎</div>
+        <div>필요한 에너지 ≈ <span class="out" id="appleJ" style="color:var(--j)">1 J</span></div>
+        <div class="small" id="appleCalc">사과 1개 × 1m ≈ 1J</div>
+      </div>
+    </div>
+    <div class="note"><b>1J은 아주 작아요!</b> 사과 20개를 10m(아파트 3~4층) 들어 올려도 약 200J이에요. 휴대폰 한 번 충전에는 약 <b>70,000J</b>이 들어요. 그래서 일상에서는 1,000배인 <b>kJ(킬로쥴)</b>이나, 뒤에 나올 <b>kWh</b>를 더 많이 써요.<br><span class="small">(정확히는 100g × 1m ≈ 0.98J이라 "약 1J"이라고 해요.)</span></div>
+  </div>
+</section>
+
+<!-- 3. 와트 -->
+<section id="watt">
+  <h2><span class="num">3</span><span class="tag tW">와트 W</span> 에너지를 쓰는 "빠르기"</h2>
+  <p class="lead">1700년대 후반, 제임스 와트는 증기기관을 팔면서 "이 기계는 말 몇 마리 몫이에요?"라는 질문을 받았어요.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">🐎 마력에서 와트로</h3>
+      <svg viewBox="0 0 360 150" role="img" aria-label="말 한 마리는 약 746와트, 증기기관은 말 여러 마리 몫">
+        <text x="40" y="70" font-size="54">🐎</text>
+        <text x="20" y="110" font-size="14" fill="#495057">말 1마리가 일하는 빠르기</text>
+        <text x="20" y="132" font-size="16" font-weight="700" fill="#1971c2">= 1마력 ≈ 735~746W</text>
+        <text x="200" y="60" font-size="30">🚂</text>
+        <text x="245" y="58" font-size="16" font-weight="700">= 🐎🐎🐎…</text>
+        <text x="200" y="95" font-size="14" fill="#495057">기계가 말 몇 마리 몫인지</text>
+        <text x="200" y="115" font-size="14" fill="#495057">숫자로 비교할 수 있게 됨</text>
+      </svg>
+      <p class="small">마력은 "1초에 얼마나 많은 일을 하나"를 잰 단위예요. 나중에 이 "빠르기"를 재는 기본 단위에 와트의 이름을 붙였어요. (마력은 나라마다 정의가 조금 달라 735W 또는 746W예요.)</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">🚗 쥴과 와트는 거리와 속도</h3>
+      <table>
+        <tr><th>자동차</th><th>에너지</th></tr>
+        <tr><td>속도 (km/h)</td><td><span class="tag tW">와트 W</span> 1초에 얼마나 쓰나</td></tr>
+        <tr><td>달린 시간</td><td>쓴 시간 (초)</td></tr>
+        <tr><td>간 거리 (km)</td><td><span class="tag tJ">쥴 J</span> 모두 얼마나 썼나</td></tr>
+      </table>
+      <div class="formula"><span style="color:var(--w)">W</span> × 초 = <span style="color:var(--j)">J</span></div>
+      <p class="small" style="margin:0">정식 정의: <b>1W = 1초에 1J씩</b> 쓰는 빠르기</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">🏁 에너지 쓰기 경주 (애니메이션)</h3>
+    <p>두 기계를 골라 같은 시간 동안 켜 보세요. 1초가 지날 때마다 쥴 통에 <b>와트만큼</b> 에너지가 쌓여요.</p>
+    <div class="ctrl">
+      <label>기계 ①
+        <select id="race1"></select></label>
+      <label>기계 ②
+        <select id="race2"></select></label>
+      <button type="button" class="primary" id="raceBtn">▶ 켜기</button>
+      <button type="button" id="raceReset">↺ 처음으로</button>
+    </div>
+    <div class="out" style="margin:6px 0">⏱ <span id="raceT">0.0</span>초 지남</div>
+    <div style="margin:8px 0"><div class="small" id="race1L"></div><div class="bar"><i id="race1B" style="background:#ffa94d"></i><span id="race1J">0 J</span></div></div>
+    <div style="margin:8px 0"><div class="small" id="race2L"></div><div class="bar"><i id="race2B" style="background:#4dabf7"></i><span id="race2J">0 J</span></div></div>
+    <p class="small" id="raceMsg">같은 시간을 켜도 와트(빠르기)가 큰 기계가 쥴(양)을 훨씬 많이 써요. 막대는 둘 중 더 많이 쓴 쪽을 가득 찬 길이로 놓고 비교한 거예요.</p>
+    <div class="note"><b>한계:</b> 실제 기계는 켜 있는 동안 와트가 오르내리기도 해요(냉장고는 껐다 켰다 함). 여기서는 늘 같은 와트로 쓴다고 단순하게 계산했어요.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">📊 우리 주변의 와트 (1초에 쓰는 쥴)</h3>
+    <div id="wattChart"></div>
+    <p class="small">값은 흔한 제품의 대략적인 값이에요. 제품마다 다르니 기계 뒤 스티커(정격 소비전력)를 확인해 보세요. 사람 몸은 쉬고 있을 때도 1초에 약 100J의 열을 내요.</p>
+  </div>
+</section>
+
+<!-- 4. 볼트 암페어 옴 -->
+<section id="vao">
+  <h2><span class="num">4</span><span class="tag tV">볼트 V</span> <span class="tag tA">암페어 A</span> <span class="tag tO">옴 Ω</span> 어떻게 알아냈을까? 물로 비유하면?</h2>
+  <p class="lead">전기가 서로 <b>당기고 미는 힘</b>을 처음 알게 된 이야기부터, 옴이 전기를 <b>세 가지로 나눈</b> 이유까지 본 다음, 물이 흐르는 길에 빗대어 볼게요.</p>
+
+  <div class="card" id="pushCard">
+    <h3 style="margin-top:0">⏳ 당기고 미는 힘은 어떻게 알게 됐을까?</h3>
+    <p>사람들은 문지른 물건이 깃털이나 지푸라기를 <b>끌어당기거나 튕겨 내는 모습</b>을 눈으로 먼저 봤어요. 그리고 약 2,000년 동안 조금씩 규칙을 찾아냈어요.</p>
+    <ul class="htl">
+      <li><span class="yr">약 2,600년 전 · 그리스 탈레스</span> (훨씬 뒤 사람들의 기록으로 전해져요)<br>호박(나무 진이 굳은 노란 돌)을 털가죽에 문지르니 지푸라기가 달라붙었어요.<span class="got">👉 문지르면 <b>당기는 힘</b>이 생겨요. 호박의 그리스 말 "엘렉트론"에서 "일렉트리시티(전기)"라는 말이 나왔어요.</span></li>
+      <li><span class="yr">1600년 · 영국 길버트</span><br>유리, 황, 보석 같은 여러 물건도 문지르면 끌어당겼어요. 가볍게 도는 바늘을 만들어 끌리는 정도를 비교했어요.<span class="got">👉 호박만 그런 게 아니에요. 그리고 이 힘은 <b>자석과도 달라요</b>.</span></li>
+      <li><span class="yr">1660년쯤 · 독일 게리케</span><br>황으로 만든 공을 돌리며 문질렀더니 깃털이 <b>붙었다가 갑자기 튕겨 나가</b> 공중에 떠다녔어요.<span class="got">👉 당기기만 하는 게 아니라 <b>미는 힘</b>도 있어요.</span></li>
+      <li><span class="yr">1729년 · 영국 그레이</span><br>실이나 금속 줄을 따라 전기가 멀리까지 옮겨 갔어요.<span class="got">👉 전기는 <b>흘러갈 수 있어요</b>. 잘 흐르는 물건과 안 흐르는 물건이 있어요.</span></li>
+      <li><span class="yr">1733년 · 프랑스 뒤페</span><br>문지른 유리끼리는 서로 밀었는데, 문지른 유리와 문지른 호박은 서로 당겼어요.<span class="got">👉 전기에는 <b>두 종류</b>가 있어요. <b>같은 종류끼리는 밀고, 다른 종류끼리는 당겨요.</b></span></li>
+      <li><span class="yr">1747년 · 미국 프랭클린</span><br>두 종류를 "많은 쪽"과 "모자란 쪽"으로 봤어요.<span class="got">👉 이름을 <b>+(플러스)</b>와 <b>−(마이너스)</b>로 붙였어요. 지금도 이 이름을 써요.</span></li>
+      <li><span class="yr">1785년 · 프랑스 쿨롱</span><br>아주 가는 줄에 막대를 매단 저울로 미는 힘의 크기를 직접 쟀어요.<span class="got">👉 <b>가까울수록 훨씬 세요.</b> 거리가 2배가 되면 힘은 4분의 1로 줄어요(쿨롱의 법칙).</span></li>
+      <li><span class="yr">1897년 · 영국 톰슨</span><br>모든 물건 속에 아주 작은 알갱이 <b>전자</b>가 있다는 걸 발견했어요.<span class="got">👉 두 물건을 문지르면 −를 띤 전자가 한쪽에서 다른 쪽으로 옮겨 가요. 그래서 한쪽은 −가 많아지고, 다른 쪽은 −가 모자라서 +처럼 돼요. 프랭클린의 생각이 거의 맞았지만, 실제로 움직이는 건 −쪽 알갱이였어요.</span></li>
+    </ul>
+    <div class="grid2">
+      <div>
+        <h3 style="margin:10px 0 6px">🪶 게리케의 깃털은 왜 붙었다가 튕겨 나갔을까?</h3>
+        <ol class="steps">
+          <li>황 공을 문지르면 공에 <b>한 종류</b>의 전기가 쌓여요.</li>
+          <li>깃털 속 전기가 살짝 움직여서, 공과 가까운 쪽에 <b>반대 종류</b>가 모여요. 반대끼리는 당기니까 깃털이 공에 <b>붙어요</b>.</li>
+          <li>붙은 순간 공의 전기가 깃털로 조금 옮겨 가요. 이제 깃털과 공은 <b>같은 종류</b>가 돼요.</li>
+          <li>같은 종류끼리는 미니까 깃털이 <b>튕겨 나가요</b>.</li>
+        </ol>
+        <p class="small">게리케는 이 이유까지는 몰랐어요. 70년쯤 뒤 뒤페의 "두 종류" 규칙이 이유를 설명해 줬어요.</p>
+      </div>
+      <div>
+        <h3 style="margin:10px 0 6px">➡️ 그럼 "미는 힘(전압)"은 어떻게 나왔을까?</h3>
+        <p>한쪽에 <b>+를 잔뜩</b>, 다른 쪽에 <b>−를 잔뜩</b> 모아 두면, 그 사이에 있는 전기는 한쪽에서는 밀리고 다른 쪽으로는 끌려가요. 그래서 <b>양쪽 차이가 클수록</b> 전기가 더 세게 움직이려 해요.</p>
+        <p>옛날 사람들은 이 차이를 <b>"긴장(팽팽함)"</b>이라고 불렀어요. 팽팽하게 당긴 고무줄처럼 언제든 움직이려 한다는 뜻이에요. 볼타도 전지를 만들며 이 크기를 쟀고, 지금 단위 <b>볼트(V)</b>에 볼타의 이름이 붙었어요. 지금도 독일어로 전압을 "슈파눙(Spannung, 팽팽함)"이라고 해요.</p>
+      </div>
+    </div>
+    <div class="formula" style="font-size:16px">당기고 미는 힘을 봤어요 → 전기는 두 종류(+, −) → 양쪽 "차이"가 전기를 움직여요 → 이 차이가 <span style="color:var(--v)">전압(미는 힘)</span> → 옴이 전압·전류·저항을 정리했어요</div>
+    <h3 style="margin:16px 0 6px">🎈 집에서 직접 해 보기</h3>
+    <table>
+      <tr><th>해 보기</th><th>무슨 일이 생길까?</th><th>왜 그럴까?</th></tr>
+      <tr><td>풍선을 머리카락에 문지른 뒤 잘게 자른 종이에 가까이 대기</td><td>종이가 풍선에 달라붙어요</td><td><b>당기는 힘</b> (탈레스의 호박과 같아요)</td></tr>
+      <tr><td>풍선 두 개를 각각 머리에 문지르고 실에 매달아 가까이 대기</td><td>풍선끼리 서로 피해요</td><td>같은 종류끼리 <b>미는 힘</b> (뒤페의 규칙)</td></tr>
+      <tr><td>풍선을 문지르고 나서 머리카락 보기</td><td>머리카락이 쭈뼛 서요</td><td>머리카락마다 같은 종류의 전기를 가져서 서로 밀어내요</td></tr>
+    </table>
+    <div class="note"><b>잘 되게 하려면:</b> 비 오는 날보다 <b>건조한 날</b>에 더 잘 돼요. 공기가 축축하면 쌓인 전기가 금방 빠져나가요.<br><b>⚠️ 안전:</b> 이 실험은 <b>풍선으로만</b> 하세요. 콘센트나 전선으로는 절대 하면 안 돼요.</div>
+  </div>
+
+  <div class="card" id="ohmCard">
+    <h3 style="margin-top:0">🧭 "세다" 한 단어로는 왜 안 됐을까? 옴의 실험실</h3>
+    <p>1800년에 볼타가 전지를 만들면서 전기를 계속 흘릴 수 있게 됐어요. 그런데 사람들은 전선에 흐르는 전기를 그냥 <b>"세다"</b> 아니면 <b>"약하다"</b>로만 말했어요. 이 말로는 설명이 안 되는 일이 자꾸 생겼어요.</p>
+    <table>
+      <tr><th>이상한 일</th><th>왜 헷갈렸을까?</th><th>셋으로 나누면 이렇게 풀려요</th></tr>
+      <tr><td>같은 전지인데 <b>짧고 굵은 전선</b>은 불꽃이 세고, <b>길고 가는 전선</b>은 약했어요</td><td>전지가 같은데 왜 다르지?</td><td>전선마다 <b style="color:var(--o)">막는 정도</b>가 달라요</td></tr>
+      <tr><td>전지를 여러 개 이었더니 <b>어떤 때는 세지고, 어떤 때는 거의 그대로</b>였어요</td><td>전지를 늘렸는데 왜 그대로지?</td><td><b style="color:var(--v)">미는 힘</b>은 커졌지만, 전지 안에도 <b style="color:var(--o)">막는 정도</b>가 있어서 같이 늘었어요</td></tr>
+      <tr><td>전선을 먼 곳까지 깔면 <b>신호가 약해졌어요</b> (나중에 전신을 만들 때)</td><td>전기가 가다가 사라지나?</td><td>전선이 길수록 <b style="color:var(--o)">막는 정도</b>가 커져서 <b style="color:var(--a)">흐르는 양</b>이 줄어요</td></tr>
+    </table>
+    <p>"세다"라는 한 단어 안에 <b>원인(미는 힘)</b>, <b>방해(막는 정도)</b>, <b>결과(흐르는 양)</b>가 뒤섞여 있었던 거예요.</p>
+
+    <h3 style="margin:16px 0 6px">옴은 이렇게 실험했어요 (1825~1827년)</h3>
+    <ol class="steps">
+      <li><b>흐르는 양을 재는 방법 찾기:</b> 1820년에 외르스테드가 전선에 전기가 흐르면 옆 나침반 바늘이 돌아간다는 걸 발견했어요. 옴은 바늘이 <b>얼마나 많이 도는지</b>로 흐르는 양을 쟀어요.</li>
+      <li><b>미는 힘을 일정하게 만들기:</b> 볼타 전지는 쓰다 보면 금방 약해져서 실험할 때마다 결과가 달랐어요. 그래서 다른 금속 두 개를 이어 붙이고, 한쪽은 <b>끓는 물</b>에, 다른 쪽은 <b>얼음</b>에 넣었어요. 온도 차이가 그대로면 미는 힘도 늘 똑같았어요(열전대).</li>
+      <li><b>막는 정도만 바꿔 보기:</b> 길이가 다른 전선을 하나씩 바꿔 끼우며 바늘이 얼마나 도는지 기록했어요.</li>
+      <li><b>규칙 발견:</b> 전선이 길수록 바늘이 덜 돌았어요. 미는 힘을 키우면 더 많이 돌았어요.</li>
+    </ol>
+    <p class="small">힌트도 있었어요. 조금 전 프랑스의 푸리에가 "열은 뜨거운 쪽과 차가운 쪽의 온도 차이가 클수록 더 많이 흐른다"는 규칙을 발표했거든요. 옴은 "전기도 미는 차이가 클수록 많이 흐르지 않을까?" 하고 생각했어요.</p>
+
+    <h3 style="margin:16px 0 6px">🔬 직접 해 보기: 옴처럼 나침반 바늘 돌려 보기</h3>
+    <div class="grid2">
+      <div>
+        <svg id="ohmLab" viewBox="0 0 360 230" role="img" aria-label="전지와 길이를 바꿀 수 있는 전선, 전선 위에 놓인 나침반. 흐르는 양이 많을수록 나침반 바늘이 많이 돈다">
+          <path d="M47 80 V56 H330 V196 H300" fill="none" stroke="#c2410c" stroke-width="4"/>
+          <path id="ohmCoil" d="M47 196 H110" fill="none" stroke="#c2255c" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M47 170 V196" fill="none" stroke="#c2410c" stroke-width="4"/>
+          <rect x="20" y="80" width="54" height="90" rx="6" fill="#e9f7ec" stroke="#222" stroke-width="2.5"/>
+          <rect x="39" y="72" width="16" height="8" fill="#222"/>
+          <text x="47" y="122" text-anchor="middle" font-size="18" font-weight="800" fill="#237032" id="ohmVt">6V</text>
+          <text x="47" y="144" text-anchor="middle" font-size="12" fill="#495057">미는 힘</text>
+          <circle cx="210" cy="56" r="36" fill="#fff" stroke="#222" stroke-width="3"/>
+          <text x="210" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#c92a2a">N</text>
+          <g id="ohmNeedle"><path d="M210 26 L217 56 L210 86 L203 56Z" fill="#74c0fc" stroke="#222" stroke-width="1.5"/><path d="M210 26 L217 56 L203 56Z" fill="#fa5252" stroke="#222" stroke-width="1.5"/></g>
+          <circle cx="210" cy="56" r="4" fill="#222"/>
+          <text x="210" y="112" text-anchor="middle" font-size="14" font-weight="800" fill="#7048e8" id="ohmDeg">바늘 34°</text>
+          <text x="205" y="226" text-anchor="middle" font-size="13" fill="#c2255c" font-weight="700" id="ohmLt">전선 길이 2m (막는 정도 2Ω)</text>
+        </svg>
+      </div>
+      <div>
+        <label for="ohmV">🟩 미는 힘(전압): <b id="ohmVv">6</b> V</label><br><input id="ohmV" type="range" min="1" max="12" value="6">
+        <br><label for="ohmL">🟥 전선 길이(막는 정도): <b id="ohmLv">2</b> m</label><br><input id="ohmL" type="range" min="1" max="10" value="2">
+        <div class="presets">
+          <button type="button" data-v="6" data-l="2">① 기준</button>
+          <button type="button" data-v="6" data-l="3">② 전선 길게</button>
+          <button type="button" data-v="12" data-l="3">③ 미는 힘 키우기</button>
+        </div>
+        <div class="meter"><i id="ohmBar" style="background:#b197fc"></i><span id="ohmTxt">흐르는 양: 3 A</span></div>
+        <p class="small" id="ohmMsg" aria-live="polite"></p>
+      </div>
+    </div>
+    <table>
+      <tr><th>미는 힘 (V)</th><th>막는 정도 (Ω)</th><th>흐르는 양 (A)</th><th>알 수 있는 것</th></tr>
+      <tr><td>6</td><td>2</td><td>3</td><td>기준</td></tr>
+      <tr><td>6</td><td>3</td><td>2</td><td>전선이 길어지면(막는 정도↑) 덜 흘러요</td></tr>
+      <tr><td>12</td><td>3</td><td>4</td><td>미는 힘을 키우면 다시 많이 흘러요</td></tr>
+    </table>
+    <p>"6V짜리 전지"라는 정보만으로는 전기가 얼마나 흐를지 알 수 없어요. <b>무엇에 연결했는지(막는 정도)</b>까지 알아야 해요. 자동차 빠르기를 알려면 <b>간 거리</b>와 <b>걸린 시간</b>이 둘 다 필요한 것과 비슷해요.</p>
+    <div class="formula"><span style="color:var(--a)">흐르는 양(A)</span> = <span style="color:var(--v)">미는 힘(V)</span> ÷ <span style="color:var(--o)">막는 정도(Ω)</span></div>
+    <p class="small">처음에 독일에서는 옴의 생각이 별로 인정받지 못했어요. 다른 나라 과학자들이 실험으로 확인하면서, 1841년 영국 왕립학회가 옴에게 상(코플리 메달)을 줬어요. 이 법칙 덕분에 전신선을 깔 때 "전선이 이만큼 길면 미는 힘을 이만큼 키우자"처럼 미리 계산할 수 있게 됐어요.</p>
+    <div class="note"><b>그림과 비유의 한계:</b> 이 실험실은 이해하기 쉽게 <b>전선 1m = 1Ω</b>으로 정했어요. 실제 구리 전선은 1m에 1Ω보다 훨씬 작아요. 바늘 각도도 계산으로 그린 그림이에요(실제 측정값 아님). "미는 힘"이라고 부르지만 전압은 손으로 미는 진짜 힘(뉴턴)과는 달라요. "전기가 높은 곳에서 낮은 곳으로 가려는 높이 차이"에 더 가까워요. 그리고 옴의 법칙은 모든 물건에 다 맞지는 않아요. 전구 필라멘트처럼 뜨거워지면 막는 정도가 달라지는 물건도 있어요.</div>
+  </div>
+  <div class="card">
+    <canvas id="water" width="760" height="360" role="img" aria-label="물탱크, 좁은 관, 물레방아, 펌프가 이어진 물길. 물탱크가 높을수록, 관이 넓을수록 물이 빨리 흐르고 물레방아가 빨리 돈다"></canvas>
+    <div class="legend">
+      <span><i class="dot" style="background:#2f9e44"></i>물탱크 높이 = 전압(V)</span>
+      <span><i class="dot" style="background:#c2255c"></i>좁은 관 = 저항(Ω)</span>
+      <span><i class="dot" style="background:#7048e8"></i>흐르는 물방울 = 전류(A)</span>
+      <span><i class="dot" style="background:#1971c2"></i>물레방아 = 전력(W)</span>
+      <span><i class="dot" style="background:#868e96"></i>펌프 = 전지</span>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div><label for="vS">🟩 미는 힘(전압): <b id="vSv">6</b> V</label><br><input id="vS" type="range" min="1" max="12" value="6"></div>
+      <div><label for="rS">🟥 막는 정도(저항): <b id="rSv">3</b> Ω</label><br><input id="rS" type="range" min="1" max="10" value="3"></div>
+    </div>
+    <div class="readouts">
+      <div style="background:var(--vbg)">전압<b style="color:var(--v)" id="roV">6 V</b><span class="small">미는 힘</span></div>
+      <div style="background:var(--abg)">전류<b style="color:var(--a)" id="roA">2 A</b><span class="small">= 전압 ÷ 저항 (옴의 법칙)</span></div>
+      <div style="background:var(--wbg)">전력<b style="color:var(--w)" id="roW">12 W</b><span class="small">= 전압 × 전류</span></div>
+    </div>
+    <div class="ctrl"><button type="button" id="waterBtn">⏸ 멈춤</button><span class="small">물방울 속도와 물레방아 속도는 비교용이에요(실제 측정값 아님).</span></div>
+  </div>
+
+  <div class="grid3">
+    <div class="card" style="border-top:6px solid var(--v)"><h3 style="margin-top:0;color:var(--v)">볼트 V = 미는 힘</h3>
+      <p>물탱크가 높을수록 물이 세게 밀려 나가요.</p>
+      <p class="small">🔋 건전지 1.5V · 📱 휴대폰 배터리 약 3.8V · 🔌 집 콘센트 220V</p>
+      <p class="small">정식 뜻: 전기 한 묶음(1쿨롱)이 1J의 에너지를 들고 다니면 1V예요. 그래서 볼트도 쥴과 이어져 있어요.</p></div>
+    <div class="card" style="border-top:6px solid var(--a)"><h3 style="margin-top:0;color:var(--a)">암페어 A = 흐르는 양</h3>
+      <p>1초에 관을 지나가는 물의 양이에요.</p>
+      <p class="small">1A = 1초에 전자 약 <b>624경 개</b>(6.24 × 10<sup>18</sup>개)가 지나감</p></div>
+    <div class="card" style="border-top:6px solid var(--o)"><h3 style="margin-top:0;color:var(--o)">옴 Ω = 막는 정도</h3>
+      <p>관이 좁을수록 물이 잘 못 지나가요.</p>
+      <p class="small">구리 전선은 저항이 작고, 드라이어·토스터 속 전열선은 저항이 커서 뜨거워져요.</p></div>
+  </div>
+
+  <div class="note">
+    <b>⚠️ 물 비유가 안 맞는 부분</b>
+    <ul style="margin:6px 0 0;padding-left:20px">
+      <li><b>전기는 새지 않아요.</b> 호스는 끊으면 물이 쏟아지지만, 전선은 끊으면 전기가 그냥 멈춰요. 동그랗게 이어진 길(회로)이 있어야만 흘러요.</li>
+      <li><b>전자는 아주 느려요.</b> 전자 하나는 1초에 1mm도 안 움직여요. 다만 앞의 전자를 미는 효과가 거의 빛의 속도로 전해져서 스위치를 켜면 바로 불이 들어와요. (위 그림의 물방울 속도는 실제 전자 속도가 아니에요.)</li>
+      <li><b>집 콘센트(교류)는 전자가 앞뒤로 왔다 갔다 해요</b> (1초에 60번 방향이 바뀜). 한쪽으로만 흐르는 물로는 잘 설명되지 않아요.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. W = V × A -->
+<section id="vxa">
+  <h2><span class="num">5</span><span class="tag tW">W</span> = <span class="tag tV">V</span> × <span class="tag tA">A</span></h2>
+  <p class="lead">물탱크가 높을수록(V), 물이 많이 흐를수록(A) 물레방아가 세게 돌아요(W).</p>
+  <div class="formula"><span style="color:var(--w)">전력(W)</span> = <span style="color:var(--v)">미는 힘(V)</span> × <span style="color:var(--a)">흐르는 양(A)</span></div>
+  <div class="card">
+    <h3 style="margin-top:0">🔌 멀티탭 실험: 한 멀티탭에 꽂아 보기</h3>
+    <p>집 콘센트는 <b>220V</b>예요. 멀티탭에 "최대 16A"라고 적혀 있으면 <b>220V × 16A = 3,520W</b>까지 쓸 수 있다는 뜻이에요. 꽂을 기계를 골라 보세요.</p>
+    <div class="appl" id="tapList"></div>
+    <div class="meter" aria-live="polite"><i id="tapBar"></i><div class="lim" style="left:80%"></div><span id="tapTxt">0W ÷ 220V = 0A</span></div>
+    <div class="small" style="display:flex;justify-content:space-between"><span>0A</span><span style="margin-left:auto;margin-right:18%">16A 한계 ▲</span><span>20A</span></div>
+    <p id="tapMsg" style="font-weight:700">기계를 골라 보세요.</p>
+    <div class="note"><b>계산 방법:</b> 전류(A) = 전력(W) ÷ 전압(V). 예) 드라이어 1,500W ÷ 220V ≈ 6.8A.<br>멀티탭과 콘센트마다 한계가 다르니 제품에 적힌 숫자를 확인하세요. 열이 나는 기계(드라이어, 전기난로)를 한 멀티탭에 여러 개 꽂지 않는 것이 안전해요.</div>
+  </div>
+</section>
+
+<!-- 6. kWh -->
+<section id="kwh">
+  <h2><span class="num">6</span><span class="tag tK">킬로와트시 kWh</span> 전기요금의 단위</h2>
+  <p class="lead">쥴은 너무 작아서, 집에서 한 달 쓰는 전기를 쥴로 적으면 10억 J이 넘어가요. 그래서 큰 묶음을 새로 정했어요.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">📦 1kWh라는 큰 상자</h3>
+      <svg viewBox="0 0 360 170" role="img" aria-label="1000와트 기계를 1시간 쓰면 1킬로와트시, 3백60만 쥴">
+        <rect x="10" y="20" width="100" height="60" rx="10" fill="#e7f1fc" stroke="#1971c2" stroke-width="2"/>
+        <text x="60" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="#1971c2">1,000W</text>
+        <text x="60" y="67" text-anchor="middle" font-size="12" fill="#1971c2">빠르기</text>
+        <text x="122" y="57" font-size="22">×</text>
+        <rect x="140" y="20" width="80" height="60" rx="10" fill="#f1f3f5" stroke="#868e96" stroke-width="2"/>
+        <text x="180" y="47" text-anchor="middle" font-size="16" font-weight="700">1시간</text>
+        <text x="180" y="67" text-anchor="middle" font-size="12" fill="#495057">3,600초</text>
+        <text x="230" y="57" font-size="22">=</text>
+        <rect x="252" y="12" width="100" height="76" rx="10" fill="#e3f7f9" stroke="#0c8599" stroke-width="3"/>
+        <text x="302" y="48" text-anchor="middle" font-size="20" font-weight="800" fill="#0b6e7f">1 kWh</text>
+        <text x="302" y="70" text-anchor="middle" font-size="12" fill="#0b6e7f">에너지 양</text>
+        <text x="180" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#c2410c">= 3,600,000 J (360만 쥴)</text>
+        <text x="180" y="152" text-anchor="middle" font-size="13" fill="#495057">"킬로와트"가 아니라 "킬로와트 × 시간"이에요</text>
+      </svg>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">⚖️ 1kWh로 할 수 있는 일</h3>
+      <table>
+        <tr><th>기계</th><th class="n">와트</th><th class="n">1kWh로 쓸 수 있는 시간</th></tr>
+        <tr><td>💡 LED 전구</td><td class="n">10W</td><td class="n">100시간</td></tr>
+        <tr><td>📺 TV</td><td class="n">100W</td><td class="n">10시간</td></tr>
+        <tr><td>💨 헤어드라이어</td><td class="n">1,500W</td><td class="n">40분</td></tr>
+        <tr><td>❄️ 에어컨</td><td class="n">1,800W</td><td class="n">약 33분</td></tr>
+      </table>
+      <p class="small">계산: 시간 = 1,000Wh ÷ 와트. 와트가 클수록 같은 1kWh를 빨리 써 버려요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">🧾 우리 집 전기 계산기</h3>
+    <p>하루에 몇 시간 쓰는지 넣어 보세요. 한 달(30일) 동안 쓰는 전기와 대략적인 요금이 나와요.</p>
+    <div class="scroll-x"><table id="billTbl">
+      <thead><tr><th>기계</th><th class="n">와트(W)</th><th class="n">하루 사용(시간)</th><th class="n">한 달 kWh</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="card" style="margin:0;background:var(--kbg)">한 달 사용량<div class="out" style="color:var(--k)" id="billK">0 kWh</div></div>
+      <div class="card" style="margin:0;background:var(--jbg)">쥴로 바꾸면<div class="out" style="color:var(--j)" id="billJ">0 J</div></div>
+      <div class="card" style="margin:0;background:#f1f3f5">대략 전기 사용 요금<div class="out" id="billWon">0원</div></div>
+    </div>
+    <p class="small" id="billHow"></p>
+    <div class="note"><b>요금 계산의 한계:</b> 한국 가정용 전기는 많이 쓸수록 1kWh 값이 비싸지는 <b>누진제</b>예요. 여기서는 예시 단가(200kWh까지 120원, 400kWh까지 214.6원, 그 이상 307.3원)만 썼고, 기본요금·세금·기후환경요금 등은 빼서 실제 고지서와 달라요. 단가는 계절·연도마다 바뀔 수 있어요. 냉장고처럼 껐다 켰다 하는 기계는 "평균 와트"로 넣었어요.</div>
+  </div>
+</section>
+
+<!-- 7. 배터리 -->
+<section id="bat">
+  <h2><span class="num">7</span>배터리 단위: <span class="tag tA">mAh</span> 와 <span class="tag tK">Wh</span></h2>
+  <p class="lead">보조배터리에 적힌 "20,000mAh"는 진짜 에너지 양일까요? 반만 맞아요.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">🥤 물통으로 비교하기</h3>
+      <svg viewBox="0 0 360 200" role="img" aria-label="mAh가 같아도 전압이 높은 배터리가 에너지가 더 많다">
+        <text x="90" y="20" text-anchor="middle" font-size="14" font-weight="700">배터리 가</text>
+        <text x="270" y="20" text-anchor="middle" font-size="14" font-weight="700">배터리 나</text>
+        <rect x="55" y="40" width="70" height="110" rx="8" fill="#fff" stroke="#7048e8" stroke-width="3"/>
+        <rect x="59" y="74" width="62" height="72" rx="5" fill="#b197fc"/>
+        <rect x="225" y="40" width="90" height="110" rx="8" fill="#fff" stroke="#7048e8" stroke-width="3"/>
+        <rect x="229" y="74" width="82" height="72" rx="5" fill="#b197fc"/>
+        <text x="90" y="170" text-anchor="middle" font-size="13">3,000mAh · 3.7V</text>
+        <text x="270" y="170" text-anchor="middle" font-size="13">3,000mAh · 7.4V</text>
+        <text x="90" y="192" text-anchor="middle" font-size="15" font-weight="800" fill="#0b6e7f">≈ 11Wh</text>
+        <text x="270" y="192" text-anchor="middle" font-size="15" font-weight="800" fill="#0b6e7f">≈ 22Wh</text>
+        <text x="180" y="100" text-anchor="middle" font-size="12" fill="#495057">물 높이(mAh)는</text>
+        <text x="180" y="116" text-anchor="middle" font-size="12" fill="#495057">같아도</text>
+      </svg>
+      <p class="small">mAh는 "전기를 얼마나 오래 흘릴 수 있나"만 알려 줘요. <b>전압(미는 힘)</b>이 빠져 있어서, 전압이 다른 배터리끼리는 mAh로 비교하면 안 돼요. 전압까지 곱한 <b>Wh</b>가 진짜 에너지 양이에요. (물통의 넓이를 전압에 빗댄 그림이고, 실제 배터리 크기와는 관계없어요.)</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">🔢 배터리 계산기</h3>
+      <div class="formula" style="font-size:18px">Wh = mAh × V ÷ 1,000</div>
+      <div class="ctrl">
+        <label>용량 <input type="number" id="batM" value="20000" min="0" step="500"> mAh</label>
+        <label>전압 <select id="batV"><option value="3.7" selected>3.7V (보조배터리 대부분)</option><option value="3.85">3.85V (휴대폰)</option><option value="1.5">1.5V (건전지)</option><option value="7.4">7.4V</option><option value="12">12V</option></select></label>
+      </div>
+      <div>에너지 양: <span class="out" style="color:var(--k)" id="batWh">74 Wh</span> <span class="small" id="batJ"></span></div>
+      <p id="batPlane" style="font-weight:700"></p>
+      <p class="small" id="batPhone"></p>
+      <p class="small">비행기 기준은 mAh가 아니라 <b>Wh</b>로 정해져 있어요. 진짜 에너지 양을 봐야 불이 났을 때 위험한 정도를 알 수 있기 때문이에요. 보통 100Wh 이하는 기내 반입 가능, 100~160Wh는 항공사 허가 필요, 160Wh 초과는 금지예요. 보조배터리는 부치는 짐에 넣으면 안 되고, 항공사마다 규칙이 다를 수 있으니 확인하세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 칼로리 -->
+<section id="food">
+  <h2><span class="num">8</span>음식 칼로리도 에너지예요</h2>
+  <p class="lead">줄의 발견처럼 전기, 열, 음식, 움직임은 모두 같은 "에너지"예요. 그래서 서로 바꿔 셀 수 있어요.</p>
+  <div class="card">
+    <div class="formula" style="font-size:18px">1kcal(킬로칼로리) ≈ 4,184J ≈ 4.2kJ</div>
+    <div class="ctrl" id="foodBtns"></div>
+    <div class="grid3" id="foodOut"></div>
+    <p class="small">칼로리는 원래 "물 1g을 1℃ 데우는 열"에서 나온 단위예요. 음식 칼로리는 대략적인 값이고, 우리 몸은 이 에너지를 100% 일로 바꾸지 못해요(대부분 체온 유지에 써요). 휴대폰 충전 횟수는 충전할 때 새는 에너지를 빼고 단순 계산한 값이에요.</p>
+  </div>
+</section>
+
+<!-- 9. 짝 -->
+<section id="pairs">
+  <h2><span class="num">9</span>가장 많이 헷갈리는 짝</h2>
+  <p class="lead">카드를 눌러 차이를 확인해 보세요.</p>
+  <div class="pairs" id="pairCards">
+    <button class="flip" type="button" aria-label="W와 Wh 카드 뒤집기"><div class="in"><div class="f">W <span class="small">vs</span> Wh<div class="hint">눌러서 뒤집기</div></div>
+      <div class="b"><div><b style="color:var(--w)">W</b> = 빠르기 (1초에 얼마나)<br><b style="color:var(--k)">Wh</b> = 쓴 양 (모두 얼마나)<br>🚗 속도 vs 거리</div></div></div></button>
+    <button class="flip" type="button" aria-label="kW와 kWh 카드 뒤집기"><div class="in"><div class="f">kW <span class="small">vs</span> kWh<div class="hint">눌러서 뒤집기</div></div>
+      <div class="b"><div>1kW 기계를 1시간 쓰면 <b>1kWh</b><br>🚗 시속 100km로 1시간 가면 100km<br>요금은 <b>kWh</b>로 내요</div></div></div></button>
+    <button class="flip" type="button" aria-label="A와 mAh 카드 뒤집기"><div class="in"><div class="f">A <span class="small">vs</span> mAh<div class="hint">눌러서 뒤집기</div></div>
+      <div class="b"><div><b style="color:var(--a)">A</b> = 지금 흐르는 양<br><b>mAh</b> = 흘릴 수 있는 양(담긴 양)<br>🚰 수도꼭지 세기 vs 물통 크기</div></div></div></button>
+    <button class="flip" type="button" aria-label="V와 W 카드 뒤집기"><div class="in"><div class="f">V <span class="small">vs</span> W<div class="hint">눌러서 뒤집기</div></div>
+      <div class="b"><div><b style="color:var(--v)">V</b> = 미는 힘<br><b style="color:var(--w)">W</b> = 실제로 1초에 하는 일<br>💧 수압 vs 물레방아가 도는 일<br>W = V × A</div></div></div></button>
+  </div>
+</section>
+
+<!-- 10. 총정리 -->
+<section id="sum">
+  <h2><span class="num">10</span>한 장으로 총정리</h2>
+  <div class="card">
+    <svg viewBox="0 0 720 300" role="img" aria-label="전하가 1초에 얼마나 흐르는지가 전류, 전압과 전류를 곱하면 전력, 전력에 시간을 곱하면 에너지">
+      <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#495057"/></marker></defs>
+      <rect x="20" y="30" width="150" height="60" rx="12" fill="#f1f3f5" stroke="#868e96" stroke-width="2"/>
+      <text x="95" y="57" text-anchor="middle" font-size="16" font-weight="700">전하 (C, 쿨롱)</text>
+      <text x="95" y="77" text-anchor="middle" font-size="12" fill="#495057">전기 알갱이 묶음</text>
+      <line x1="170" y1="60" x2="268" y2="60" stroke="#495057" stroke-width="2" marker-end="url(#ar)"/>
+      <text x="219" y="50" text-anchor="middle" font-size="12" fill="#495057">1초에 얼마나?</text>
+      <rect x="275" y="30" width="150" height="60" rx="12" fill="#f0ecfd" stroke="#7048e8" stroke-width="2"/>
+      <text x="350" y="57" text-anchor="middle" font-size="16" font-weight="700" fill="#7048e8">전류 (A)</text>
+      <text x="350" y="77" text-anchor="middle" font-size="12" fill="#7048e8">흐르는 양</text>
+      <rect x="530" y="30" width="170" height="60" rx="12" fill="#e9f7ec" stroke="#2f9e44" stroke-width="2"/>
+      <text x="615" y="57" text-anchor="middle" font-size="16" font-weight="700" fill="#237032">전압 (V)</text>
+      <text x="615" y="77" text-anchor="middle" font-size="12" fill="#237032">미는 힘 = 묶음당 쥴</text>
+      <line x1="350" y1="90" x2="440" y2="140" stroke="#495057" stroke-width="2" marker-end="url(#ar)"/>
+      <line x1="615" y1="90" x2="525" y2="140" stroke="#495057" stroke-width="2" marker-end="url(#ar)"/>
+      <text x="483" y="122" text-anchor="middle" font-size="20" font-weight="800">×</text>
+      <rect x="395" y="145" width="180" height="60" rx="12" fill="#e7f1fc" stroke="#1971c2" stroke-width="3"/>
+      <text x="485" y="172" text-anchor="middle" font-size="16" font-weight="800" fill="#1971c2">전력 (W)</text>
+      <text x="485" y="192" text-anchor="middle" font-size="12" fill="#1971c2">1초에 쓰는 에너지 (빠르기)</text>
+      <line x1="395" y1="175" x2="282" y2="235" stroke="#495057" stroke-width="2" marker-end="url(#ar)"/>
+      <text x="320" y="196" text-anchor="middle" font-size="13" fill="#495057">× 시간</text>
+      <rect x="60" y="225" width="220" height="60" rx="12" fill="#fff1e6" stroke="#e8590c" stroke-width="3"/>
+      <text x="170" y="252" text-anchor="middle" font-size="16" font-weight="800" fill="#c2410c">에너지 (J, kWh)</text>
+      <text x="170" y="272" text-anchor="middle" font-size="12" fill="#c2410c">모두 쓴 양 · 요금의 기준</text>
+      <rect x="20" y="130" width="200" height="60" rx="12" fill="#fde8ef" stroke="#c2255c" stroke-width="2"/>
+      <text x="120" y="157" text-anchor="middle" font-size="16" font-weight="700" fill="#c2255c">저항 (Ω)</text>
+      <text x="120" y="177" text-anchor="middle" font-size="12" fill="#c2255c">막는 정도 · A = V ÷ Ω</text>
+      <line x1="220" y1="140" x2="300" y2="93" stroke="#c2255c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+    </svg>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">📅 연표</h3>
+      <ul class="tl">
+        <li><b>1769</b> 와트, 개량 증기기관 특허</li>
+        <li><b>1800</b> 볼타, 최초의 전지 발명</li>
+        <li><b>1820년대</b> 앙페르는 전류, 옴은 저항 연구</li>
+        <li><b>1840년대</b> 줄, 일과 열이 같은 에너지임을 실험으로 증명</li>
+        <li><b>1860년대</b> 바다 밑 전신 전선 때문에 단위 통일이 급해짐</li>
+        <li><b>1881</b> 국제회의에서 볼트·암페어·옴 확정</li>
+        <li><b>1889</b> 국제회의에서 쥴·와트 확정</li>
+        <li><b>1960</b> 전 세계 공통 단위 체계(SI) 완성</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">🧠 퀴즈로 확인하기</h3>
+      <div id="quiz"></div>
+      <p class="out" id="quizScore" style="font-size:18px"></p>
+    </div>
+  </div>
+</section>
+<!-- 11. 중·고등학교로 이어지기 -->
+<section id="next">
+  <h2><span class="num">11</span>중·고등학교에 가면 어떻게 이어질까?</h2>
+  <p class="lead">오늘 배운 단위는 끝이 아니라 <b>첫 계단</b>이에요. 중학교와 고등학교 과학에서 같은 이야기가 어떻게 커지는지 만화와 노선도로 미리 볼게요.</p>
+
+  <div class="card" id="routeCard">
+    <h3 style="margin-top:0">🗺️ 전기 단위 노선도: 이 페이지 → 중학교 → 고등학교</h3>
+    <p>지하철 노선도처럼 보면 돼요. <b>선 이름 버튼</b>이나 <b>역(동그란 칸)</b>을 누르면, 그 선이 학년마다 어떻게 이어지는지 아래에 자세히 나와요.</p>
+    <div class="rbtns" id="routeBtns" role="group" aria-label="노선 고르기"></div>
+    <div class="rmap" id="rmap" aria-label="노선도"></div>
+    <div class="rdetail" id="rdetail" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">📖 교과서 기호 사전: 쉬운 말 → 중·고등학교 기호</h3>
+    <p>교과서에서는 긴 말을 <b>알파벳 한 글자(기호)</b>로 줄여 써요. 처음 보면 암호 같지만, 이 페이지의 쉬운 말과 하나씩 짝지으면 금방 읽을 수 있어요.</p>
+    <div class="scroll-x"><table class="symt">
+      <tr><th>이 페이지의 쉬운 말</th><th>정식 이름</th><th>교과서 기호</th><th>단위</th></tr>
+      <tr><td>미는 힘</td><td><b style="color:var(--v)">전압</b></td><td><b>V</b></td><td>볼트 (V)</td></tr>
+      <tr><td>흐르는 양</td><td><b style="color:var(--a)">전류</b></td><td><b>I</b> ⚠️</td><td>암페어 (A)</td></tr>
+      <tr><td>막는 정도</td><td><b style="color:var(--o)">저항</b></td><td><b>R</b></td><td>옴 (Ω)</td></tr>
+      <tr><td>1초에 쓰는 에너지 (빠르기)</td><td><b style="color:var(--w)">전력</b></td><td><b>P</b></td><td>와트 (W)</td></tr>
+      <tr><td>모두 쓴 양</td><td><b style="color:var(--j)">에너지 (전력량)</b></td><td><b>E</b> 또는 <b>W</b></td><td>쥴 (J), kWh</td></tr>
+      <tr><td>전기 알갱이 묶음</td><td>전하량</td><td><b>Q</b> 또는 <b>q</b></td><td>쿨롱 (C)</td></tr>
+      <tr><td>걸린 시간</td><td>시간</td><td><b>t</b></td><td>초 (s)</td></tr>
+    </table></div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="formula" style="font-size:17px">흐르는 양 = 미는 힘 ÷ 막는 정도<br>⬇<br><span style="color:var(--a)">I</span> = <span style="color:var(--v)">V</span> ÷ <span style="color:var(--o)">R</span><br><span class="small" style="font-weight:700">바꿔 쓰면 V = I × R (옴의 법칙)</span></div>
+      <div class="formula" style="font-size:17px">와트 = 볼트 × 암페어<br>⬇<br><span style="color:var(--w)">P</span> = <span style="color:var(--v)">V</span> × <span style="color:var(--a)">I</span></div>
+      <div class="formula" style="font-size:17px">에너지 = 와트 × 시간<br>⬇<br><span style="color:var(--j)">E</span> = <span style="color:var(--w)">P</span> × t</div>
+    </div>
+    <div class="note"><b>⚠️ 헷갈리는 점 두 가지</b><br>
+      ① 전류의 기호는 <b>A가 아니라 I</b>예요. 단위는 암페어(A)인데, 기호는 프랑스 말 "intensité(세기)"의 첫 글자에서 왔다고 알려져 있어요. 그래서 "I = 2A"처럼 써요.<br>
+      ② 고등학교에서는 "일(에너지)"을 <b>W</b>로 쓰기도 해서 단위 와트(W)와 헷갈려요. 교과서에서는 기호를 <i>기울어진 글자</i>로, 단위는 똑바른 글자로 써서 구별해요.</div>
+  </div>
+
+  <div class="note"><b>알아 둘 점:</b> 이 노선도는 <b>2022 개정 과학과 교육과정</b>의 성취기준을 바탕으로 쉽게 줄여 정리한 거예요. 중학교에서 <b>몇 학년에 배우는지는 학교와 교과서마다 달라요</b>. 고2·3의 물리학, 전자기와 양자는 학생이 <b>고르는 과목</b>이라서 배우지 않을 수도 있어요. 송전탑 이야기와 도전 질문은 배운 내용을 이용해 풀어 보는 예시예요.</div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>이 페이지를 볼 때 알아 둘 점</h3>
+    <ul>
+      <li>애니메이션의 움직임 빠르기, 물방울 속도, 온도 숫자는 이해를 돕기 위한 것이고 <b>실제 측정값이 아니에요</b>.</li>
+      <li>만화 속 과학자들은 실제 얼굴이 아니라 만화 캐릭터로 그린 거예요. 만화 그림은 AI 이미지가 아니라 코드로 직접 그렸어요.</li>
+      <li>물 비유는 전기의 일부만 설명해요. 4번의 "물 비유가 안 맞는 부분"을 꼭 함께 보세요.</li>
+      <li>가전제품 와트, 음식 칼로리, 전기요금 단가는 <b>대략적인 예시 값</b>이에요. 실제 값은 제품 스티커와 전기요금 고지서를 확인하세요.</li>
+      <li>11장의 중·고등학교 내용은 2022 개정 교육과정을 쉽게 줄인 것이에요. 배우는 학년과 순서는 학교·교과서마다 달라요.</li>
+      <li>"1J ≈ 사과 1개를 1m 들기"는 감을 잡기 위한 어림값이에요(정확히는 약 0.98J).</li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+/* ===== 그림 도우미 ===== */
+const FX={kid:0,zz:26,sci:0};
+function ch(t,x,y,s,face,o){
+  o=o||{};s=s||1;face=face||'smile';
+  if(!o.color)o.color=t==='kid'?'#4dabf7':'#868e96';
+  const flip=o.flip?' translate(100,0) scale(-1,1)':'';
+  const col=o.color?' style="color:'+o.color+'"':'';
+  const arms=t==='kid'?'<use href="#'+(o.arm||'arms')+'" width="100" height="140"/>':'';
+  const g='<g transform="translate('+x+','+y+') scale('+s+')'+flip+'"'+col+'><use href="#'+t+'" width="100" height="140"/>'+arms+'<use href="#f-'+face+'" y="'+FX[t]+'" width="100" height="140"/></g>';
+  const lab=o.name?'<text x="'+(x+50*s)+'" y="'+(y+8*s)+'" class="nm" text-anchor="middle">'+o.name+'</text>':'';
+  return o.cls?'<g class="'+o.cls+'">'+g+lab+'</g>':g+lab;
+}
+const T=(x,y,t,o)=>{o=o||{};return `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||14}" font-weight="${o.w||700}" fill="${o.f||'#222'}"${o.c?` class="${o.c}"`:''}>${t}</text>`};
+const E=(x,y,e,s,c)=>`<text x="${x}" y="${y}" font-size="${s||28}" text-anchor="middle" dominant-baseline="central" class="em ${c||''}">${e}</text>`;
+const BG=(c,g)=>`<rect width="320" height="200" fill="${c||'#e7f5ff'}"/><rect y="186" width="320" height="14" fill="${g||'#d3f9d8'}"/><line x1="0" y1="186" x2="320" y2="186" stroke="#222" stroke-width="2"/>`;
+const BX=(x,y,w,h,t,f,fs)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||'#fff'}" stroke="#222" stroke-width="2"/>`+T(x+w/2,y+h/2+(fs||14)*0.36,t,{s:fs||14});
+const AR=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||'#222'}" stroke-width="3" marker-end="url(#ah)"/>`;
+function steam(x,y){return `<g transform="translate(${x},${y})">
+ <g class="smoke"><circle cx="17" cy="0" r="7" fill="#ced4da"/></g><g class="smoke d2"><circle cx="17" cy="0" r="7" fill="#ced4da"/></g><g class="smoke d3"><circle cx="17" cy="0" r="7" fill="#ced4da"/></g>
+ <rect x="10" y="4" width="14" height="40" fill="#495057" stroke="#222" stroke-width="2.5"/>
+ <rect x="0" y="40" width="80" height="50" rx="8" fill="#868e96" stroke="#222" stroke-width="2.5"/>
+ <circle cx="58" cy="62" r="7" fill="#ffa94d" stroke="#222" stroke-width="2"/>
+ <line x1="78" y1="62" x2="100" y2="70" stroke="#222" stroke-width="4"/>
+ <g transform="translate(100,70)"><g class="spin"><circle r="20" fill="#fff" stroke="#222" stroke-width="3"/><path d="M-20 0H20M0-20V20M-14-14L14 14M-14 14L14-14" stroke="#222" stroke-width="2"/></g></g></g>`}
+function wheel(cx,cy,r){const k=(r*.7).toFixed(1);return `<g transform="translate(${cx},${cy})"><g class="spin"><circle r="${r}" fill="#fff" stroke="#8d5524" stroke-width="5"/><path d="M${-r} 0H${r}M0 ${-r}V${r}M${-k} ${-k}L${k} ${k}M${-k} ${k}L${k} ${-k}" stroke="#8d5524" stroke-width="4"/><circle r="5" fill="#222"/></g></g>`}
+function dryer(x,y,s){return `<g transform="translate(${x},${y}) scale(${s||1})"><g class="blow"><path d="M-8 8h-14M-8 15h-20M-8 22h-14" stroke="#4dabf7" stroke-width="3" stroke-linecap="round"/></g><rect x="34" y="26" width="14" height="34" rx="5" fill="#f06595" stroke="#222" stroke-width="2.5"/><rect x="0" y="0" width="58" height="30" rx="13" fill="#f06595" stroke="#222" stroke-width="2.5"/><circle cx="6" cy="15" r="9" fill="#ffdeeb" stroke="#222" stroke-width="2"/></g>`}
+function heater(x,y,s){return `<g transform="translate(${x},${y}) scale(${s||1})"><rect x="0" y="0" width="60" height="70" rx="8" fill="#fff4e6" stroke="#222" stroke-width="2.5"/><g class="glow"><path d="M10 18H50M10 34H50M10 50H50" stroke="#f03e3e" stroke-width="5" stroke-linecap="round"/></g><rect x="6" y="70" width="10" height="8" fill="#495057"/><rect x="44" y="70" width="10" height="8" fill="#495057"/></g>`}
+function outlet(x,y,lab){return `<g transform="translate(${x},${y})"><rect x="0" y="0" width="50" height="62" rx="9" fill="#fff" stroke="#222" stroke-width="2.5"/><circle cx="15" cy="31" r="4.5" fill="#222"/><circle cx="35" cy="31" r="4.5" fill="#222"/></g>`+(lab?T(x+25,y+80,lab,{s:13}):'')}
+
+/* ===== 등장인물 ===== */
+const SP={
+  kid:{name:'도윤',t:'kid',bg:'#e7f5ff',color:'#4dabf7'},
+  haru:{name:'하루',t:'kid',bg:'#fff0f6',color:'#f783ac'},
+  zz:{name:'찌릿이',t:'zz',bg:'#fff9db',r:true,face:'wink'},
+  joule:{name:'제임스 줄',t:'sci',bg:'#f1f3f5',color:'#e8590c'},
+  watt:{name:'제임스 와트',t:'sci',bg:'#f1f3f5',color:'#1971c2'},
+  guest:{name:'손님',t:'sci',bg:'#f3f0ff',color:'#5f3dc4',r:true},
+  uk:{name:'영국 과학자',t:'sci',bg:'#e7f5ff',color:'#1971c2'},
+  de:{name:'독일 과학자',t:'sci',bg:'#ffe3e3',color:'#e03131',r:true},
+  volta:{name:'볼타',t:'sci',bg:'#ebfbee',color:'#2f9e44'},
+  guard:{name:'보안 검색 직원',t:'sci',bg:'#e7f5ff',color:'#1c7ed6',r:true},
+  thales:{name:'탈레스',t:'sci',bg:'#f1f3f5',color:'#868e96'},
+  guericke:{name:'게리케',t:'sci',bg:'#f3f0ff',color:'#5f3dc4'},
+  dufay:{name:'뒤페',t:'sci',bg:'#e7f5ff',color:'#1971c2',r:true},
+  franklin:{name:'프랭클린',t:'sci',bg:'#fff4e6',color:'#8d5524'},
+  ohm:{name:'옴',t:'sci',bg:'#fde8ef',color:'#c2255c'}
+};
+
+/* ===== 물 알갱이 도우미 ===== */
+const MOL=(x,y,c,cls,r)=>{r=r||10;x=+x;y=+y;return `<g class="${cls||''}"><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#222" stroke-width="2"/><circle cx="${(x-r*.3).toFixed(1)}" cy="${(y-r*.3).toFixed(1)}" r="${(r*.3).toFixed(1)}" fill="#fff" opacity=".75"/></g>`};
+function MOLS(x,y,w,h,n,c,cls,seed,r){let s='',q=seed||7;const cols=Math.ceil(Math.sqrt(n*w/h)),rows=Math.ceil(n/cols);for(let i=0;i<n;i++){q=(q*9301+49297)%233280;const jx=(q/233280-.5)*.5;q=(q*9301+49297)%233280;const jy=(q/233280-.5)*.5;s+=MOL((x+(i%cols+.5+jx)*w/cols).toFixed(1),(y+(Math.floor(i/cols)+.5+jy)*h/rows).toFixed(1),c,cls+' k'+(i%3),r)}return s}
+const THM=(x,y,h,lv)=>`<rect x="${x}" y="${y}" width="16" height="${h}" rx="8" fill="#fff" stroke="#222" stroke-width="2.5"/><rect x="${x+4}" y="${(y+h-h*lv).toFixed(1)}" width="8" height="${(h*lv).toFixed(1)}" fill="#f03e3e"/><circle cx="${x+8}" cy="${y+h+8}" r="11" fill="#f03e3e" stroke="#222" stroke-width="2.5"/>`;
+
+/* ===== 나침반 도우미 ===== */
+const DIAL=(cx,cy,r,deg,cls)=>{const nd=`<g transform="rotate(${deg} ${cx} ${cy})"><path d="M${cx} ${cy-r+7} L${cx+6} ${cy} L${cx} ${cy+r-7} L${cx-6} ${cy}Z" fill="#74c0fc" stroke="#222" stroke-width="1.5"/><path d="M${cx} ${cy-r+7} L${cx+6} ${cy} L${cx-6} ${cy}Z" fill="#fa5252" stroke="#222" stroke-width="1.5"/></g>`;
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#222" stroke-width="3"/>`+T(cx+r-10,cy-r+16,'N',{s:11,f:'#c92a2a'})+(cls?`<g class="${cls}">${nd}</g>`:nd)+`<circle cx="${cx}" cy="${cy}" r="3.5" fill="#222"/>`};
+
+/* ===== 에피소드 ===== */
+const EP=[];
+
+/* ===== 만화 효과 도우미 ===== */
+const SFX=(x,y,t,o)=>{o=o||{};return `<g transform="rotate(${o.r==null?-8:o.r} ${x} ${y})"><text x="${x}" y="${y}" text-anchor="middle" font-size="${o.s||26}" font-weight="900" fill="${o.f||'#ffd43b'}" stroke="#222" stroke-width="${o.sw||5}" stroke-linejoin="round" paint-order="stroke" class="${o.c||''}">${t}</text></g>`};
+function FL(cx,cy,c,n){n=n||40;let s='';for(let i=0;i<n;i++){const a=i/n*Math.PI*2,r1=58+(i*37)%30;s+=`<line x1="${(cx+Math.cos(a)*r1).toFixed(1)}" y1="${(cy+Math.sin(a)*r1).toFixed(1)}" x2="${(cx+Math.cos(a)*700).toFixed(1)}" y2="${(cy+Math.sin(a)*700).toFixed(1)}"/>`}return `<g stroke="${c||'#222'}" stroke-width="1.6" opacity=".22">${s}</g>`}
+function pile(x,y){let s='';for(let k=0;k<8;k++){const yy=y+k*12;s+=`<rect x="${x}" y="${yy}" width="40" height="4" fill="#e8590c" stroke="#222" stroke-width="1"/><rect x="${x}" y="${yy+4}" width="40" height="4" fill="#adb5bd" stroke="#222" stroke-width="1"/><rect x="${x+2}" y="${yy+8}" width="36" height="4" fill="#e3fafc" stroke="#222" stroke-width="1"/>`}return s}
+const FR=(x,u,n,c)=>`<rect x="${x}" y="12" width="54" height="66" rx="3" fill="#fff" stroke="#8d5524" stroke-width="4"/>`+T(x+27,48,u,{s:26,f:c,w:900})+T(x+27,70,n,{s:12});
+
+EP.push({id:'ep1',no:1,title:'단위는 왜 생겼을까?',lead:'',
+p:[
+ {part:'1막 · 몸으로 재던 시절',a:1,
+  alt:'도윤이와 하루가 같은 책상을 손 뼘으로 재서 5뼘, 6뼘으로 서로 다르게 나와 티격태격하는 그림',
+  s:BG('#fff9db','#e9d8a6')+`<rect x="80" y="118" width="160" height="14" rx="3" fill="#c08a5b" stroke="#222" stroke-width="2.5"/><rect x="94" y="132" width="10" height="54" fill="#a47148" stroke="#222" stroke-width="2"/><rect x="216" y="132" width="10" height="54" fill="#a47148" stroke="#222" stroke-width="2"/>`+E(104,106,'✋',17)+E(132,106,'✋',17)+E(160,106,'✋',17)+E(188,106,'✋',17)+E(216,106,'✋',17)+BX(4,8,100,30,'5뼘!','#e7f5ff',16)+BX(216,8,100,30,'6뼘!','#fff0f6',16)+ch('kid',0,62,.85,'angry',{name:'도윤'})+ch('kid',235,62,.85,'angry',{flip:true,color:'#f783ac',name:'하루'})+SFX(160,52,'티격태격',{s:24,c:'pop'})+E(160,80,'💢',22),
+  l:[['n','도윤이와 하루가 책상 길이를 <b>손 뼘</b>으로 쟀어요.'],['kid','내가 재 보니까 5뼘이야!','angry'],['haru','아니거든! 내가 재면 6뼘이야!','angry']]},
+ {a:1,alt:'집중선 가운데로 전기 요정 찌릿이가 번쩍 나타나고, 도윤이와 하루가 깜짝 놀라는 그림',
+  s:`<rect width="320" height="200" fill="#fff3bf"/>`+FL(160,98)+ch('zz',112,32,1,'grin')+ch('kid',0,84,.72,'wow',{name:'도윤'})+ch('kid',248,84,.72,'wow',{flip:true,color:'#f783ac',name:'하루'})+SFX(62,46,'찌릿!',{s:34,r:-14,c:'pop'})+E(262,36,'⚡',28,'blink'),
+  l:[['n','그때 전기 요정 찌릿이가 나타났어요.'],['zz','둘 다 맞게 쟀어! 하루 손이 조금 더 작아서 숫자가 다르게 나온 거야.'],['kid','그럼 이 책상 진짜 길이는 몇이야?','hmm']]},
+ {side:1,alt:'옛날 시장에서 상인과 손님이 팔 길이로 천을 재며 다투는 그림. 상인 팔은 짧고 손님 팔은 길다',
+  s:BG('#fff4e6','#ffe8cc')+T(160,28,'1팔 = 팔꿈치부터 손끝까지',{s:13})+T(136,58,'상인 팔',{a:'end',s:12})+`<rect x="140" y="47" width="58" height="14" rx="7" fill="#ffe0c2" stroke="#222" stroke-width="2"/>`+T(136,86,'손님 팔',{a:'end',s:12})+`<rect x="140" y="75" width="82" height="14" rx="7" fill="#ffe0c2" stroke="#222" stroke-width="2"/><rect x="98" y="132" width="124" height="24" fill="#74c0fc" stroke="#222" stroke-width="2"/><path d="M110 132V156M126 132V156M142 132V156M158 132V156M174 132V156M190 132V156M206 132V156" stroke="#1c7ed6" stroke-width="2"/>`+T(160,176,'천',{s:13})+ch('sci',2,58,.88,'smile',{color:'#8d5524',name:'상인'})+ch('sci',230,58,.88,'angry',{flip:true,color:'#5f3dc4',name:'손님'})+E(228,112,'💢',20),
+  l:[['n','옛날 사람들도 그랬어요. 천을 팔 때 <b>팔꿈치부터 손끝까지</b> 길이로 쟀거든요.'],['guest','팔 짧은 사람이 재면 내가 천을 덜 받잖아요!','angry'],['zz','사람마다 몸이 다르니까 늘 이런 다툼이 생겼어.']]},
+ {wide:1,a:1,alt:'모두가 같은 1미터 자로 책상을 재니 도윤이와 하루 둘 다 90센티미터가 나와 기뻐하는 그림',
+  s:`<rect width="640" height="220" fill="#e6fcf5"/>`+FL(320,96,'#f08c00',48)+`<rect y="204" width="640" height="16" fill="#d3f9d8"/><line x1="0" y1="204" x2="640" y2="204" stroke="#222" stroke-width="2"/>`+T(337,26,'모두의 자 = 1미터(m)',{s:22,w:900})+`<rect x="167" y="38" width="340" height="40" rx="4" fill="#ffd43b" stroke="#222" stroke-width="3"/>`+Array.from({length:21},(_,k)=>`<line x1="${167+k*17}" y1="38" x2="${167+k*17}" y2="${k%10===0?66:(k%2===0?58:50)}" stroke="#222" stroke-width="2"/>`).join('')+T(175,74,'0',{s:14,a:'start'})+T(337,74,'50cm',{s:14})+T(500,74,'1m',{s:14,a:'end'})+`<line x1="167" y1="128" x2="473" y2="128" stroke="#222" stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)"/>`+BX(270,108,100,32,'90cm',"#fff",20)+`<rect x="167" y="148" width="306" height="16" rx="3" fill="#c08a5b" stroke="#222" stroke-width="2.5"/><rect x="183" y="164" width="12" height="40" fill="#a47148" stroke="#222" stroke-width="2"/><rect x="445" y="164" width="12" height="40" fill="#a47148" stroke="#222" stroke-width="2"/>`+ch('kid',36,72,.95,'grin',{arm:'armup',name:'도윤'})+ch('kid',512,72,.95,'grin',{flip:true,arm:'armup',color:'#f783ac',name:'하루'})+SFX(84,52,'짜잔!',{s:36,r:-12,c:'pop'})+E(545,36,'✨',26)+E(140,104,'✨',20),
+  l:[['n','그래서 1790년대 프랑스에서 <b>"누가 재도 똑같은 자"</b>를 정했어요. 바로 <b>1미터(m)</b>예요.'],['kid','이 자로 재니까 나도 90cm!','grin'],['haru','나도 90cm! 이제 안 싸워도 되겠다!','grin'],['zz','모두 같은 기준으로 재자는 약속, 이게 바로 <b>단위</b>야!']]},
+ {part:'2막 · 기계와 전기가 나타났다',a:1,
+  alt:'볼타가 금속판과 소금물 적신 천을 쌓은 전지 옆에서 웃고, 전선 끝에서 불꽃이 튀는 그림',
+  s:BG('#f8f9fa','#dee2e6')+pile(150,78)+`<rect x="144" y="174" width="52" height="10" fill="#868e96" stroke="#222" stroke-width="2"/><path d="M170 78V52H250" fill="none" stroke="#222" stroke-width="3"/><path d="M196 168H284V66" fill="none" stroke="#222" stroke-width="3"/>`+E(266,60,'⚡',26,'blink')+T(170,197,'볼타 전지',{s:12})+ch('sci',2,50,.95,'grin',{color:'#2f9e44',name:'볼타'})+SFX(270,30,'파직!',{s:24,r:8,c:'pop'}),
+  l:[['n','<b>1800년</b>, 이탈리아의 볼타가 전기를 계속 만들어 내는 <b>전지</b>를 처음 만들었어요.'],['volta','금속판과 소금물 적신 천을 번갈아 쌓았더니 전기가 계속 흐른다네!','grin']]},
+ {a:1,alt:'증기기관이 연기를 뿜는 공장에서 손님이 와트에게 이 기계가 말 몇 마리 몫이냐고 묻는 그림',
+  s:BG('#f1f3f5','#ced4da')+steam(4,94)+`<rect x="132" y="6" width="182" height="38" rx="8" fill="#fff" stroke="#222" stroke-width="2"/>`+E(156,25,'🐴',22)+T(240,31,'× 10 = 10마력',{s:15})+ch('sci',126,52,.85,'grin',{color:'#1971c2',name:'와트'})+ch('sci',232,52,.85,'hmm',{flip:true,color:'#5f3dc4',name:'손님'})+SFX(60,74,'푸슉푸슉',{s:15,f:'#fff',sw:4,r:-6}),
+  l:[['n','공장에서는 말 대신 <b>증기기관</b>을 쓰기 시작했어요.'],['guest','이 기계, 말 몇 마리 몫이오?','hmm'],['watt','말 10마리 몫이오! "말 힘"이라서 <b>마력</b>이라고 부릅시다.','grin']]},
+ {a:1,alt:'유럽과 아메리카 사이 바다 밑으로 긴 전선이 이어지고 신호가 흘러가는 그림',
+  s:`<rect width="320" height="200" fill="#e7f5ff"/><path d="M60 156 Q75 148 90 156 T120 156 T150 156 T180 156 T210 156 T240 156 T262 156 V200 H60Z" fill="#74c0fc" stroke="#1c7ed6" stroke-width="2"/><rect x="0" y="146" width="62" height="54" fill="#b2f2bb" stroke="#222" stroke-width="2"/><rect x="258" y="146" width="62" height="54" fill="#b2f2bb" stroke="#222" stroke-width="2"/><rect x="38" y="84" width="6" height="62" fill="#8d5524" stroke="#222"/><rect x="276" y="84" width="6" height="62" fill="#8d5524" stroke="#222"/><path d="M41 90 Q160 268 279 90" fill="none" stroke="#222" stroke-width="4"/><path class="flow" d="M41 90 Q160 268 279 90" fill="none" stroke="#fab005" stroke-width="3" stroke-dasharray="8 10"/>`+T(31,172,'유럽',{s:13})+T(289,172,'아메리카',{s:12})+E(120,186,'🐟',16)+E(206,190,'🐟',14)+T(160,112,'수천 km',{s:14,f:'#1864ab'})+SFX(160,52,'뚜- 뚜뚜- 뚜',{s:20,r:0,f:'#fff',sw:4}),
+  l:[['n','<b>1866년</b>, 유럽과 아메리카 사이 바다 밑에 수천 km짜리 전선이 깔렸어요. 전기 신호로 편지(모스 부호)를 보냈어요.'],['zz','전선이 길면 전기가 약해져. 그래서 "이 전선은 전기가 얼마나 잘 통할까?"를 숫자로 재야 했어!']]},
+ {a:1,alt:'영국 과학자와 독일 과학자가 같은 전선을 각자 다른 자로 재서 3과 5가 나와 다투는 그림',
+  s:BG('#fff4e6','#ffe8cc')+ch('sci',6,62,.88,'angry',{color:'#1971c2',name:'영국'})+ch('sci',226,62,.88,'angry',{flip:true,color:'#e03131',name:'독일'})+BX(104,40,112,30,'우리 자: 3!','#e7f5ff',14)+BX(104,78,112,30,'우리 자: 5!','#ffe3e3',14)+SFX(160,26,'와글와글',{s:20,c:'pop'})+E(160,128,'💢',26)+`<line x1="94" y1="160" x2="226" y2="160" stroke="#fab005" stroke-width="5"/>`+T(160,180,'같은 전선',{s:13}),
+  l:[['n','그런데 나라마다 쓰는 <b>"전기 자"</b>가 달라서, 같은 전선을 재도 숫자가 달랐어요.'],['uk','우리 자로 재면 3이오!','angry'],['de','무슨 소리! 우리 자로는 5요!','angry']]},
+ {side:1,a:1,alt:'왼쪽에는 아이들의 뼘 싸움, 오른쪽에는 과학자들의 전기 자 싸움이 같다는 등호로 이어지고, 도윤이가 깨닫는 그림',
+  s:BG('#fff9db','#e9d8a6')+`<rect x="8" y="8" width="132" height="84" rx="8" fill="#fff0f6" stroke="#222" stroke-width="2.5"/><rect x="180" y="8" width="132" height="84" rx="8" fill="#e7f5ff" stroke="#222" stroke-width="2.5"/>`+T(74,30,'뼘 싸움',{s:14,w:900})+T(74,56,'5뼘 vs 6뼘',{s:15,f:'#c2255c'})+E(74,77,'✋',18)+T(246,30,'전기 자 싸움',{s:14,w:900})+T(246,56,'3 vs 5',{s:15,f:'#1971c2'})+E(246,77,'⚡',18)+T(160,62,'=',{s:36,w:900})+ch('kid',30,98,.64,'wow',{name:'도윤'})+E(112,112,'💡',26,'pop')+ch('zz',224,104,.56,'wink')+SFX(160,150,'번쩍!',{s:22,r:-6}),
+  l:[['kid','어? 아까 우리 뼘 싸움이랑 똑같은 문제잖아!','wow'],['zz','맞아! 그래서 어른들도 <b>"모두의 전기 자"</b>가 필요해졌지.']]},
+ {part:'3막 · 전 세계가 약속했다',wide:1,a:1,
+  alt:'1881년 파리 국제 전기 회의에서 여러 나라 과학자들이 둥근 탁자에 모여 볼트, 암페어, 옴을 함께 쓰기로 약속하는 그림',
+  s:`<rect width="640" height="220" fill="#f8f0fc"/><rect y="204" width="640" height="16" fill="#eebefa"/><line x1="0" y1="204" x2="640" y2="204" stroke="#222" stroke-width="2"/><rect x="120" y="8" width="400" height="38" rx="6" fill="#fff3bf" stroke="#222" stroke-width="2.5"/>`+T(320,34,'1881년 · 파리 국제 전기 회의',{s:20,w:900})+ch('sci',96,66,.64,'smile',{color:'#1971c2'})+ch('sci',196,58,.64,'grin',{color:'#e03131'})+ch('sci',288,54,.64,'smile',{color:'#2f9e44'})+ch('sci',380,58,.64,'grin',{color:'#f08c00'})+ch('sci',480,66,.64,'smile',{color:'#7048e8'})+`<ellipse cx="320" cy="176" rx="270" ry="28" fill="#b08968" stroke="#222" stroke-width="2.5"/><rect x="218" y="158" width="204" height="34" rx="4" fill="#fff" stroke="#222" stroke-width="2"/>`+T(320,182,'볼트 · 암페어 · 옴',{s:19,f:'#1c2b4a',w:900})+ch('zz',12,60,.56,'grin')+E(580,96,'🔨',32)+SFX(588,66,'땅땅땅!',{s:22,r:10,c:'pop'}),
+  l:[['n','<b>1881년</b>, 여러 나라 과학자들이 프랑스 파리에 모였어요.'],['uk','이제 다 같이 똑같은 자로 잽시다!','grin'],['de','좋소! 전기는 <b>볼트·암페어·옴</b>으로 약속!','grin']]},
+ {alt:'벽에 걸린 액자 다섯 개에 W 와트, J 줄, V 볼타, A 앙페르, 옴 기호와 과학자 이름이 적혀 있는 그림',
+  s:BG('#fff9db','#e9d8a6')+FR(10,'W','와트','#1971c2')+FR(72,'J','줄','#c2410c')+FR(134,'V','볼타','#237032')+FR(196,'A','앙페르','#7048e8')+FR(258,'Ω','옴','#c2255c')+ch('zz',14,96,.6,'wink')+BX(90,112,132,32,'1889년: 쥴·와트도!','#fff',13)+ch('kid',236,94,.66,'wow',{flip:true,color:'#f783ac',name:'하루'}),
+  l:[['n','<b>1889년</b>에는 쥴과 와트도 정했어요. 단위 이름은 그 분야를 연 과학자들 이름에서 따왔어요.'],['zz','고마운 과학자들 이름을 단위에 붙여서 오래오래 기억하는 거야!'],['haru','와, 전구에 적힌 W가 와트 아저씨 이름이었구나!','wow']]},
+ {alt:'지구 그림 아래에서 도윤이는 5V 2A 충전기를, 하루는 1500W 드라이어 스티커를 들고 웃는 그림',
+  s:BG('#e7f5ff','#d3f9d8')+E(160,46,'🌏',46)+T(160,140,'어느 나라에서나 같은 뜻',{s:14,f:'#1864ab',w:900})+ch('kid',0,64,.85,'grin',{arm:'armup',name:'도윤'})+`<rect x="72" y="74" width="50" height="36" rx="6" fill="#fff" stroke="#222" stroke-width="2"/>`+T(97,97,'5V 2A',{s:12,f:'#237032',w:900})+ch('kid',235,64,.85,'grin',{flip:true,arm:'armup',color:'#f783ac',name:'하루'})+`<rect x="192" y="74" width="56" height="36" rx="6" fill="#fff" stroke="#222" stroke-width="2"/>`+T(220,97,'1500W',{s:12,f:'#1971c2',w:900})+T(160,162,'충전기 · 드라이어 스티커',{s:12,f:'#555'}),
+  l:[['n','그래서 지금은 어느 나라 제품이든 <b>같은 단위</b>로 적혀 있어요.'],['kid','어디서 산 충전기든 "5V"는 똑같은 5V!','grin'],['haru','단위는 전 세계가 함께 지키는 약속이구나!','grin']]}
+],
+sum:'단위 = <b>"모두 같은 자로 재자"는 약속</b>이에요. 뼘처럼 사람마다 다르면 다투게 되니까요. 전기 단위 이름은 그 분야를 연 과학자들에게서 따왔어요.'});
+
+EP.push({id:'ep2',no:2,title:'쥴(J): 에너지가 "얼마나 많은지"',lead:'에너지라는 말은 어떻게 생겼을까요? 맥주 공장집 아들의 실험에서 시작해요.',
+p:[
+ {alt:'제임스 줄이 맥주 통 옆에서 움직임과 열이 같은지 고민하는 그림',
+  s:BG('#fff9db','#e9d8a6')+ch('sci',18,48,.98,'hmm',{color:'#e8590c',name:'제임스 줄'})+`<g transform="translate(222,100)"><path d="M0 0 Q-8 42 0 84 H70 Q78 42 70 0Z" fill="#c08a5b" stroke="#222" stroke-width="2.5"/><path d="M-4 22H74M-5 62H75" stroke="#5c3d1e" stroke-width="4"/>`+T(35,48,'맥주',{s:13,f:'#fff'})+`</g><circle cx="112" cy="72" r="4" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="124" cy="58" r="6" fill="#fff" stroke="#222" stroke-width="2"/><ellipse cx="206" cy="42" rx="74" ry="28" fill="#fff" stroke="#222" stroke-width="2.5"/>`+T(206,49,'움직임 = 열 ?',{s:17}),
+  l:[['n','1840년대 영국. 맥주 공장집 아들 제임스 줄은 궁금한 게 있었어요.'],['joule','물건을 움직이는 힘과 뜨거운 열… 혹시 같은 것 아닐까?','hmm']]},
+ {alt:'추가 떨어지면 줄이 날개를 돌리고 날개가 물을 휘저어 온도계가 조금 올라가는 실험 애니메이션',a:1,
+  s:BG('#f8f9fa','#dee2e6')+`<rect x="36" y="64" width="14" height="108" rx="7" fill="#fff" stroke="#222" stroke-width="2.5"/><rect class="therm" x="40" y="72" width="6" height="100" fill="#f03e3e"/><circle cx="43" cy="172" r="11" fill="#f03e3e" stroke="#222" stroke-width="2.5"/>`+T(43,56,'온도',{s:12})+`<rect x="90" y="110" width="140" height="72" fill="#fff" stroke="#222" stroke-width="3"/><rect x="93" y="122" width="134" height="57" fill="#a5d8ff"/><line x1="160" y1="58" x2="160" y2="150" stroke="#495057" stroke-width="5"/><g class="spin"><path d="M134 150H186M160 128V172M142 132L178 168M142 168L178 132" stroke="#222" stroke-width="5" stroke-linecap="round"/></g><rect x="232" y="8" width="56" height="6" fill="#495057"/><line x1="258" y1="14" x2="258" y2="40" stroke="#495057" stroke-width="3"/><line x1="160" y1="60" x2="250" y2="44" stroke="#222" stroke-width="2"/><circle cx="258" cy="50" r="10" fill="#fff" stroke="#222" stroke-width="3"/><rect class="str" x="267" y="50" width="2" height="22" fill="#222"/><g class="fall"><rect x="255" y="72" width="26" height="28" rx="3" fill="#495057" stroke="#222" stroke-width="2"/>`+T(268,91,'추',{s:13,f:'#fff'})+`</g>`+T(160,197,'물 + 날개',{s:12}),
+  l:[['n','추가 떨어지면 → 줄이 날개를 돌리고 → 날개가 물을 휘저어요.'],['kid','어? 물 온도가 아주 조금 올라갔어! 그런데 날개를 돌렸을 뿐인데 왜 따뜻해지지?','hmm']]},
+ {part:'🔍 돋보기로 들여다보기: 물은 왜 따뜻해질까?',wide:1,a:1,
+  alt:'도윤이가 돋보기로 줄의 물통을 들여다보고, 크게 확대한 동그라미 속에 아주 작은 물 알갱이들이 꼬물꼬물 흔들리는 그림',
+  s:`<rect width="640" height="220" fill="#e7f5ff"/><rect y="204" width="640" height="16" fill="#d3f9d8"/><line x1="0" y1="204" x2="640" y2="204" stroke="#222" stroke-width="2"/>`+`<rect x="30" y="112" width="140" height="92" fill="#fff" stroke="#222" stroke-width="3"/><rect x="33" y="124" width="134" height="77" fill="#a5d8ff"/><line x1="100" y1="58" x2="100" y2="170" stroke="#495057" stroke-width="5"/><path d="M76 168H124M100 148V188" stroke="#222" stroke-width="5" stroke-linecap="round"/>`+T(100,48,'줄의 물통',{s:13})+`<path d="M306 96L398 26M306 140L398 192" stroke="#1971c2" stroke-width="2" stroke-dasharray="6 5"/><circle cx="486" cy="109" r="92" fill="#d0ebff" stroke="#1971c2" stroke-width="4"/>`+MOLS(424,48,124,122,16,'#74c0fc','jgS',3,11)+T(352,114,'엄청 크게!',{s:13,f:'#1971c2'})+ch('kid',176,64,.98,'wow',{name:'도윤'})+E(288,118,'🔍',44)+SFX(566,30,'꼬물꼬물',{s:22,r:8,f:'#a5d8ff'})+T(486,216,'물 알갱이 (물 분자)',{s:13}),
+  l:[['n','줄의 물통 속 물을 <b>아주아주 크게</b> 확대하면 어떻게 보일까요?'],['zz','물은 눈에 안 보일 만큼 아주 작은 <b>알갱이(물 분자)</b>가 엄청 많이 모인 거야. 이 알갱이들은 가만히 있지 않고 늘 <b>꼬물꼬물 흔들려!</b>'],['kid','물이 가만히 있는 줄 알았는데, 속에서는 계속 움직이고 있었구나!','wow']]},
+ {side:1,a:1,alt:'날개가 물을 휘저으며 물 알갱이를 툭툭 치자, 맞은 알갱이가 주황색으로 빨라지고 옆 알갱이와 부딪히는 그림',
+  s:`<rect width="320" height="200" fill="#d0ebff"/><path d="M24 52Q6 105 24 158" fill="none" stroke="#495057" stroke-width="2.5" stroke-dasharray="5 5"/><path d="M12 68Q0 105 12 142" fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="4 5"/><rect x="38" y="30" width="28" height="150" rx="6" fill="#868e96" stroke="#222" stroke-width="3" transform="rotate(-10 52 105)"/>`+T(54,194,'날개',{s:13})+MOL(92,62,'#ff922b','jgF',11)+MOL(98,112,'#ff922b','jgF k1',11)+MOL(90,158,'#ff922b','jgF k2',11)+AR(106,60,138,48,'#e8590c')+AR(112,112,144,112,'#e8590c')+AR(104,160,136,172,'#e8590c')+SFX(104,32,'툭!',{s:22,r:-10})+MOL(166,108,'#ff922b','jgF k1',11)+MOL(190,112,'#74c0fc','jgS',11)+SFX(178,88,'탁',{s:18,r:8,f:'#fff'})+MOLS(214,26,96,160,9,'#74c0fc','jgS',5,11),
+  l:[['n','날개가 돌면 물을 휘저으면서 물 알갱이들을 <b>툭툭</b> 쳐요.'],['zz','맞은 알갱이는 더 빨라져. 그리고 옆 알갱이와 부딪히면서 빠르기를 나눠 줘. <b>당구공</b>이 부딪히는 것처럼!'],['haru','그럼 결국 물속 알갱이들이 다 조금씩 빨라지겠네!','grin']]},
+ {wide:1,a:1,alt:'날개를 돌리기 전에는 파란 알갱이가 느릿느릿 흔들리고 온도계가 낮고, 돌린 뒤에는 주황 알갱이가 쌩쌩 흔들리고 온도계가 조금 올라간 비교 그림',
+  s:`<rect width="640" height="220" fill="#fff"/>`+T(160,26,'날개 돌리기 전',{s:17,w:900})+T(480,26,'날개 돌린 뒤',{s:17,w:900,f:'#e8590c'})+`<rect x="20" y="38" width="280" height="150" rx="10" fill="#e7f5ff" stroke="#222" stroke-width="3"/><rect x="340" y="38" width="280" height="150" rx="10" fill="#fff4e6" stroke="#222" stroke-width="3"/>`+MOLS(30,46,220,134,12,'#74c0fc','jgS',11,11)+MOLS(350,46,220,134,12,'#ff922b','jgF',11,11)+THM(266,52,100,.3)+THM(586,52,100,.55)+E(320,92,'🌀',26)+AR(303,118,337,118)+T(160,210,'느릿느릿 흔들림 → 덜 따뜻',{s:14,f:'#1971c2'})+T(480,210,'쌩쌩 흔들림 → 더 따뜻',{s:14,f:'#e8590c'}),
+  l:[['n','알갱이들이 <b>빨리 흔들릴수록</b> 물은 <b>더 따뜻</b>해져요.'],['zz','<b>온도</b>는 알갱이들이 평균적으로 얼마나 빨리 흔들리는지를 나타내. 추의 높이 에너지 → 날개의 움직임 → 알갱이의 흔들림(<b>열</b>)으로 모양만 바뀐 거야!'],['kid','열이 따로 있는 게 아니라, 알갱이가 흔들리는 거였어?!','wow']]},
+ {a:1,alt:'도윤이가 손바닥을 슥슥 비비고, 확대한 동그라미 속 손바닥 알갱이들이 빨라지는 그림',
+  s:BG('#fff9db','#e9d8a6')+ch('kid',20,46,1,'grin',{name:'도윤'})+E(70,132,'🤲',34,'rub')+SFX(150,30,'슥슥!',{s:22,r:-12})+`<path d="M98 122L178 72M98 146L178 140" stroke="#e8590c" stroke-width="2" stroke-dasharray="5 4"/><circle cx="238" cy="104" r="64" fill="#ffe8cc" stroke="#e8590c" stroke-width="4"/>`+MOLS(196,64,84,80,6,'#ff922b','jgF',9,10)+E(294,40,'♨️',24)+T(238,182,'손바닥 알갱이',{s:12}),
+  l:[['n','이건 우리도 매일 해 볼 수 있어요.'],['kid','추운 날 손을 비비면 따뜻해지는 것도 같은 거야?','hmm'],['zz','딩동댕! 비비는 움직임이 손바닥 알갱이를 더 빨리 흔들어서 따뜻해지는 거야.']]},
+ {alt:'제임스 줄이 추를 20번쯤 다시 올려 떨어뜨렸는데도 온도계가 아주 조금만 올라가서 고개를 갸웃하는 그림',
+  s:BG('#f8f9fa','#dee2e6')+ch('sci',6,48,.95,'hmm',{color:'#e8590c',name:'제임스 줄'})+BX(116,20,108,32,'추 × 20번','#fff1e6',16)+E(170,84,'🔁',30)+`<rect x="152" y="108" width="36" height="34" rx="4" fill="#495057" stroke="#222" stroke-width="2"/>`+T(170,131,'추',{s:13,f:'#fff'})+AR(170,146,170,178,'#495057')+THM(262,30,110,.1)+SFX(228,118,'찔끔',{s:16,r:-8,f:'#ff8787'})+T(268,178,'1℃도 안 올라요',{s:12}),
+  l:[['n','그런데 물은 아주 조금만 따뜻해졌어요.'],['joule','추를 20번쯤 다시 올려서 떨어뜨려도 1℃도 안 올라. 그래서 아주 정밀한 온도계로 쟀지.','hmm'],['kid','물을 데우려면 에너지가 엄청 많이 필요하구나!','wow']]},
+ {part:'정리: 모양만 바뀌는 에너지',a:1,alt:'움직임, 열, 전기, 빛이 가운데의 에너지를 중심으로 빙글빙글 모양을 바꾸는 그림',a:1,
+  s:`<rect width="320" height="200" fill="#fffdf5"/><circle class="spinslow" cx="160" cy="100" r="68" fill="none" stroke="#fab005" stroke-width="3" stroke-dasharray="10 8"/><circle cx="160" cy="100" r="34" fill="#ffd43b" stroke="#222" stroke-width="2.5"/>`+T(160,106,'에너지',{s:16})+`<g fill="#fff" stroke="#222" stroke-width="2"><circle cx="160" cy="32" r="19"/><circle cx="228" cy="100" r="19"/><circle cx="160" cy="168" r="19"/><circle cx="92" cy="100" r="19"/></g>`+E(160,33,'🏃',22)+E(228,101,'🔥',22)+E(160,169,'⚡',22)+E(92,101,'💡',22)+T(184,24,'움직임',{s:13,a:'start'})+T(252,105,'열',{s:13,a:'start'})+T(184,184,'전기',{s:13,a:'start'})+T(68,105,'빛',{s:13,a:'end'})+ch('zz',262,122,.42,'wink'),
+  l:[['n','줄은 움직임과 열이 같은 것이고, 모양만 바뀐다는 걸 숫자로 보여 줬어요.'],['zz','이렇게 모양을 바꾸며 옮겨 다니는 것을 <b>에너지</b>라고 해. 에너지의 "양"을 재는 단위가 바로 <b>쥴(J)</b>이야!']]},
+ {alt:'도윤이가 사과 한 개를 1미터 높이로 들어 올리는 그림, 약 1쥴이라고 적혀 있음',
+  s:BG('#ebfbee','#b2f2bb')+ch('zz',10,96,.62,'wink')+ch('kid',118,51,.95,'grin',{arm:'armup'})+E(194,84,'🍎',26)+`<line x1="210" y1="84" x2="250" y2="84" stroke="#c2410c" stroke-width="2" stroke-dasharray="4 4"/><line x1="250" y1="183" x2="250" y2="88" stroke="#c2410c" stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)"/>`+T(275,140,'1m',{s:20,f:'#c2410c',w:900})+BX(212,18,96,30,'≈ 1J','#fff1e6',17),
+  l:[['n','사과 한 개(약 100g)를 바닥에서 1m 들어 올리면 약 1J이 들어요.'],['kid','이게 겨우 1J이라고?','wow'],['zz','응, 1J은 아주 작아. 그래서 1,000배인 <b>kJ(킬로쥴)</b>도 자주 써.']]}
+],
+sum:'<b>쥴(J)</b> = 에너지가 <b>얼마나 많은지</b> 재는 단위. 🌀 날개가 물 알갱이를 더 빨리 흔들면 그게 바로 열! 🍎 사과 1개를 1m 들어 올리면 약 1J!'});
+
+EP.push({id:'ep3',no:3,title:'와트(W): 에너지를 "얼마나 빨리" 쓰는지',lead:'같은 일을 해도 빨리 하면 더 세다고 하죠. 그 "빠르기"를 재는 단위예요.',
+p:[
+ {alt:'증기기관 옆에서 손님이 이 기계가 말 몇 마리 몫이냐고 묻는 그림',a:1,
+  s:BG('#f1f3f5','#ced4da')+steam(14,86)+ch('sci',212,52,.95,'hmm',{flip:true,color:'#5f3dc4',name:'손님'})+E(168,42,'🐎',30)+T(194,52,'?',{s:28,f:'#5f3dc4',w:900}),
+  l:[['n','1700년대 후반, 제임스 와트는 증기기관을 훨씬 좋게 고쳤어요. 그런데 손님들이 물었어요.'],['guest','이 기계는 말 몇 마리 몫이오?','hmm']]},
+ {alt:'제임스 와트가 초시계를 들고 말이 일하는 빠르기를 재는 그림',a:1,
+  s:BG('#fff9db','#d8f5a2')+ch('sci',10,50,.95,'wink',{color:'#1971c2',name:'제임스 와트'})+E(100,150,'⏱️',26)+E(228,132,'🐎',84,'bob')+BX(126,14,176,30,'1초에 얼마나 일하나?','#fff',14),
+  l:[['watt','말 한 마리가 1초에 하는 일을 "1마력"이라고 하자!','wink'],['n','1마력은 약 735~746W예요. 나중에 사람들은 "1초당 에너지" 단위에 와트의 이름을 붙였어요.']]},
+ {alt:'몸무게가 같은 도윤이와 하루가 같은 계단을 오르는데 하루가 훨씬 빨리 오르는 애니메이션',a:1,
+  s:BG('#e7f5ff','#a5d8ff')+`<path d="M40 186 V162 H80 V138 H120 V114 H160 V90 H200 V66 H300 V186Z" fill="#ced4da" stroke="#222" stroke-width="2.5"/>`+T(255,96,'꼭대기',{s:12})+`<g class="climbS">`+ch('kid',4,127,.42,'smile')+`</g><g class="climbF">`+ch('kid',22,127,.42,'grin',{color:'#f783ac'})+`</g>`+BX(6,6,166,24,'하루: 빨리 오름 → W 큼','#fff0f6',12)+BX(6,34,166,24,'도윤: 천천히 → W 작음','#e7f5ff',12),
+  l:[['n','몸무게가 같은 도윤이와 하루가 같은 계단을 올라요.'],['zz','다 오르는 데 쓰는 에너지(J)는 둘이 같아. 그런데 하루는 빨리 올라서 <b>1초에 더 많이</b> 써. 그게 "와트가 크다"는 뜻이야!']]},
+ {alt:'LED 전구 10와트와 드라이어 1500와트가 1초 동안 쓰는 에너지를 막대로 비교한 그림',a:1,
+  s:`<rect width="320" height="200" fill="#fff"/>`+E(70,56,'💡',44)+T(70,108,'LED 10W',{s:14})+dryer(205,22,1.1)+T(240,108,'드라이어 1,500W',{s:14})+T(160,128,'1초 동안 쓰는 에너지',{s:13,f:'#555'})+T(14,150,'LED',{a:'start',s:12})+`<rect x="70" y="140" width="220" height="14" fill="#f1f3f5" stroke="#222" stroke-width="1.5"/><rect class="grow" x="70" y="140" width="3" height="14" fill="#fab005"/>`+T(80,152,'10J',{a:'start',s:12})+T(14,176,'드라이어',{a:'start',s:12})+`<rect x="70" y="166" width="220" height="14" fill="#f1f3f5" stroke="#222" stroke-width="1.5"/><rect class="grow" x="70" y="166" width="220" height="14" fill="#e64980"/>`+T(180,178,'1,500J',{s:12,f:'#fff'}),
+  l:[['n','<b>1W = 1초에 1J씩 쓰는 빠르기</b>예요.'],['kid','아하! 와트는 "속도", 쥴은 "간 거리" 같은 거구나!','grin'],['zz','정답! <b>와트 × 초 = 쥴</b>. 드라이어를 10분(600초) 켜면 1,500 × 600 = 900,000J이야.']]}
+],
+extra:`<div class="box"><h3>🚗 자동차랑 똑같아요</h3><table><tr><th>자동차</th><th>에너지</th></tr><tr><td>속도 (km/h)</td><td><b style="color:#1971c2">와트 (W)</b>: 1초에 얼마나 쓰나</td></tr><tr><td>달린 시간</td><td>쓴 시간 (초)</td></tr><tr><td>간 거리 (km)</td><td><b style="color:#c2410c">쥴 (J)</b>: 모두 얼마나 썼나</td></tr><tr><td>속도 × 시간 = 거리</td><td><b>와트 × 초 = 쥴</b></td></tr></table></div>`,
+sum:'<b>와트(W)</b> = 에너지를 <b>1초에 얼마나 빨리</b> 쓰는지. 1W = 1초에 1J!'});
+
+EP.push({id:'ep4',no:4,title:'볼트·암페어·옴: 물길로 보는 전기',lead:'전기는 눈에 안 보여요. 그래서 물이 흐르는 길에 빗대어 볼게요.',
+p:[
+ {part:'1막 · 당기고 미는 힘을 발견했어요',a:1,
+  alt:'도윤이가 풍선을 머리에 문지르자 머리카락이 쭈뼛 서고, 바닥의 종잇조각들이 풍선에 달라붙는 그림. 하루가 놀라서 본다',
+  s:BG('#fff0f6','#ffdeeb')+`<g stroke="#3b2a20" stroke-width="3" stroke-linecap="round" class="jgS"><path d="M50 86L40 62M60 81L56 56M70 79L72 54M80 81L88 58M90 88L104 70"/></g>`+ch('kid',22,64,.86,'wow',{name:'도윤'})+`<g class="rub"><path d="M122 120 Q116 146 126 176" fill="none" stroke="#555" stroke-width="1.5"/><ellipse cx="122" cy="90" rx="24" ry="28" fill="#ff6b6b" stroke="#222" stroke-width="2.5"/><path d="M118 118l4 5 4-5z" fill="#ff6b6b" stroke="#222" stroke-width="1.5"/><ellipse cx="113" cy="78" rx="5" ry="8" fill="#fff" opacity=".6"/><rect x="132" y="98" width="9" height="7" fill="#fff" stroke="#222" stroke-width="1.2" transform="rotate(20 136 101)"/><rect x="138" y="80" width="8" height="6" fill="#fff" stroke="#222" stroke-width="1.2"/></g><g class="bob" fill="#fff" stroke="#222" stroke-width="1.2"><rect x="160" y="130" width="9" height="7" transform="rotate(-15 164 133)"/><rect x="176" y="150" width="8" height="6"/></g><g fill="#fff" stroke="#222" stroke-width="1.2"><rect x="150" y="176" width="9" height="6"/><rect x="186" y="178" width="8" height="6"/><rect x="204" y="175" width="9" height="7"/></g>`+AR(176,170,154,128,'#e8590c')+SFX(178,40,'찌릿찌릿',{s:22,c:'pop'})+ch('kid',224,64,.86,'wow',{flip:true,color:'#f783ac',name:'하루'}),
+  l:[['n','도윤이가 풍선을 머리에 <b>슥슥</b> 문질렀어요.'],['haru','도윤아, 머리카락이 쭈뼛 섰어! 종잇조각도 풍선에 달라붙었어!','wow'],['kid','풍선이 종이를 <b>끌어당겨!</b> 이건 왜 그래?','hmm']]},
+ {side:1,a:1,alt:'약 2,600년 전 그리스에서 탈레스가 털가죽에 문지른 노란 호박에 지푸라기가 달라붙는 것을 보고 놀라는 그림',
+  s:BG('#fff4e6','#ffe8cc')+T(160,24,'약 2,600년 전 · 그리스',{s:14})+ch('sci',4,52,.92,'wow',{color:'#868e96',name:'탈레스'})+`<path d="M150 124 q24 12 52 4 q22 -6 38 4" stroke="#8d5524" stroke-width="12" fill="none" stroke-linecap="round"/><ellipse cx="190" cy="100" rx="30" ry="20" fill="#f59f00" stroke="#222" stroke-width="2.5"/><ellipse cx="180" cy="93" rx="9" ry="5" fill="#ffe066" opacity=".85"/><g class="bob" stroke="#e9b949" stroke-width="4" stroke-linecap="round"><path d="M222 94l18 -6M224 110l18 4"/></g><g stroke="#e9b949" stroke-width="4" stroke-linecap="round"><path d="M236 178l22 -4M264 182l18 2M288 176l16 -6"/></g>`+AR(262,168,236,122,'#e8590c')+BX(204,40,108,28,'호박 = 엘렉트론','#fff',12)+SFX(286,98,'쏙!',{s:22,r:10}),
+  l:[['n','약 2,600년 전 그리스. <b>호박</b>(나무 진이 굳은 노란 돌)을 털가죽에 문지르니 지푸라기가 달라붙었대요.'],['zz','그리스 말로 호박이 <b>"엘렉트론"</b>이야. 여기서 <b>일렉트리시티(전기)</b>라는 말이 생겼어!'],['n','(탈레스 이야기는 훨씬 뒤 사람들이 남긴 기록으로 전해져요.)']]},
+ {wide:1,a:1,alt:'게리케가 노란 황 공을 돌리며 문지르자, 깃털이 공으로 끌려와 닿았다가 갑자기 튕겨 나가는 애니메이션',
+  s:`<rect width="640" height="220" fill="#f3f0ff"/><rect y="204" width="640" height="16" fill="#e5dbff"/><line x1="0" y1="204" x2="640" y2="204" stroke="#222" stroke-width="2"/>`+ch('sci',6,70,.95,'wow',{color:'#5f3dc4',name:'게리케'})+T(170,26,'1660년쯤 · 독일',{s:15})+`<rect x="196" y="150" width="12" height="54" fill="#8d5524" stroke="#222" stroke-width="2"/><rect x="150" y="196" width="104" height="8" fill="#8d5524"/><path d="M154 104 H136 V134 H122" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round"/><circle cx="202" cy="104" r="48" fill="#ffe066" stroke="#222" stroke-width="3"/>`+T(202,110,'황 공',{s:15})+E(176,150,'✋',22,'rub')+`<path d="M440 172 Q330 148 266 114" fill="none" stroke="#1971c2" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah)"/><path d="M270 92 Q400 40 540 36" fill="none" stroke="#e03131" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah)"/><g class="feath"><g transform="translate(256,100) rotate(-20)"><path d="M0 0 C10 -10 34 -16 52 -10 C34 -2 16 4 0 0Z" fill="#fff" stroke="#222" stroke-width="2"/><path d="M-6 2 L48 -10" stroke="#222" stroke-width="1.5"/></g></g>`+T(470,196,'① 끌려와요',{s:15,f:'#1971c2',w:900})+T(312,170,'② 닿아요',{s:15,w:900})+T(560,72,'③ 튕겨 나가요!',{s:15,f:'#e03131',w:900})+SFX(470,30,'휙!',{s:24,r:8}),
+  l:[['n','<b>1660년쯤</b> 독일의 게리케가 황으로 만든 공을 돌리며 손으로 문질렀어요.'],['guericke','깃털이 공에 <b>붙더니</b>… 갑자기 <b>튕겨 나가네!</b>','wow'],['zz','당기기만 하는 게 아니라 <b>밀어내는 힘</b>도 있었던 거야!']]},
+ {wide:1,alt:'왼쪽에는 문지른 유리 공 두 개가 실에 매달려 서로 밀어내고, 오른쪽에는 유리 공과 호박 공이 서로 끌어당기는 그림',
+  s:`<rect width="640" height="220" fill="#fff"/>`+T(162,22,'같은 종류끼리',{s:16,w:900,f:'#c92a2a'})+T(478,22,'다른 종류끼리',{s:16,w:900,f:'#1971c2'})+`<rect x="14" y="32" width="296" height="176" rx="10" fill="#fff5f5" stroke="#222" stroke-width="2.5"/><rect x="330" y="32" width="296" height="176" rx="10" fill="#e7f5ff" stroke="#222" stroke-width="2.5"/><line x1="40" y1="48" x2="284" y2="48" stroke="#495057" stroke-width="5"/><line x1="356" y1="48" x2="600" y2="48" stroke="#495057" stroke-width="5"/><path d="M142 48 L96 136M182 48 L228 136M430 48 L454 136M526 48 L502 136" stroke="#495057" stroke-width="1.5"/><circle cx="96" cy="140" r="22" fill="#a5d8ff" stroke="#222" stroke-width="2.5"/><circle cx="228" cy="140" r="22" fill="#a5d8ff" stroke="#222" stroke-width="2.5"/><circle cx="454" cy="140" r="22" fill="#a5d8ff" stroke="#222" stroke-width="2.5"/><circle cx="502" cy="140" r="22" fill="#ffc078" stroke="#222" stroke-width="2.5"/>`+T(96,145,'유리',{s:13})+T(228,145,'유리',{s:13})+T(454,145,'유리',{s:13})+T(502,145,'호박',{s:13})+AR(68,140,36,140,'#c92a2a')+AR(256,140,288,140,'#c92a2a')+AR(396,140,426,140,'#1971c2')+AR(560,140,530,140,'#1971c2')+SFX(162,104,'밀어!',{s:24,f:'#ff8787'})+SFX(478,96,'당겨!',{s:24,f:'#74c0fc'})+T(162,196,'문지른 유리 ↔ 문지른 유리',{s:13})+T(478,196,'문지른 유리 ↔ 문지른 호박',{s:13}),
+  l:[['n','<b>1733년</b> 프랑스의 뒤페는 전기에 <b>두 종류</b>가 있다는 걸 알아냈어요.'],['dufay','문지른 유리끼리는 서로 <b>밀고</b>, 유리와 호박은 서로 <b>당기는구려!</b>','wow'],['zz','<b>같은 종류끼리는 밀고, 다른 종류끼리는 당겨.</b> 이게 핵심 규칙이야!']]},
+ {alt:'프랭클린이 빨간 플러스 동그라미와 파란 마이너스 동그라미를 가리키고, 아래에 건전지의 플러스, 마이너스 표시가 있는 그림',
+  s:BG('#fff9db','#e9d8a6')+ch('sci',4,50,.92,'grin',{color:'#8d5524',name:'프랭클린'})+`<circle cx="180" cy="74" r="32" fill="#ffc9c9" stroke="#c92a2a" stroke-width="4"/><circle cx="266" cy="74" r="32" fill="#d0ebff" stroke="#1971c2" stroke-width="4"/>`+T(180,90,'+',{s:44,f:'#c92a2a',w:900})+T(266,88,'−',{s:44,f:'#1971c2',w:900})+T(180,126,'많은 쪽',{s:14})+T(266,126,'모자란 쪽',{s:14})+`<rect x="174" y="146" width="92" height="30" rx="6" fill="#fff" stroke="#222" stroke-width="2"/><rect x="266" y="154" width="8" height="14" fill="#222"/>`+T(190,167,'−',{s:17,f:'#1971c2'})+T(250,167,'+',{s:17,f:'#c92a2a'})+T(220,166,'건전지',{s:11,f:'#555'}),
+  l:[['n','<b>1747년</b> 미국의 프랭클린은 두 종류에 이름을 붙였어요.'],['franklin','전기가 <b>많은 쪽은 +(플러스)</b>, <b>모자란 쪽은 −(마이너스)</b>라고 합시다!','grin'],['haru','건전지에 있는 +, − 표시가 여기서 나온 거구나!','wow']]},
+ {part:'2막 · 당기고 미는 힘에서 "미는 힘(전압)"으로',wide:1,a:1,
+  alt:'왼쪽 상자에는 플러스가 잔뜩, 오른쪽 상자에는 마이너스가 잔뜩 있고, 가운데 작은 전기 알갱이가 왼쪽에서 밀리고 오른쪽으로 끌려가며 움직이는 애니메이션. 위에는 팽팽한 고무줄',
+  s:`<rect width="640" height="220" fill="#f8f9fa"/>`+T(320,28,'양쪽 차이 = "팽팽함" = 지금 이름은 전압(V)',{s:17,w:900})+`<path d="M110 52 Q320 66 530 52" stroke="#f08c00" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="20" y="44" width="90" height="146" rx="10" fill="#ffc9c9" stroke="#c92a2a" stroke-width="3"/><rect x="530" y="44" width="90" height="146" rx="10" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>`+[0,1,2].map(i=>T(48,86+i*42,'+',{s:30,f:'#c92a2a',w:900})+T(84,86+i*42,'+',{s:30,f:'#c92a2a',w:900})+T(558,84+i*42,'−',{s:30,f:'#1971c2',w:900})+T(594,84+i*42,'−',{s:30,f:'#1971c2',w:900})).join('')+T(65,210,'+ 잔뜩',{s:14,w:900,f:'#c92a2a'})+T(575,210,'− 잔뜩',{s:14,w:900,f:'#1971c2'})+`<line x1="124" y1="150" x2="516" y2="150" stroke="#adb5bd" stroke-width="2" stroke-dasharray="6 6"/>`+AR(130,112,226,112,'#c92a2a')+T(178,100,'밀어요',{s:15,f:'#c92a2a',w:900})+AR(414,112,512,112,'#1971c2')+T(462,100,'끌어당겨요',{s:15,f:'#1971c2',w:900})+`<g class="drift"><circle cx="140" cy="150" r="16" fill="#ffd43b" stroke="#222" stroke-width="2.5"/>`+T(140,157,'+',{s:20,w:900})+`</g>`+T(320,190,'작은 전기 알갱이',{s:13,f:'#555'}),
+  l:[['n','+와 −를 양쪽에 잔뜩 모아 두면 어떻게 될까요?'],['zz','가운데 있는 전기는 + 쪽에서는 <b>밀리고</b>, − 쪽으로는 <b>끌려가</b>. 양쪽 <b>차이가 클수록</b> 더 세게 움직이려 하지!'],['kid','팽팽하게 당긴 고무줄 같아! 놓으면 확 튀어 나갈 것 같은 거!','wow'],['n','그래서 옛날 사람들은 이 차이를 <b>"팽팽함(긴장)"</b>이라고 불렀어요. 지금 독일어로도 전압을 "슈파눙(팽팽함)"이라고 해요. 지금 이름은 <b>전압</b>, 단위는 볼타 이름을 딴 <b>볼트(V)</b>예요.']]},
+ {part:'3막 · "세다"라는 말만으로는 설명이 안 돼!',a:1,
+  alt:'같은 전지에 이은 짧고 굵은 전선에서는 불꽃이 크게 튀고, 길고 가는 전선에서는 불꽃이 작게 튀어 도윤이가 고개를 갸웃하는 그림',
+  s:BG('#f8f9fa','#dee2e6')+`<rect x="14" y="56" width="44" height="96" rx="6" fill="#fff3bf" stroke="#222" stroke-width="2.5"/><rect x="28" y="48" width="16" height="8" fill="#222"/>`+T(36,108,'전지',{s:13})+`<path d="M58 72 H132" stroke="#c2410c" stroke-width="9" stroke-linecap="round"/><path d="M58 136 h14 l8 -10 l8 20 l8 -20 l8 20 l8 -20 l8 20 l8 -20 l8 20 l8 -20 l8 20 l8 -20 l8 10 h16" stroke="#c2410c" stroke-width="2.5" fill="none"/>`+E(150,72,'⚡',36,'blink')+SFX(170,40,'파지직!',{s:20,c:'pop'})+T(96,98,'짧고 굵은 전선',{s:12})+E(196,136,'⚡',14,'blink')+T(196,116,'찌직…',{s:12,f:'#868e96'})+T(120,172,'길고 가는 전선',{s:12})+ch('kid',224,64,.86,'hmm',{flip:true,name:'도윤'})+E(232,52,'❓',24),
+  l:[['n','1800년대 초, 사람들은 전기를 그냥 <b>"세다, 약하다"</b>로만 말했어요.'],['kid','같은 전지에 이었는데 왜 이쪽 불꽃만 세지?','hmm'],['haru','전지를 더 이어도 별로 안 세질 때도 있대. 진짜 이상해!','worry']]},
+ {side:1,a:1,alt:'옴의 실험 장치. 두 가지 금속을 이어 한쪽 끝은 끓는 물에, 다른 쪽 끝은 얼음에 넣고, 전선 위에 놓인 나침반 바늘이 도는 애니메이션',
+  s:`<rect width="320" height="200" fill="#fff9f0"/><path d="M46 124 V50 H274 V128" stroke="#e8590c" stroke-width="5" fill="none"/><path d="M46 124 Q160 162 274 128" stroke="#868e96" stroke-width="5" fill="none"/>`+DIAL(160,52,26,0,'swing')+T(160,96,'나침반',{s:12})+T(222,42,'금속 ①',{s:11,f:'#e8590c'})+T(160,164,'금속 ②',{s:11,f:'#495057'})+`<g class="smoke"><circle cx="38" cy="98" r="6" fill="#ced4da"/></g><g class="smoke d2"><circle cx="54" cy="98" r="6" fill="#ced4da"/></g><rect x="14" y="104" width="64" height="48" rx="6" fill="#adb5bd" stroke="#222" stroke-width="2.5"/><rect x="17" y="112" width="58" height="22" fill="#74c0fc"/>`+E(46,168,'🔥',20)+T(46,194,'끓는 물',{s:12,f:'#c92a2a'})+`<rect x="242" y="112" width="64" height="40" rx="6" fill="#e3fafc" stroke="#222" stroke-width="2.5"/><rect x="252" y="118" width="14" height="12" fill="#fff" stroke="#74c0fc" stroke-width="2"/><rect x="276" y="120" width="14" height="12" fill="#fff" stroke="#74c0fc" stroke-width="2"/>`+T(274,172,'얼음',{s:12,f:'#1971c2'}),
+  l:[['n','<b>1825~1827년</b>, 독일의 학교 선생님 <b>옴</b>이 실험을 시작했어요.'],['ohm','전지는 쓰다 보면 금방 약해져서 안 되겠어. 다른 금속 두 개를 이어서 한쪽은 <b>끓는 물</b>, 한쪽은 <b>얼음</b>에 넣으면 미는 힘이 늘 똑같지!','smile'],['zz','그리고 전선 위 <b>나침반 바늘이 얼마나 도는지</b>로 흐르는 양을 쟀어. 전선에 전기가 흐르면 바늘이 돌거든! (1820년 외르스테드가 발견했어.)']]},
+ {wide:1,a:1,alt:'짧은 전선을 이으면 나침반 바늘이 많이 돌고 긴 전선을 이으면 조금만 도는 비교 그림. 오른쪽에는 흐르는 양 = 미는 힘 ÷ 막는 정도 식과 옴, 도윤, 하루가 기뻐하는 모습',
+  s:`<rect width="640" height="220" fill="#fff"/><rect y="204" width="640" height="16" fill="#f1f3f5"/><line x1="0" y1="204" x2="640" y2="204" stroke="#222" stroke-width="2"/>`+T(90,24,'짧은 전선',{s:15,w:900})+T(240,24,'긴 전선',{s:15,w:900})+DIAL(90,84,48,60)+DIAL(240,84,48,15)+T(90,156,'바늘이 많이 돌아요',{s:13,f:'#e8590c'})+T(240,156,'조금만 돌아요',{s:13,f:'#1971c2'})+T(165,186,'(미는 힘은 같을 때)',{s:12,f:'#555',w:400})+BX(320,40,92,36,'흐르는 양','#f0ecfd',14)+T(424,66,'=',{s:24})+BX(436,40,78,36,'미는 힘','#e9f7ec',14)+T(526,66,'÷',{s:24})+BX(538,40,94,36,'막는 정도','#fde8ef',14)+T(366,96,'전류 (A)',{s:13,f:'#7048e8'})+T(475,96,'전압 (V)',{s:13,f:'#237032'})+T(585,96,'저항 (Ω)',{s:13,f:'#c2255c'})+ch('sci',336,112,.66,'grin',{color:'#c2255c',name:'옴'})+ch('kid',424,120,.6,'wow',{name:'도윤'})+ch('kid',504,120,.6,'grin',{flip:true,color:'#f783ac',name:'하루'})+SFX(604,150,'아하!',{s:24,r:10,c:'pop'}),
+  l:[['ohm','전선이 <b>길수록</b> 바늘이 덜 돌고, 미는 힘을 <b>키우면</b> 더 많이 도는군!','grin'],['zz','"세다"를 <b>미는 힘(전압)</b>, <b>막는 정도(저항)</b>, <b>흐르는 양(전류)</b>, 이렇게 셋으로 나누니까 수수께끼가 다 풀렸어! 이게 <b>옴의 법칙</b>이야.'],['kid','셋 중 하나라도 모르면 전기가 얼마나 흐를지 못 맞히는구나!','wow']]},
+ {part:'4막 · 물길로 다시 보기',alt:'높은 물탱크에서 관을 따라 물이 흘러 물레방아를 돌리는 애니메이션',a:1,
+  s:BG('#e7f5ff','#c3fae8')+`<rect x="30" y="26" width="80" height="56" fill="#fff" stroke="#222" stroke-width="2.5"/><rect x="33" y="38" width="74" height="41" fill="#4dabf7"/>`+T(70,20,'물탱크',{s:12})+`<path d="M90 82 V150 H220" fill="none" stroke="#868e96" stroke-width="14"/><path class="flow" d="M90 82 V150 H220" fill="none" stroke="#74c0fc" stroke-width="6" stroke-dasharray="8 10"/>`+wheel(252,140,32)+T(252,197,'물레방아',{s:12})+ch('zz',200,6,.5,'wink'),
+  l:[['n','전기가 흐르는 길(회로)을 물길이라고 상상해 봐요.'],['zz','물탱크, 관, 물레방아! 하나씩 전기 단위랑 짝지어 볼게.']]},
+ {alt:'낮은 물탱크는 물이 약하게, 높은 물탱크는 물이 세게 멀리 뿜어져 나오는 그림',a:1,
+  s:BG('#ebfbee','#b2f2bb')+BX(10,10,128,28,'전압 = 볼트(V)','#e9f7ec',13)+`<rect x="20" y="128" width="60" height="50" fill="#fff" stroke="#222" stroke-width="2.5"/><rect x="23" y="140" width="54" height="35" fill="#4dabf7"/><path class="flow" d="M80 165 Q98 165 106 186" fill="none" stroke="#4dabf7" stroke-width="5" stroke-dasharray="6 6"/>`+T(50,120,'낮다 → 약하게',{s:12})+`<rect x="158" y="80" width="8" height="106" fill="#8d5524"/><rect x="204" y="80" width="8" height="106" fill="#8d5524"/><rect x="150" y="30" width="70" height="50" fill="#fff" stroke="#222" stroke-width="2.5"/><rect x="153" y="42" width="64" height="35" fill="#4dabf7"/><path class="flow" d="M220 68 Q292 68 306 186" fill="none" stroke="#4dabf7" stroke-width="5" stroke-dasharray="6 6"/>`+T(185,22,'높다 → 세게',{s:12}),
+  l:[['kid','물탱크가 높을수록 물이 세게, 멀리 나와!','wow'],['zz','전기를 <b>미는 힘</b>이 전압이고, 단위는 <b>볼트(V)</b>야. 건전지는 1.5V, 집 콘센트는 220V!']]},
+ {alt:'가는 관에는 물방울이 조금, 굵은 관에는 물방울이 많이 지나가는 애니메이션',a:1,
+  s:`<rect width="320" height="200" fill="#f8f0fc"/><defs><clipPath id="cpA"><rect x="20" y="52" width="280" height="22" rx="11"/></clipPath><clipPath id="cpB"><rect x="20" y="120" width="280" height="50" rx="14"/></clipPath></defs>`+BX(206,6,104,28,'전류 = A','#f0ecfd',13)+T(20,42,'가는 흐름: 1초에 조금',{a:'start',s:13})+`<rect x="20" y="52" width="280" height="22" rx="11" fill="#e9ecef" stroke="#222" stroke-width="2"/><g clip-path="url(#cpA)"><g class="slideA" fill="#4dabf7"><circle cx="-40" cy="63" r="6"/><circle cx="20" cy="63" r="6"/><circle cx="80" cy="63" r="6"/><circle cx="140" cy="63" r="6"/><circle cx="200" cy="63" r="6"/><circle cx="260" cy="63" r="6"/></g></g>`+T(20,110,'굵은 흐름: 1초에 많이',{a:'start',s:13})+`<rect x="20" y="120" width="280" height="50" rx="14" fill="#e9ecef" stroke="#222" stroke-width="2"/><g clip-path="url(#cpB)"><g class="slideB" fill="#4dabf7">`+(function(){let s='';for(let x=0;x<=300;x+=20){s+=`<circle cx="${x}" cy="133" r="5"/><circle cx="${x+10}" cy="145" r="5"/><circle cx="${x}" cy="157" r="5"/>`;}return s})()+`</g></g>`+T(160,190,'물방울 수는 그림일 뿐, 실제 개수가 아니에요',{s:11,f:'#666',w:400}),
+  l:[['zz','1초에 지나가는 전기의 양이 전류고, 단위는 <b>암페어(A)</b>야.'],['n','1A는 1초에 전자 약 624경 개가 지나가는 양이에요. (경 = 1 뒤에 0이 16개!)']]},
+ {alt:'넓은 관은 물이 잘 지나가고, 좁은 관은 물이 잘 못 지나가며 뜨거워지는 그림',a:1,
+  s:`<rect width="320" height="200" fill="#fff5f5"/>`+BX(196,6,114,28,'저항 = 옴(Ω)','#fde8ef',13)+T(20,48,'넓은 관 = 저항 작음 (전선)',{a:'start',s:13})+`<rect x="20" y="58" width="280" height="40" rx="10" fill="#e9ecef" stroke="#222" stroke-width="2"/><path class="flow" d="M24 78 H296" stroke="#4dabf7" stroke-width="24" stroke-dasharray="8 10"/>`+T(20,130,'좁은 관 = 저항 큼 (토스터 열선)',{a:'start',s:13})+`<rect x="20" y="142" width="280" height="12" rx="6" fill="#e9ecef" stroke="#222" stroke-width="2"/><path class="flowslow" d="M24 148 H296" stroke="#4dabf7" stroke-width="5" stroke-dasharray="8 10"/>`+E(160,172,'🔥',18,'glow')+T(190,177,'뜨거워져요',{a:'start',s:12,f:'#c92a2a'}),
+  l:[['kid','좁은 관에서는 물이 잘 못 지나가네!','hmm'],['zz','그렇게 <b>잘 못 지나가게 막는 정도</b>가 저항이고, 단위는 <b>옴(Ω)</b>이야. 전선은 저항이 작고, 토스터 열선은 저항이 커서 뜨거워져.']]}
+],
+extra:`<div class="box"><h3>물길과 전기, 짝꿍 정리</h3><table><tr><th>전기</th><th>쉬운 말</th><th>물로 치면</th></tr><tr><td><b style="color:#237032">볼트 (V)</b></td><td>전기를 미는 힘</td><td>물탱크 높이</td></tr><tr><td><b style="color:#7048e8">암페어 (A)</b></td><td>1초에 흐르는 전기의 양</td><td>1초에 흐르는 물의 양</td></tr><tr><td><b style="color:#c2255c">옴 (Ω)</b></td><td>전기가 잘 못 지나가는 정도</td><td>관이 좁은 정도</td></tr><tr><td><b style="color:#1971c2">와트 (W)</b></td><td>1초에 하는 일</td><td>물레방아가 1초에 하는 일</td></tr></table></div>
+<div class="warn"><b class="t">⚠️ 물 비유가 안 맞는 부분</b><ul>
+<li><b>전기는 새지 않아요.</b> 호스는 자르면 물이 쏟아지지만, 전선은 끊기면 전기가 그냥 멈춰요. 전기는 동그랗게 이어진 길(회로)이 있어야 흘러요.</li>
+<li><b>전자는 아주 느려요.</b> 전자 하나는 1초에 1mm도 못 가요. 대신 "밀어내는 효과"가 거의 빛의 속도로 전해져서 스위치를 켜면 바로 불이 들어와요.</li>
+<li><b>집 콘센트(교류)는 전자가 앞뒤로 왔다 갔다 해요.</b> 한쪽으로만 흐르는 물로는 잘 설명되지 않아요.</li></ul></div>`,
+sum:'당기고 미는 힘을 보고 <b>+와 −</b>를 알아냈고, 양쪽 차이가 <b>V(미는 힘)</b>가 됐어요. 옴은 "세다"를 <b>V</b> = 미는 힘, <b>Ω</b> = 막는 정도, <b>A</b> = 흐르는 양으로 나눴어요!'});
+
+EP.push({id:'ep5',no:5,title:'W = V × A: 멀티탭이 위험한 이유',lead:'미는 힘과 흐르는 양을 곱하면 와트가 나와요. 이걸 알면 멀티탭을 안전하게 쓸 수 있어요.',
+p:[
+ {alt:'물탱크 높이 V와 흐르는 물의 양 A가 합쳐져 물레방아 W를 돌리는 그림',a:1,
+  s:BG('#fff9db','#e9fac8')+T(160,32,'W = V × A',{s:28,f:'#1864ab',w:900})+`<rect x="20" y="52" width="66" height="48" fill="#fff" stroke="#222" stroke-width="2.5"/><rect x="23" y="62" width="60" height="35" fill="#4dabf7"/>`+T(98,82,'← V: 미는 힘',{a:'start',s:13,f:'#237032'})+`<path d="M60 100 V158 H218" fill="none" stroke="#868e96" stroke-width="14"/><path class="flow" d="M60 100 V158 H218" fill="none" stroke="#74c0fc" stroke-width="6" stroke-dasharray="8 10"/>`+T(140,182,'A: 흐르는 양',{s:13,f:'#7048e8'})+wheel(256,150,30)+T(256,110,'W: 하는 일',{s:13,f:'#1864ab'}),
+  l:[['zz','미는 힘(V)이 세고, 흐르는 양(A)이 많을수록 물레방아(W)가 세게 돌아! 그래서 <b>W = V × A</b>야.']]},
+ {alt:'도윤이가 드라이어를 들고 220볼트 콘센트를 바라보는 그림',a:1,
+  s:BG('#fff0f6','#fcc2d7')+ch('kid',20,52,.95,'hmm')+dryer(116,92,.9)+`<path d="M152 146 Q205 196 255 116" fill="none" stroke="#222" stroke-width="3"/>`+outlet(240,62,'220V'),
+  l:[['kid','드라이어 1,500W를 집 콘센트(220V)에 꽂으면, 전기가 얼마나 흘러?','hmm'],['zz','거꾸로 나누면 돼! 1,500 ÷ 220 ≈ <b>6.8A</b>가 흘러.']]},
+ {alt:'멀티탭 하나에 드라이어 두 대와 전기난로를 꽂아 전류가 16암페어를 넘어 빨간불이 깜빡이는 그림',a:1,
+  s:`<rect width="320" height="200" fill="#fff5f5"/>`+dryer(30,62,.6)+T(48,52,'6.8A',{s:13,f:'#c92a2a'})+dryer(100,62,.6)+T(118,52,'6.8A',{s:13,f:'#c92a2a'})+heater(170,36,.75)+T(192,28,'9.1A',{s:13,f:'#c92a2a'})+`<path d="M50 100 Q48 125 54 146 M120 100 Q118 125 108 146 M180 96 Q176 125 162 146" fill="none" stroke="#222" stroke-width="2.5"/><rect x="20" y="146" width="230" height="34" rx="8" fill="#fff" stroke="#222" stroke-width="2.5"/>`+[54,108,162,216].map(x=>`<circle cx="${x-6}" cy="163" r="3.5" fill="#222"/><circle cx="${x+6}" cy="163" r="3.5" fill="#222"/>`).join('')+`<rect x="268" y="30" width="32" height="140" fill="#fff" stroke="#222" stroke-width="2.5"/><rect class="blink" x="270" y="43" width="28" height="125" fill="#f03e3e"/><line x1="262" y1="80" x2="306" y2="80" stroke="#222" stroke-width="3" stroke-dasharray="5 3"/>`+T(258,85,'16A',{a:'end',s:13})+T(284,22,'22.7A',{s:13,f:'#c92a2a',w:900}),
+  l:[['kid','6.8 + 6.8 + 9.1 = 22.7A! 멀티탭에 적힌 16A를 넘었어!','wow'],['zz','최대 16A를 넘으면 선이 뜨거워져서 <b>불이 날 수도 있어</b>. 그래서 위험하다는 거야!','worry']]},
+ {alt:'도윤이가 손을 들고 큰 기계는 한꺼번에 쓰지 않고 번갈아 쓰겠다고 약속하는 그림',
+  s:BG('#ebfbee','#b2f2bb')+ch('kid',20,52,.95,'grin',{arm:'armup'})+E(98,92,'👍',26)+dryer(150,46,.7)+heater(236,30,.65)+BX(140,126,170,34,'한꺼번에 ✕  번갈아 ○','#fff',15)+E(300,18,'✅',20),
+  l:[['kid','큰 기계는 한 멀티탭에 몰아서 한꺼번에 쓰지 않을게!','grin'],['zz','좋아! 그리고 콘센트·전선은 절대 뜯거나 손가락을 넣지 않기. 약속!']]}
+],
+sum:'<b>와트 = 볼트 × 암페어</b>. 드라이어 1,500W ÷ 220V ≈ 6.8A. 멀티탭 한계(보통 16A)를 넘기지 않기!'});
+
+EP.push({id:'ep6',no:6,title:'kWh(킬로와트시): 전기요금의 단위',lead:'쥴은 너무 작아서 숫자가 끝없이 길어져요. 그래서 큰 묶음이 생겼어요.',
+p:[
+ {alt:'도윤이가 10억 쥴이 넘는다고 적힌 긴 전기 고지서를 보고 놀라는 그림',
+  s:BG('#f8f9fa','#dee2e6')+ch('kid',12,52,.95,'wow')+`<g transform="rotate(3 215 95)"><rect x="128" y="16" width="176" height="156" rx="6" fill="#fff" stroke="#222" stroke-width="2.5"/>`+T(216,44,'이번 달 우리 집 전기',{s:13})+T(216,82,'1,080,000,000 J',{s:16,f:'#c92a2a',w:900})+T(216,106,'(10억 J이 넘어요!)',{s:12,f:'#555'})+`<path d="M146 128H286M146 146H260" stroke="#ced4da" stroke-width="4"/></g>`+E(116,40,'❗',24),
+  l:[['n','한 달 동안 집에서 쓴 전기를 쥴로 적으면 어떻게 될까요?'],['kid','10억 J이 넘어?! 숫자가 너무 길어서 못 읽겠어!','wow']]},
+ {alt:'1000와트 난로를 1시간 켜면 1킬로와트시, 즉 360만 쥴이라는 그림 식',a:1,
+  s:BG('#e3f7f9','#99e9f2')+heater(14,54)+T(44,154,'1,000W',{s:14})+T(92,104,'×',{s:30})+E(138,94,'⏰',44)+T(138,154,'1시간',{s:14})+T(182,104,'=',{s:30})+`<rect x="202" y="66" width="108" height="56" rx="10" fill="#c5f6fa" stroke="#222" stroke-width="2.5"/>`+T(256,102,'1kWh',{s:24,f:'#0b6e7f',w:900})+T(256,148,'= 3,600,000J',{s:13}),
+  l:[['zz','그래서 큰 묶음을 만들었어. <b>1,000W 기계를 1시간 쓴 양 = 1kWh</b>(킬로와트시)!'],['n','1kWh = 1,000W × 3,600초 = 3,600,000J이에요.']]},
+ {alt:'LED 100시간은 1킬로와트시, 드라이어 10분은 0.25, 에어컨 5시간은 9킬로와트시라는 막대그래프',a:1,
+  s:`<rect width="320" height="200" fill="#fff"/>`+T(160,22,'얼마나 쓰면 몇 kWh?',{s:14,f:'#0b6e7f'})+[[54,'💡','LED 10W × 100시간',20,'1kWh'],[108,'💨','드라이어 1,500W × 10분',5,'0.25kWh'],[162,'❄️','에어컨 1,800W × 5시간',180,'9kWh']].map(r=>E(22,r[0],r[1],24)+T(44,r[0]-8,r[2],{a:'start',s:13})+`<rect class="grow" x="44" y="${r[0]+2}" width="${r[3]}" height="12" fill="#15aabf" stroke="#222" stroke-width="1"/>`+T(52+r[3],r[0]+13,r[4],{a:'start',s:13,f:'#0b6e7f',w:900})).join(''),
+  l:[['kid','와, 에어컨은 5시간에 9kWh나 써! LED는 100시간 켜야 1kWh인데!','wow']]},
+ {alt:'찌릿이가 1킬로와트시에 대략 120원에서 300원이라고 알려 주는 그림',
+  s:BG('#fff9db','#ffec99')+ch('kid',16,54,.9,'grin')+ch('zz',222,64,.82,'wink')+BX(98,18,148,32,'1kWh ≈ 120~300원','#fff',14)+E(150,120,'💰',40)+E(118,160,'💰',26)+E(184,160,'💰',26),
+  l:[['zz','우리나라 집 전기요금은 1kWh에 대략 120~300원이야. 많이 쓸수록 단가가 올라가는 <b>누진제</b>고, 요금은 가끔 바뀌어.'],['kid','그럼 드라이어 10분(0.25kWh)은 30~75원 정도구나!','grin']]}
+],
+extra:`<div class="box" id="calc"><h3>🧮 우리 집 전기 계산기</h3>
+<div class="calc">
+ <div><label for="ap">어떤 기계?</label><select id="ap">
+  <option value="10">LED 전구 (10W)</option><option value="50">노트북 (50W)</option><option value="100" selected>TV (100W)</option><option value="1000">전자레인지 (1,000W)</option><option value="1500">헤어드라이어 (1,500W)</option><option value="1800">에어컨 (1,800W)</option></select>
+ <label for="hr" style="margin-top:12px">하루에 몇 시간? <span id="hrv">3</span>시간</label><input type="range" id="hr" min="0.5" max="12" step="0.5" value="3"></div>
+ <div class="out" aria-live="polite"><div>한 달(30일) 동안 쓰는 전기</div><div class="big" id="kwh">-</div><div id="jj" class="small"></div><div id="won" style="margin-top:6px"></div></div>
+</div>
+<p class="small" style="font-size:14px;color:#555;margin:10px 0 0">예시 단가(1kWh당 120~300원)로만 계산했어요. 기본요금·세금은 빠져 있어서 실제 고지서와 달라요.</p></div>`,
+sum:'<b>1kWh</b> = 1,000W 기계를 <b>1시간</b> 쓴 양 = 3,600,000J. 전기요금은 kWh로 매겨요!'});
+
+EP.push({id:'ep7',no:7,title:'배터리: mAh와 Wh는 뭐가 달라?',lead:'휴대폰과 보조배터리에 적힌 숫자의 진짜 뜻을 알아봐요.',
+p:[
+ {alt:'같은 크기 물통 두 개 중 하나는 바닥에, 하나는 높은 받침대 위에 있는 그림',
+  s:BG('#f3f0ff','#d0bfff')+`<path d="M30 130 H90 L82 180 H38Z" fill="#fff" stroke="#222" stroke-width="2.5"/><path d="M33 142 H87 L81 177 H39Z" fill="#9775fa"/>`+T(60,164,'5,000mAh',{s:10,f:'#fff'})+T(60,122,'3.85V → 약 19Wh',{s:12})+`<rect x="226" y="92" width="8" height="94" fill="#8d5524"/><rect x="272" y="92" width="8" height="94" fill="#8d5524"/><path d="M222 42 H282 L274 92 H230Z" fill="#fff" stroke="#222" stroke-width="2.5"/><path d="M225 54 H279 L273 89 H231Z" fill="#9775fa"/>`+T(252,76,'5,000mAh',{s:10,f:'#fff'})+T(252,32,'7.7V → 약 38.5Wh',{s:12})+ch('kid',112,106,.56,'hmm')+T(176,116,'?',{s:26,f:'#7048e8',w:900}),
+  l:[['kid','두 배터리 다 5,000mAh인데, 왜 에너지가 달라?','hmm'],['zz','mAh는 "전기가 얼마나 담겼나"만 알려 줘. <b>얼마나 높은 곳에 있나(전압 V)</b>가 빠져 있어!']]},
+ {alt:'Wh는 mAh 곱하기 볼트 나누기 1000이라는 식과 휴대폰 예시',
+  s:`<rect width="320" height="200" fill="#fff"/>`+BX(20,14,280,40,'Wh = mAh × V ÷ 1,000','#f0ecfd',17)+E(62,118,'📱',58)+T(200,100,'5,000mAh × 3.85V',{s:15})+T(200,132,'≈ 19Wh',{s:24,f:'#7048e8',w:900})+T(200,172,'꽉 충전 ≈ 0.02kWh → 몇 원!',{s:13,f:'#555'}),
+  l:[['zz','진짜 에너지는 <b>Wh(와트시)</b>로 봐야 해. Wh는 어떤 배터리끼리도 공정하게 비교할 수 있어.'],['kid','휴대폰 한 번 꽉 충전하는 데 몇 원밖에 안 들어?','wow']]},
+ {alt:'공항 보안 검색대에서 도윤이가 74와트시 보조배터리를 들고 통과하는 그림',
+  s:BG('#e7f5ff','#ced4da')+E(282,24,'✈️',30)+ch('kid',12,52,.95,'grin',{arm:'armup'})+E(92,86,'🔋',28)+ch('sci',208,52,.95,'smile',{flip:true,color:'#1c7ed6',name:'보안 검색'})+BX(112,112,96,28,'100Wh 이하','#d3f9d8',13)+T(160,164,'74Wh ✅',{s:16,f:'#2b8a3e',w:900}),
+  l:[['guard','보조배터리는 mAh가 아니라 <b>Wh</b>로 확인해요. 보통 100Wh 이하면 들고 탈 수 있어요.'],['kid','20,000mAh × 3.7V ≈ 74Wh! 통과!','grin'],['n','기준은 항공사와 나라마다 조금씩 달라요. 타기 전에 꼭 확인해요.']]}
+],
+extra:`<div class="box"><h3>한눈에 비교</h3><table><tr><th>단위</th><th>뜻</th><th>주의</th></tr><tr><td><b>mAh</b></td><td>전기가 얼마나 담겼나</td><td>전압이 빠져서 전압이 다른 배터리끼리는 비교가 안 돼요</td></tr><tr><td><b>Wh</b></td><td>진짜 에너지의 양</td><td>어떤 배터리끼리도 비교할 수 있어요</td></tr></table></div>`,
+sum:'배터리 에너지는 <b>Wh = mAh × V ÷ 1,000</b>. 비행기 기준도 Wh로 정해요!'});
+
+EP.push({id:'ep8',no:8,title:'칼로리도 에너지라고?',lead:'음식에 적힌 칼로리(kcal)도 쥴과 같은 에너지 단위예요.',
+p:[
+ {alt:'도윤이가 밥을 먹으며 밥도 에너지냐고 묻는 그림',
+  s:BG('#fff4e6','#ffd8a8')+ch('kid',26,50,.95,'grin')+ch('zz',236,62,.6,'wink')+`<rect x="122" y="128" width="190" height="10" fill="#b08968" stroke="#222" stroke-width="2"/><rect x="136" y="138" width="8" height="48" fill="#8d5524"/><rect x="290" y="138" width="8" height="48" fill="#8d5524"/>`+E(182,108,'🍚',40)+E(140,110,'🥄',24),
+  l:[['kid','밥도 에너지야?','hmm'],['zz','응! 음식 칼로리도 에너지 단위야. <b>1kcal ≈ 4.2kJ</b>.']]},
+ {alt:'밥 한 공기 약 300킬로칼로리가 LED 전구 35개를 1시간씩 켜는 것과 같다는 그림',
+  s:`<rect width="320" height="200" fill="#fffdf5"/>`+E(50,66,'🍚',48)+T(50,116,'밥 한 공기',{s:13})+T(50,136,'≈ 300kcal',{s:13,f:'#c2410c'})+AR(88,72,122,72)+(function(){let s='';for(let r=0;r<5;r++)for(let c=0;c<7;c++)s+=E(142+c*24,30+r*24,'💡',16);return s})()+T(214,160,'LED 10W를 약 35시간!',{s:15,f:'#0b6e7f',w:900})+T(214,182,'≈ 0.35kWh',{s:13}),
+  l:[['zz','밥 한 공기 에너지는 약 0.35kWh야. LED 전구를 약 <b>35시간</b> 켤 수 있는 양이지.'],['n','우리 몸이 밥을 전기로 바꿀 수 있다는 뜻은 아니에요. 에너지의 "양"만 비교한 거예요.']]},
+ {alt:'제임스 줄이 다시 나타나 음식, 전기, 열, 움직임이 모두 같은 에너지라고 말하는 그림',a:1,
+  s:BG('#f8f0fc','#e5dbff')+ch('kid',8,74,.8,'wow')+ch('sci',110,46,.95,'wink',{color:'#e8590c',name:'제임스 줄'})+ch('zz',236,98,.6,'grin')+E(40,40,'🍚',22,'bob')+E(282,40,'⚡',22,'bob')+E(226,28,'🔥',20,'bob')+E(92,28,'🏃',20,'bob'),
+  l:[['joule','거봐, 전기·열·음식·움직임 모두 같은 에너지라니까! 모양만 바뀔 뿐이야.','wink'],['kid','2번에서 본 그 실험이랑 똑같은 이야기네!','wow']]}
+],
+sum:'칼로리도 에너지! <b>1kcal ≈ 4.2kJ</b>. 밥 한 공기 ≈ LED 10W 약 35시간.'});
+
+EP.push({id:'ep9',no:9,title:'가장 헷갈리는 짝꿍 4쌍',lead:'카드를 눌러 보세요. 차이가 나와요.',p:[],
+extra:`<div class="flips">
+<button class="flip" type="button" aria-pressed="false"><span class="q">W 와 Wh</span><br><span class="h">눌러서 차이 보기 👆</span><span class="a"><b>W</b> = 빠르기 (1초에 얼마나)<br><b>Wh</b> = 쓴 양 (모두 얼마나)<br>🚗 시속 60km ↔ 60km를 간 거리</span></button>
+<button class="flip" type="button" aria-pressed="false"><span class="q">kW 와 kWh</span><br><span class="h">눌러서 차이 보기 👆</span><span class="a">1kW 기계를 <b>1시간</b> 쓰면 1kWh.<br>🚗 시속 100km로 1시간 달리면 100km!</span></button>
+<button class="flip" type="button" aria-pressed="false"><span class="q">A 와 mAh</span><br><span class="h">눌러서 차이 보기 👆</span><span class="a"><b>A</b> = 지금 흐르는 양 (수도꼭지 세기)<br><b>mAh</b> = 담긴 양 (물통 크기)</span></button>
+<button class="flip" type="button" aria-pressed="false"><span class="q">V 와 W</span><br><span class="h">눌러서 차이 보기 👆</span><span class="a"><b>V</b> = 미는 힘 (물탱크 높이)<br><b>W</b> = 실제로 하는 일 (물레방아가 1초에 하는 일)</span></button>
+</div>`,
+sum:'"<b>h</b>(시간)"가 붙으면 <b>모두 쓴 양</b>, 안 붙으면 <b>지금의 빠르기</b>예요!'});
+
+EP.push({id:'ep10',no:10,title:'총정리 + 퀴즈',lead:'지금까지 본 단위들이 어떻게 이어지는지 한 줄로 보고, 퀴즈로 확인해요.',
+p:[
+ {alt:'도윤이와 찌릿이가 이제 쥴과 와트를 안 헷갈린다며 기뻐하는 그림',a:1,
+  s:BG('#fff9db','#ffe066')+ch('kid',30,52,.95,'grin',{arm:'armup'})+ch('zz',190,56,.9,'grin')+E(150,40,'🎉',30,'bob')+E(300,30,'⭐',22,'bob')+BX(108,120,100,30,'J = 얼마나 많이','#fff1e6',12)+BX(108,154,100,30,'W = 얼마나 빨리','#e7f1fc',12),
+  l:[['kid','이제 쥴이랑 와트 안 헷갈려!','grin'],['zz','쥴은 "얼마나 많이", 와트는 "얼마나 빨리"! 이것만 기억하면 나머지는 다 이어져.','grin']]}
+],
+extra:`<div class="box"><h3>🔗 단위들은 이렇게 이어져요</h3>
+<div class="chain"><span class="c">전기의 양 (C, 쿨롱)</span><i>→ 1초에 얼마나? →</i><span class="c" style="color:#7048e8">전류 (A)</span></div>
+<div class="chain" style="margin-top:10px"><span class="c" style="color:#237032">전압 (V)</span><i>×</i><span class="c" style="color:#7048e8">전류 (A)</span><i>=</i><span class="c" style="color:#1971c2">전력 (W) · 1초에 쓰는 에너지</span></div>
+<div class="chain" style="margin-top:10px"><span class="c" style="color:#1971c2">전력 (W)</span><i>× 시간 =</i><span class="c" style="color:#c2410c">에너지 (J, kWh)</span></div>
+<table style="margin-top:14px"><tr><th>연도</th><th>무슨 일?</th></tr><tr><td>1769</td><td>와트, 개량 증기기관 특허</td></tr><tr><td>1800</td><td>볼타, 최초의 전지 발명</td></tr><tr><td>1820년대</td><td>앙페르는 전류, 옴은 저항 연구</td></tr><tr><td>1840년대</td><td>줄, 일과 열이 같은 에너지임을 실험으로 보여 줌</td></tr><tr><td>1881</td><td>파리 국제회의: 볼트·암페어·옴 확정</td></tr><tr><td>1889</td><td>파리 국제회의: 쥴·와트 확정</td></tr><tr><td>1960</td><td>전 세계 공통 단위 체계(SI) 완성</td></tr></table></div>
+<div class="box quiz" id="quiz"><h3>🧠 찌릿이 퀴즈</h3><div id="qz"></div><p id="score" style="font-weight:800;margin:8px 0 0"></p></div>`,
+sum:'J = 얼마나 많이, W = 얼마나 빨리, V = 미는 힘, A = 흐르는 양, kWh = 전기요금 묶음!'});
+
+
+/* ===== 11장: 중·고등학교로 이어지기 ===== */
+const AT=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="44" fill="none" stroke="#adb5bd" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${cx}" cy="${cy}" r="15" fill="#ffc9c9" stroke="#c92a2a" stroke-width="2.5"/>`+T(cx,cy+7,'+',{s:20,f:'#c92a2a',w:900});
+const ELC=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#d0ebff" stroke="#1971c2" stroke-width="2"/>`+T(x,y+5,'−',{s:14,f:'#1971c2',w:900});
+const TOWER=x=>`<path d="M${x-14} 118 L${x} 40 L${x+14} 118 M${x-10} 92 H${x+10} M${x-6} 66 H${x+6} M${x-20} 48 H${x+20}" stroke="#495057" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+EP.push({id:'ep11',no:11,title:'중·고등학교로 이어지기',lead:'',
+p:[
+ {part:'1막 · 중학교에 가면',side:1,a:1,
+  alt:'책상 위에 펼쳐진 중학교 과학 교과서를 도윤이와 하루가 보는 그림. 왼쪽 쪽에는 V=I×R(옴의 법칙), 오른쪽 쪽에는 P=VI(전력)가 적혀 있다',
+  s:BG('#fff9db','#e9d8a6')+`<rect x="88" y="142" width="144" height="10" fill="#c08a5b" stroke="#222" stroke-width="2"/><path d="M100 50 L160 58 L220 50 L220 138 L160 146 L100 138Z" fill="#fff" stroke="#222" stroke-width="2.5"/><line x1="160" y1="58" x2="160" y2="146" stroke="#222" stroke-width="2"/>`+T(130,76,'중학교',{s:10,f:'#868e96'})+T(190,76,'과학',{s:10,f:'#868e96'})+T(130,102,'V=I×R',{s:15,w:900,f:'#237032'})+T(130,122,'옴의 법칙',{s:10,f:'#555'})+T(190,102,'P=VI',{s:15,w:900,f:'#1971c2'})+T(190,122,'전력',{s:10,f:'#555'})+ch('kid',0,62,.8,'grin',{name:'도윤'})+ch('kid',240,62,.8,'wow',{flip:true,color:'#f783ac',name:'하루'})+SFX(160,32,'암호?!',{s:20,c:'pop'}),
+  l:[['n','하루가 중학생 언니의 과학 교과서를 펼쳐 봤어요.'],['haru','V = I × R? 이게 뭐야, 암호 같아!','wow'],['zz','암호 아니야! 4장에서 본 <b>"흐르는 양 = 미는 힘 ÷ 막는 정도"</b>를 기호로 바꿔 쓴 거야. <b>I</b>는 흐르는 양(전류), <b>R</b>은 막는 정도(저항)!'],['kid','뭐야, 우리가 이미 아는 거잖아!','grin']]},
+ {wide:1,a:1,
+  alt:'네 칸짜리 계단 그림. 첫 칸은 이 페이지(J·W·V·A·Ω), 둘째 칸은 중학교(원자·회로·V=I×R), 셋째 칸은 고1 통합과학(기본량·발전기·효율), 넷째 칸은 고2·3 물리학 등(전기장·무선 충전). 첫 칸에서 찌릿이가 통통 튀고 맨 위 칸에 깃발이 있다',
+  s:`<rect width="640" height="220" fill="#e7f5ff"/>`+[['이 페이지','J·W·V·A·Ω','#ffe066'],['중학교','원자·회로·V=I×R','#b2f2bb'],['고1 통합과학','기본량·발전기·효율','#a5d8ff'],['고2·3 물리학 등','전기장·무선 충전','#d0bfff']].map((d,i)=>{const x=14+i*154,y=170-i*40;return `<rect x="${x}" y="${y}" width="150" height="${220-y}" fill="${d[2]}" stroke="#222" stroke-width="2.5"/>`+T(x+75,y+22,d[0],{s:14,w:900})+T(x+75,y+42,d[1],{s:11})}).join('')+AR(132,162,166,126)+AR(286,122,320,86)+AR(440,82,474,46)+ch('zz',44,108,.45,'wink',{cls:'bob'})+E(560,28,'🚩',26)+T(150,30,'오늘 배운 단위 = 첫 계단',{s:16,w:900}),
+  mh:330,ms:`<rect width="320" height="330" fill="#e7f5ff"/>`+T(160,26,'오늘 배운 단위 = 첫 계단',{s:17,w:900})+[['이 페이지','J·W·V·A·Ω','#ffe066'],['중학교','원자·회로·V=I×R','#b2f2bb'],['고1 통합과학','기본량·발전기·효율','#a5d8ff'],['고2·3 물리학 등','전기장·무선 충전','#d0bfff']].map((d,i)=>{const x=6+i*40,y=266-i*62,w=308-i*40,cx=x+w/2+(i?0:22);return `<rect x="${x}" y="${y}" width="${w}" height="62" fill="${d[2]}" stroke="#222" stroke-width="2.5"/>`+T(cx,y+26,d[0],{s:16,w:900})+T(cx,y+48,d[1],{s:14})}).join('')+ch('zz',8,214,.37,'wink',{cls:'bob'})+E(292,56,'🚩',26),
+  l:[['zz','오늘 배운 단위는 계단의 <b>첫 칸</b>이야. 중학교, 고등학교로 올라가면 <b>같은 이야기</b>가 점점 깊어져!'],['kid','그럼 처음부터 완전히 새로 배우는 게 아니네?','wow'],['zz','맞아! 단위 이름이 다 같아서 새 계단도 훨씬 쉽게 올라갈 수 있어.']]},
+ {side:1,a:1,
+  alt:'머리카락 쪽 원자와 풍선 쪽 원자를 나란히 그린 그림. 가운데는 + 원자핵, 바깥에는 − 전자가 있고, 전자 하나가 머리카락 쪽에서 풍선 쪽으로 옮겨 가는 애니메이션',
+  s:`<rect width="320" height="200" fill="#fff0f6"/>`+T(80,22,'머리카락 쪽',{s:13,w:900})+T(240,22,'풍선 쪽',{s:13,w:900})+AT(80,96)+ELC(80,52)+AT(240,96)+ELC(240,52)+ELC(240,140)+T(160,82,'전자',{s:11,f:'#1971c2'})+AR(132,116,188,116,'#1971c2')+`<g class="hop">`+ELC(124,96)+`</g>`+T(80,166,'전자를 잃어요 → +',{s:12,f:'#c92a2a',w:900})+T(240,166,'전자를 얻어요 → −',{s:12,f:'#1971c2',w:900})+T(160,192,'원자는 아주 단순하게 그린 그림이에요',{s:10,f:'#666',w:400}),
+  l:[['n','중학교에서는 4장의 <b>풍선 실험</b>을 <b>원자 그림</b>으로 다시 봐요.'],['zz','모든 물건은 아주 작은 <b>원자</b>로 되어 있어. 가운데는 +, 바깥에는 −인 <b>전자</b>가 있지. 문지르면 머리카락의 전자가 풍선으로 <b>쏙</b> 옮겨 가!'],['haru','그래서 풍선은 −, 머리카락은 +가 되어 서로 당기는구나!','wow'],['n','교과서에서는 이걸 <b>마찰 전기</b>라고 해요. 가까이 대기만 해도 전자가 한쪽으로 몰리는 <b>정전기 유도</b>도 배워요.']]},
+ {part:'2막 · 고등학교에 가면',side:1,a:1,
+  alt:'막대자석이 구리 코일 안으로 들어갔다 나왔다 하고, 코일에 이어진 전구가 반짝이는 애니메이션',
+  s:`<rect width="320" height="200" fill="#f8f9fa"/><path d="M150 66 V44 H248 M228 134 V160 H292 V44 H276" fill="none" stroke="#c2410c" stroke-width="3"/>`+[0,1,2,3,4,5,6].map(i=>`<ellipse cx="${150+i*13}" cy="100" rx="7" ry="34" fill="none" stroke="#c2410c" stroke-width="4"/>`).join('')+T(189,152,'코일',{s:11,f:'#c2410c'})+E(262,44,'💡',30,'glow')+SFX(282,22,'반짝!',{s:16,r:10})+`<g class="push"><rect x="30" y="86" width="40" height="28" fill="#4dabf7" stroke="#222" stroke-width="2.5"/><rect x="70" y="86" width="40" height="28" fill="#fa5252" stroke="#222" stroke-width="2.5"/>`+T(50,105,'S',{s:14,f:'#fff',w:900})+T(90,105,'N',{s:14,f:'#fff',w:900})+`</g>`+T(70,140,'자석을 넣었다 뺐다',{s:12})+T(160,188,'움직임 → 전기',{s:15,w:900,f:'#1971c2'}),
+  l:[['n','4장에서 외르스테드는 <b>"전기가 흐르면 → 자석 바늘이 돈다"</b>를 발견했어요. 1831년 패러데이는 거꾸로 <b>"자석을 움직이면 → 전기가 생긴다"</b>를 발견했어요.'],['zz','코일 속에 자석을 넣었다 뺐다 하면 전구가 반짝! 이걸 <b>전자기 유도</b>라고 해. 발전소는 이걸 아주 크게 만든 <b>발전기</b>로 전기를 만들어.'],['kid','6장 전기요금의 kWh도 여기서 만든 전기구나!','wow'],['n','고1 <b>통합과학</b>에서 발전기와 발전소를 배워요.']]},
+ {wide:1,a:1,
+  alt:'발전소에서 송전탑을 따라 전기가 흘러가 변압기를 거쳐 집에 도착하는 애니메이션. 아래에는 낮은 전압으로 보내면 전선이 뜨거워져 에너지가 많이 새고, 높은 전압으로 보내면 덜 샌다는 비교',
+  s:`<rect width="640" height="220" fill="#fff"/><rect x="20" y="62" width="70" height="50" fill="#ced4da" stroke="#222" stroke-width="2.5"/><rect x="58" y="32" width="14" height="30" fill="#868e96" stroke="#222" stroke-width="2"/><g class="smoke"><circle cx="65" cy="28" r="7" fill="#ced4da"/></g><g class="smoke d2"><circle cx="65" cy="28" r="7" fill="#ced4da"/></g>`+T(55,128,'발전소',{s:12})+TOWER(200)+TOWER(330)+TOWER(460)+`<path d="M90 64 Q135 76 180 48 M220 48 Q265 62 310 48 M350 48 Q395 62 440 48 M480 48 Q515 62 548 74" fill="none" stroke="#868e96" stroke-width="3"/><path class="flow" d="M90 64 Q135 76 180 48 M220 48 Q265 62 310 48 M350 48 Q395 62 440 48 M480 48 Q515 62 548 74" fill="none" stroke="#fab005" stroke-width="3" stroke-dasharray="6 12"/>`+BX(250,6,160,26,'수십만 V로 보내요','#fff3bf',13)+`<rect x="548" y="66" width="40" height="44" rx="4" fill="#e9ecef" stroke="#222" stroke-width="2.5"/>`+T(568,92,'변압기',{s:10})+`<path d="M588 96 H604" stroke="#c2410c" stroke-width="3"/><path d="M604 100 L620 84 L636 100 V118 H604Z" fill="#ffe8cc" stroke="#222" stroke-width="2.5"/>`+T(590,132,'220V로 낮춰요',{s:11})+`<rect x="16" y="140" width="296" height="74" rx="10" fill="#fff5f5" stroke="#c92a2a" stroke-width="2"/><rect x="328" y="140" width="296" height="74" rx="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>`+T(164,160,'낮은 전압으로 보내면',{s:14,w:900,f:'#c92a2a'})+T(164,182,'흐르는 양(A)이 많아 전선이 뜨거워져요',{s:12})+T(164,203,'가는 길에 에너지가 많이 새요',{s:12,f:'#c92a2a'})+E(292,158,'🔥',18,'glow')+T(476,160,'높은 전압으로 보내면',{s:14,w:900,f:'#2f9e44'})+T(476,182,'흐르는 양(A)이 적어 덜 뜨거워요',{s:12})+T(476,203,'새는 에너지가 확 줄어요',{s:12,f:'#2f9e44'}),
+  mh:340,ms:`<rect width="320" height="340" fill="#fff"/><rect x="6" y="70" width="50" height="40" fill="#ced4da" stroke="#222" stroke-width="2.5"/><rect x="34" y="46" width="12" height="24" fill="#868e96" stroke="#222" stroke-width="2"/><g class="smoke"><circle cx="40" cy="42" r="6" fill="#ced4da"/></g>`+T(31,128,'발전소',{s:13})+TOWER(110)+TOWER(190)+`<path d="M56 76 Q78 84 96 48 M124 48 Q150 62 176 48 M204 48 Q226 60 246 80" fill="none" stroke="#868e96" stroke-width="3"/><path class="flow" d="M56 76 Q78 84 96 48 M124 48 Q150 62 176 48 M204 48 Q226 60 246 80" fill="none" stroke="#fab005" stroke-width="3" stroke-dasharray="6 12"/>`+BX(64,6,192,28,'수십만 V로 보내요','#fff3bf',15)+`<rect x="246" y="72" width="34" height="40" rx="4" fill="#e9ecef" stroke="#222" stroke-width="2.5"/><path d="M280 98 H290" stroke="#c2410c" stroke-width="3"/><path d="M290 100 L303 86 L316 100 V116 H290Z" fill="#ffe8cc" stroke="#222" stroke-width="2.5"/>`+T(263,130,'변압기 → 220V',{s:13})+`<rect x="8" y="146" width="304" height="90" rx="10" fill="#fff5f5" stroke="#c92a2a" stroke-width="2"/><rect x="8" y="244" width="304" height="90" rx="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>`+T(160,172,'낮은 전압으로 보내면',{s:16,w:900,f:'#c92a2a'})+T(160,196,'흐르는 양(A)이 많아 전선이 뜨거워요',{s:14})+T(160,220,'가는 길에 에너지가 많이 새요',{s:14,f:'#c92a2a'})+E(292,166,'🔥',18,'glow')+T(160,270,'높은 전압으로 보내면',{s:16,w:900,f:'#2f9e44'})+T(160,294,'흐르는 양(A)이 적어 덜 뜨거워요',{s:14})+T(160,318,'새는 에너지가 확 줄어요',{s:14,f:'#2f9e44'}),
+  l:[['kid','길가 송전탑 전선은 왜 <b>수십만 볼트</b>나 된대? 엄청 위험하잖아.','hmm'],['zz','5장의 <b>W = V × A</b> 기억나? 같은 와트를 보낼 때 볼트를 10배 높이면 암페어는 <b>10분의 1</b>로 줄어. 흐르는 양이 줄면 전선이 덜 뜨거워져서, 가는 길에 새는 에너지가 확 줄어들어!'],['haru','그리고 동네 가까이 오면 <b>변압기</b>로 220V까지 낮추는구나!','grin'],['n','고등학교에서는 전선에서 새는 열을 <b>흐르는 양 × 흐르는 양 × 막는 정도</b>(I²R)로 계산해요. 그래서 흐르는 양을 10분의 1로 줄이면 새는 열은 <b>100분의 1</b>이 돼요.']]},
+ {side:1,a:1,
+  alt:'충전 패드 위에 휴대폰이 놓여 있고, 패드와 휴대폰 사이에 물결 모양 선이 반짝이며 번개 표시가 통통 튄다. 하루가 놀라서 보고 있다',
+  s:BG('#f3f0ff','#e5dbff')+T(120,36,'선 없이 충전!',{s:15,w:900,f:'#7048e8'})+`<rect x="50" y="142" width="140" height="24" rx="12" fill="#e9ecef" stroke="#222" stroke-width="2.5"/><ellipse cx="120" cy="154" rx="34" ry="6" fill="none" stroke="#c2410c" stroke-width="2"/><ellipse cx="120" cy="154" rx="20" ry="3.5" fill="none" stroke="#c2410c" stroke-width="2"/><rect x="70" y="112" width="100" height="18" rx="5" fill="#343a40" stroke="#222" stroke-width="2.5"/><g class="glow" fill="none" stroke="#7048e8" stroke-width="2.5" stroke-linecap="round"><path d="M92 140 Q100 134 108 140 Q116 146 124 140 Q132 134 140 140 Q148 146 152 140"/></g>`+E(120,84,'⚡',24,'bob')+T(120,180,'충전 패드',{s:11,f:'#555'})+ch('kid',224,58,.85,'wow',{flip:true,color:'#f783ac',name:'하루'}),
+  l:[['haru','언니 휴대폰은 패드에 올려만 둬도 충전되던데?','wow'],['zz','그것도 앞 컷의 <b>"자석을 움직이면 전기"</b>와 같은 원리야! 패드 속 코일이 자석의 힘(자기장)을 계속 바꾸면, 휴대폰 속 코일에 전기가 생겨.'],['kid','와, 계단 끝까지 다 이어져 있네!','grin'],['n','고등학교 <b>물리학</b>에서 무선 충전처럼 "선 없이 에너지를 보내는 기술"을 배워요.']]}
+],
+sum:'오늘 배운 쉬운 말은 교과서 기호로 그대로 이어져요. 흐르는 양 = 미는 힘 ÷ 막는 정도 → <b>I = V ÷ R</b>, 와트 = 볼트 × 암페어 → <b>P = V × I</b>. 이름이 같으니 겁먹지 마!'});
+
+EP.find(e=>e.id==='ep9').p=[
+ {alt:'도윤이가 전기 제품 스티커의 1,500W와 고지서의 1.5kWh를 번갈아 보며 헷갈려하는 그림',
+  s:BG('#f3f0ff','#d0bfff')+ch('kid',8,52,.95,'hmm')+`<g transform="rotate(-4 160 60)"><rect x="112" y="24" width="88" height="62" rx="6" fill="#fff" stroke="#222" stroke-width="2.5"/>`+T(156,48,'제품 스티커',{s:11,f:'#555'})+T(156,74,'1,500W',{s:18,f:'#1971c2',w:900})+`</g><g transform="rotate(4 260 110)"><rect x="214" y="72" width="94" height="66" rx="6" fill="#fff" stroke="#222" stroke-width="2.5"/>`+T(261,96,'전기 고지서',{s:11,f:'#555'})+T(261,124,'1.5kWh',{s:18,f:'#0b6e7f',w:900})+`</g>`+T(196,170,'??',{s:30,f:'#7048e8',w:900}),
+  l:[['n','드라이어 스티커에는 W, 전기 고지서에는 kWh가 적혀 있어요.'],['kid','둘 다 W가 들어 있는데 뭐가 달라?','hmm']]},
+ {alt:'자동차가 달리는 동안 속도계는 그대로이고, 간 거리 막대는 점점 길어지는 애니메이션',a:1,
+  s:BG('#e7f5ff','#ced4da')+`<rect x="0" y="150" width="320" height="36" fill="#868e96"/><path d="M0 168 H320" stroke="#fff" stroke-width="3" stroke-dasharray="14 12"/><g class="drive">`+E(290,146,'🚗',34)+`</g>`+BX(10,10,138,30,'속도계 = W','#e7f1fc',14)+T(79,60,'지금 얼마나 빨리',{s:12,f:'#555'})+BX(172,10,138,30,'간 거리 = Wh','#e3f7f9',14)+T(241,60,'모두 얼마나 썼나',{s:12,f:'#555'})+T(10,96,'간 거리',{a:'start',s:12})+`<rect x="64" y="84" width="246" height="16" fill="#f1f3f5" stroke="#222" stroke-width="1.5"/><rect class="grow" x="64" y="84" width="246" height="16" fill="#15aabf"/>`+ch('zz',4,104,.32,'wink'),
+  l:[['zz','<b>h(시간)</b>가 붙으면 "모두 쓴 양", 안 붙으면 "지금의 빠르기"야! 속도계 숫자는 그대로여도 간 거리는 계속 늘어나지?'],['kid','아하! W는 속도계, Wh는 간 거리!','grin']]}
+];
+/* ===== 그리기 ===== */
+function av(sp,face){const c=SP[sp];const vb=c.t==='zz'?'2 8 96 116':'10 8 80 80';
+  return `<svg class="av" viewBox="${vb}" aria-hidden="true"${c.color?` style="color:${c.color}"`:''}><use href="#${c.t}" width="100" height="140"/><use href="#f-${face||c.face||'smile'}" y="${FX[c.t]}" width="100" height="140"/></svg>`}
+function bubble(l){const sp=l[0],txt=l[1],face=l[2];
+  if(sp==='n')return `<div class="cap">${txt}</div>`;
+  const c=SP[sp];return `<div class="bub${c.r?' r':''}" style="--bb:${c.bg}"><span class="who">${av(sp,face)}${c.name}</span>${txt}</div>`}
+function panel(p,i){const cap=p.l.filter(x=>x[0]==='n'&&p.l.indexOf(x)===0);const rest=p.l.filter(x=>cap.indexOf(x)<0);
+  const part=p.part?`<div class="part"><span>${p.part}</span></div>`:'';
+  const svg=`<svg class="scene${p.ms?' dsk':''}" viewBox="0 0 ${p.wide?'640 220':'320 200'}" role="img" aria-label="${p.alt}">${p.s}</svg>`+(p.ms?`<svg class="scene mob" viewBox="0 0 320 ${p.mh||320}" role="img" aria-label="${p.alt}">${p.ms}</svg>`:'');
+  const body=p.side?`<div class="sv">${svg}</div><div class="st">${cap.map(bubble).join('')}${rest.map(bubble).join('')}</div>`:`${cap.map(bubble).join('')}${svg}${rest.map(bubble).join('')}`;
+  return `${part}<figure class="panel${p.wide?' wide':''}${p.side?' side':''}"><span class="pn">${i+1}</span>${body}${p.a?'<button class="pbtn" type="button" aria-pressed="false" aria-label="이 그림 움직임 멈춤">⏸ 멈춤</button>':''}</figure>`}
+
+/* ===== 각 장에 만화 넣기 ===== */
+const MAP={ep1:'why',ep2:'joule',ep3:'watt',ep4:'vao',ep5:'vxa',ep6:'kwh',ep7:'bat',ep8:'food',ep9:'pairs',ep10:'sum',ep11:'next'};
+EP.forEach(e=>{
+  const sec=document.getElementById(MAP[e.id]);if(!sec||!e.p.length)return;
+  const box=document.createElement('details');box.className='comic';box.open=true;
+  box.innerHTML=`<summary><span class="em">📖</span> 만화로 먼저 보기 <span class="cnt">${e.p.length}컷</span><span class="hint">눌러서 접기/펴기</span></summary><div class="panels">${e.p.map(panel).join('')}</div>`;
+  const lead=sec.querySelector(':scope > .lead')||sec.querySelector(':scope > h2');
+  lead.after(box);
+  if(e.sum){const s=document.createElement('div');s.className='csum';
+    s.innerHTML=`<svg viewBox="0 0 100 140" aria-hidden="true"><use href="#zz" width="100" height="140"/><use href="#f-wink" y="26" width="100" height="140"/></svg><div><b class="st">찌릿이의 한 줄 정리</b><p>${e.sum}</p></div>`;
+    sec.appendChild(s);}
+});
+const castData=[['kid','smile','#4dabf7','도윤','궁금한 게 많은 초등학생'],['kid','grin','#f783ac','하루','도윤이 친구, 뭐든 빨리 해요'],['zz','wink','','찌릿이','전기 요정, 설명 담당']];
+document.getElementById('cast').innerHTML='<b class="ct">만화 속 친구들</b>'+castData.map(c=>`<div class="castc"><svg viewBox="0 0 100 140" aria-hidden="true"${c[2]?` style="color:${c[2]}"`:''}><use href="#${c[0]}" width="100" height="140"/>${c[0]==='kid'?'<use href="#arms" width="100" height="140"/>':''}<use href="#f-${c[1]}" y="${FX[c[0]]}" width="100" height="140"/></svg><div><b>${c[3]}</b><p>${c[4]}</p></div></div>`).join('');
+document.querySelectorAll('.comic .pbtn').forEach(b=>b.addEventListener('click',()=>{const pn=b.closest('.panel');const p=!pn.classList.contains('paused');pn.classList.toggle('paused',p);b.setAttribute('aria-pressed',p);b.textContent=p?'▶ 움직이기':'⏸ 멈춤';}));
+</script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+function fmt(n,d){return Number(n).toLocaleString('ko-KR',{maximumFractionDigits:(d==null?0:d)});}
+function kor(n){
+  if(n>=1e8) return fmt(n/1e8,1)+'억';
+  if(n>=1e4) return fmt(n/1e4,1)+'만';
+  return fmt(n,1);
+}
+
+/* ---------- 뒤집기 카드 ---------- */
+document.querySelectorAll('.flip').forEach(function(c){
+  c.setAttribute('aria-pressed','false');
+  c.addEventListener('click',function(){
+    var on=c.classList.toggle('on');
+    c.setAttribute('aria-pressed',on?'true':'false');
+  });
+});
+
+/* ---------- 애니메이션 상태 ---------- */
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var A={joule:!reduce, water:!reduce, race:false, heat:!reduce};
+var CB=document.body; if(reduce) CB.classList.add('cpaused');
+function comicOn(){return !CB.classList.contains('cpaused');}
+function setBtn(btn,on,onTxt,offTxt){btn.textContent=on?onTxt:offTxt;btn.setAttribute('aria-pressed',on?'false':'true');}
+var gBtn=$('globalAnim');
+function refreshGlobal(){
+  var any=A.joule||A.water||A.race||A.heat||comicOn();
+  gBtn.textContent=any?'⏸ 모든 움직임 멈춤':'▶ 움직임 다시 켜기';
+  gBtn.setAttribute('aria-pressed',any?'false':'true');
+  setBtn($('jouleBtn'),A.joule,'⏸ 멈춤','▶ 움직이기');
+  setBtn($('waterBtn'),A.water,'⏸ 멈춤','▶ 움직이기');
+  setBtn($('raceBtn'),A.race,'⏸ 멈춤','▶ 켜기');
+  setBtn($('heatBtn'),A.heat,'⏸ 멈춤','▶ 움직이기');
+}
+gBtn.addEventListener('click',function(){
+  var any=A.joule||A.water||A.race||A.heat||comicOn();
+  if(any){A.joule=A.water=A.race=A.heat=false;CB.classList.add('cpaused');} else {A.joule=A.water=A.heat=true;CB.classList.remove('cpaused');}
+  refreshGlobal();
+});
+$('jouleBtn').addEventListener('click',function(){A.joule=!A.joule;refreshGlobal();});
+$('waterBtn').addEventListener('click',function(){A.water=!A.water;refreshGlobal();});
+
+/* ---------- 줄의 실험 ---------- */
+var jT=0, jCycle=0, jAngle=0;
+var steps=['① 추가 떨어진다','② 줄이 날개를 돌린다','③ 물 알갱이가 빨라져 따뜻해진다','④ 추를 다시 올려 반복'];
+function drawJoule(){
+  var p=jT, dy, frac;
+  if(p<3){dy=80*(p/3);frac=p/3;} else {dy=80*(1-(p-3));frac=1;}
+  $('jWeight').setAttribute('transform','translate(0 '+dy.toFixed(1)+')');
+  $('jRope').setAttribute('y2',(70+dy).toFixed(1));
+  $('jPaddle').setAttribute('transform','translate(110 175) rotate('+jAngle.toFixed(1)+')');
+  var temp=Math.min(6,jCycle+frac)*0.05;
+  var h=26+temp/0.3*74;
+  $('jTherm').setAttribute('height',h.toFixed(1));
+  $('jTherm').setAttribute('y',(226-h).toFixed(1));
+  $('jTemp').textContent='+'+temp.toFixed(2)+'℃';
+  $('jStep').textContent=steps[Math.min(3,Math.floor(p))];
+}
+function stepJoule(dt){
+  jT+=dt;
+  if(jT<3) jAngle=(jAngle+dt*240)%360;
+  if(jT>=4){jT=0;jCycle++; if(jCycle>=6) jCycle=0;}
+}
+
+/* ---------- 물 알갱이 돋보기 ---------- */
+var hc=$('heat'),hx=hc.getContext('2d');
+var TK={x:14,y:14,w:420,h:292}, PC={x:224,y:160,r:80};
+var BAF=[{x:14,y:96,w:64},{x:370,y:226,w:64}];
+var hP=[],heatOn=false,hAng=0,hE=1,hKick=[],hLastMsg='';
+function rnd(a,b){return a+Math.random()*(b-a);}
+function heatInit(){
+  hP=[];hE=1;hKick=[];hAng=0;
+  for(var i=0;i<44;i++){
+    var a=rnd(0,6.283),p={s:1,f:0,vx:Math.cos(a),vy:Math.sin(a),x:0,y:0},tries=0;
+    do{p.x=rnd(TK.x+14,TK.x+TK.w-14);p.y=rnd(TK.y+14,TK.y+TK.h-14);tries++;}
+    while(tries<50&&Math.hypot(p.x-PC.x,p.y-PC.y)<PC.r+10);
+    hP.push(p);
+  }
+}
+function stepHeat(dt){
+  if(heatOn) hAng+=dt*3.2;
+  var target=Math.sqrt(hE);
+  hP.forEach(function(p){
+    var a=Math.atan2(p.vy,p.vx)+rnd(-1,1)*dt*7;p.vx=Math.cos(a);p.vy=Math.sin(a);
+    var sp=26*p.s;p.x+=p.vx*sp*dt;p.y+=p.vy*sp*dt;
+    if(p.x<TK.x+10){p.x=TK.x+10;p.vx=Math.abs(p.vx);} if(p.x>TK.x+TK.w-10){p.x=TK.x+TK.w-10;p.vx=-Math.abs(p.vx);}
+    if(p.y<TK.y+10){p.y=TK.y+10;p.vy=Math.abs(p.vy);} if(p.y>TK.y+TK.h-10){p.y=TK.y+TK.h-10;p.vy=-Math.abs(p.vy);}
+    BAF.forEach(function(b){ if(p.x>b.x-6&&p.x<b.x+b.w+6&&Math.abs(p.y-b.y)<14){ if(p.y<b.y){p.y=b.y-14;p.vy=-Math.abs(p.vy);} else {p.y=b.y+14;p.vy=Math.abs(p.vy);} } });
+    var dx=p.x-PC.x,dy=p.y-PC.y,d=Math.hypot(dx,dy);
+    if(d<PC.r+8&&d>4){
+      var th=Math.atan2(dy,dx),best=9;
+      for(var k=0;k<4;k++){var df=th-(hAng+k*Math.PI/2);df=Math.atan2(Math.sin(df),Math.cos(df));if(Math.abs(df)<Math.abs(best))best=df;}
+      if(Math.abs(d*Math.sin(best))<14&&Math.abs(best)<1.2){
+        var dir=best>=0?1:-1;
+        if(heatOn&&dir>0){
+          p.s=Math.max(p.s,target*1.9);p.f=.6;hE=Math.min(4,hE+0.025);
+          if(hKick.length<4&&Math.random()<.35)hKick.push({x:p.x,y:p.y,t:.6});
+        }
+        p.vx=-Math.sin(th)*dir;p.vy=Math.cos(th)*dir;
+        p.x+=p.vx*6;p.y+=p.vy*6;
+      }
+    }
+    p.s+=(target-p.s)*Math.min(1,dt*0.9);
+    p.f=Math.max(0,p.f-dt);
+  });
+  hE=1+(hE-1)*Math.exp(-dt/(heatOn?60:22));
+  hKick.forEach(function(k){k.t-=dt;});hKick=hKick.filter(function(k){return k.t>0;});
+}
+function drawHeat(){
+  hx.clearRect(0,0,520,320);
+  hx.fillStyle='#d0ebff';hx.fillRect(TK.x,TK.y,TK.w,TK.h);
+  hx.strokeStyle='#1971c2';hx.lineWidth=4;hx.strokeRect(TK.x,TK.y,TK.w,TK.h);
+  BAF.forEach(function(b){hx.fillStyle='#adb5bd';hx.fillRect(b.x,b.y-6,b.w,12);hx.strokeStyle='#495057';hx.lineWidth=2;hx.strokeRect(b.x,b.y-6,b.w,12);});
+  hP.forEach(function(p){
+    var t=Math.max(0,Math.min(1,(p.s-1)/1.1));
+    var C0=[116,192,252],C1=[255,224,102],C2=[255,146,43],u=t<.5?t*2:(t-.5)*2,A0=t<.5?C0:C1,A1=t<.5?C1:C2;var r=Math.round(A0[0]+(A1[0]-A0[0])*u),g=Math.round(A0[1]+(A1[1]-A0[1])*u),bl=Math.round(A0[2]+(A1[2]-A0[2])*u);
+    if(p.f>0){hx.beginPath();hx.arc(p.x,p.y,14,0,6.283);hx.strokeStyle='#f59f00';hx.lineWidth=4;hx.stroke();}
+    hx.beginPath();hx.arc(p.x,p.y,9,0,6.283);hx.fillStyle='rgb('+r+','+g+','+bl+')';hx.fill();hx.strokeStyle='#222';hx.lineWidth=1.5;hx.stroke();
+    hx.beginPath();hx.arc(p.x-3,p.y-3,2.6,0,6.283);hx.fillStyle='rgba(255,255,255,.8)';hx.fill();
+  });
+  hx.save();hx.translate(PC.x,PC.y);hx.rotate(hAng);
+  for(var k=0;k<4;k++){hx.save();hx.rotate(k*Math.PI/2);hx.fillStyle='rgba(134,142,150,.92)';hx.strokeStyle='#222';hx.lineWidth=2.5;hx.beginPath();hx.rect(6,-8,PC.r-6,16);hx.fill();hx.stroke();hx.restore();}
+  hx.beginPath();hx.arc(0,0,11,0,6.283);hx.fillStyle='#495057';hx.fill();hx.restore();
+  hKick.forEach(function(k){hx.globalAlpha=Math.max(0,k.t/.6);hx.font='900 24px "Malgun Gothic",sans-serif';hx.textAlign='center';hx.lineWidth=5;hx.strokeStyle='#fff';hx.strokeText('툭!',k.x,k.y-16);hx.fillStyle='#e8590c';hx.fillText('툭!',k.x,k.y-16);hx.globalAlpha=1;});
+  var lv=0.12+0.8*Math.min(1,(hE-1)/3);
+  hx.fillStyle='#fff';hx.strokeStyle='#222';hx.lineWidth=3;hx.beginPath();hx.rect(462,34,26,230);hx.fill();hx.stroke();
+  hx.fillStyle='#f03e3e';hx.fillRect(468,264-226*lv,14,226*lv);
+  hx.beginPath();hx.arc(475,282,19,0,6.283);hx.fill();hx.stroke();
+  hx.font='900 20px "Malgun Gothic",sans-serif';hx.textAlign='center';hx.fillStyle='#222';hx.fillText('온도',475,24);
+  var mean=0;hP.forEach(function(p){mean+=p.s;});mean/=hP.length;
+  $('heatBar').style.width=Math.min(100,mean/2.1*100).toFixed(1)+'%';
+  $('heatBar').style.background=mean>1.5?'#ffa94d':(mean>1.15?'#ffd8a8':'#a5d8ff');
+  $('heatTxt').textContent='알갱이 평균 빠르기: 처음의 '+mean.toFixed(1)+'배';
+  var msg=heatOn?'날개가 알갱이를 툭툭 쳐요. 맞은 알갱이(주황 테두리)가 빨라지고, 부딪히며 다른 알갱이에게 빠르기를 나눠 줘요. 그래서 온도가 올라가요.'
+    :(hE>1.12?'날개를 멈췄어요. 물은 바로 식지 않고, 주변으로 열이 조금씩 빠져나가며 천천히 식어요(빨리 감기로 보여 줘요).'
+    :'지금은 날개가 멈춰 있어요. 그래도 알갱이들은 늘 조금씩 흔들려요.');
+  if(msg!==hLastMsg){$('heatMsg').textContent=msg;hLastMsg=msg;}
+}
+function heatPaddleBtn(){var b=$('heatPaddle');b.textContent=heatOn?'✋ 날개 멈추기':'🌀 날개 돌리기';b.setAttribute('aria-pressed',heatOn?'true':'false');}
+$('heatPaddle').addEventListener('click',function(){heatOn=!heatOn;if(heatOn&&!A.heat){A.heat=true;refreshGlobal();}heatPaddleBtn();});
+$('heatBtn').addEventListener('click',function(){A.heat=!A.heat;refreshGlobal();});
+$('heatReset').addEventListener('click',function(){heatOn=false;heatPaddleBtn();heatInit();drawHeat();});
+heatInit();
+
+/* ---------- 사과 ---------- */
+function apples(){
+  var n=+$('appleN').value,h=+$('appleH').value;
+  $('appleNv').textContent=n;$('appleHv').textContent=h;
+  $('appleVis').textContent='🍎'.repeat(n)+'  ⬆️'+h+'m';
+  $('appleJ').textContent='약 '+fmt(n*h)+' J';
+  $('appleCalc').textContent='사과 '+n+'개 × '+h+'m ≈ '+fmt(n*h)+'J  (정확히는 '+fmt(n*h*0.98,1)+'J)';
+}
+$('appleN').addEventListener('input',apples);$('appleH').addEventListener('input',apples);apples();
+
+/* ---------- 에너지 경주 ---------- */
+var DEV=[{n:'💡 LED 전구',w:10},{n:'💻 노트북',w:50},{n:'📺 TV',w:100},{n:'🍚 전기밥솥(밥 지을 때)',w:1000},{n:'💨 헤어드라이어',w:1500},{n:'❄️ 에어컨',w:1800}];
+['race1','race2'].forEach(function(id,k){
+  var s=$(id);
+  DEV.forEach(function(d,i){var o=document.createElement('option');o.value=i;o.textContent=d.n+' ('+fmt(d.w)+'W)';s.appendChild(o);});
+  s.value=k===0?0:4;
+  s.addEventListener('change',function(){raceT=0;drawRace();});
+});
+var raceT=0;
+$('raceBtn').addEventListener('click',function(){A.race=!A.race; if(A.race&&raceT>=60) raceT=0; refreshGlobal();});
+$('raceReset').addEventListener('click',function(){raceT=0;A.race=false;refreshGlobal();drawRace();});
+function drawRace(){
+  var d1=DEV[$('race1').value],d2=DEV[$('race2').value];
+  var j1=d1.w*raceT,j2=d2.w*raceT,mx=Math.max(j1,j2)||1;
+  $('raceT').textContent=raceT.toFixed(1);
+  $('race1L').textContent='① '+d1.n+' — 1초에 '+fmt(d1.w)+'J씩';
+  $('race2L').textContent='② '+d2.n+' — 1초에 '+fmt(d2.w)+'J씩';
+  $('race1B').style.width=(raceT?j1/mx*100:0)+'%';
+  $('race2B').style.width=(raceT?j2/mx*100:0)+'%';
+  $('race1J').textContent=fmt(j1)+' J';
+  $('race2J').textContent=fmt(j2)+' J';
+  if(raceT>0.2){
+    var big=d1.w>=d2.w?['①',d1,'②',d2]:['②',d2,'①',d1];
+    var r=big[1].w/big[3].w;
+    $('raceMsg').textContent=(d1.w===d2.w)?'두 기계의 와트가 같아서 같은 시간 동안 쓴 쥴도 같아요.':
+      fmt(raceT,1)+'초 동안 '+big[0]+'이(가) '+big[2]+'보다 '+fmt(r,1)+'배 많은 에너지를 썼어요. 와트(빠르기)가 '+fmt(r,1)+'배라서예요. (막대는 더 많이 쓴 쪽을 가득 찬 길이로 놓고 비교)';
+  }
+}
+drawRace();
+
+/* ---------- 와트 막대 그래프 ---------- */
+(function(){
+  var L=[['💡 LED 전구',10],['🔌 휴대폰 충전기',20],['🌀 선풍기',40],['🧊 냉장고(평균)',40],['💻 노트북',50],['🙂 사람(쉬고 있을 때)',100],['📺 TV',100],['🍲 전자레인지',1000],['🍚 전기밥솥(밥 지을 때)',1000],['💨 헤어드라이어',1500],['❄️ 에어컨',1800],['🔥 전기난로',2000]];
+  var h='<table><tr><th>물건</th><th style="width:55%">막대 길이 = 실제 비율</th><th class="n">와트</th></tr>';
+  L.forEach(function(x){
+    var w=Math.max(0.6,x[1]/2000*100);
+    h+='<tr><td>'+x[0]+'</td><td><div class="bar" style="height:18px"><i style="width:'+w+'%;background:'+(x[0].indexOf('사람')>=0?'#f783ac':'#4dabf7')+'"></i></div></td><td class="n"><b>'+fmt(x[1])+'W</b></td></tr>';
+  });
+  $('wattChart').innerHTML=h+'</table>';
+})();
+
+/* ---------- 물 비유 캔버스 ---------- */
+var cv=$('water'),cx=cv.getContext('2d');
+var PATH=[[170,160],[300,160],[440,160],[575,160],[600,175],[600,300],[585,320],[120,320],[105,300],[105,182]];
+var SEG=[],TOT=0;
+for(var i=0;i<PATH.length-1;i++){var a=PATH[i],b=PATH[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);SEG.push({a:a,b:b,l:l,s:TOT});TOT+=l;}
+function ptAt(d){d=((d%TOT)+TOT)%TOT;for(var i=0;i<SEG.length;i++){var s=SEG[i];if(d<=s.s+s.l){var t=(d-s.s)/s.l;return [s.a[0]+(s.b[0]-s.a[0])*t,s.a[1]+(s.b[1]-s.a[1])*t];}}return PATH[0];}
+var wOff=0,wheelA=0,pumpA=0,NP=34;
+function vals(){var V=+$('vS').value,R=+$('rS').value,I=V/R,P=V*I;return {V:V,R:R,I:I,P:P};}
+function updRead(){
+  var v=vals();
+  $('vSv').textContent=v.V;$('rSv').textContent=v.R;
+  $('roV').textContent=v.V+' V';
+  $('roA').textContent=fmt(v.I,2)+' A';
+  $('roW').textContent=fmt(v.P,1)+' W';
+}
+function drawWater(){
+  var v=vals();
+  cx.clearRect(0,0,760,360);
+  cx.lineCap='round';cx.lineJoin='round';
+  // 관
+  cx.strokeStyle='#a5d8ff';cx.lineWidth=24;
+  cx.beginPath();cx.moveTo(PATH[0][0],PATH[0][1]);cx.lineTo(300,160);cx.stroke();
+  cx.beginPath();cx.moveTo(440,160);for(var i=3;i<PATH.length;i++)cx.lineTo(PATH[i][0],PATH[i][1]);cx.stroke();
+  var nw=24-(v.R-1)*2.05;
+  cx.strokeStyle='#c2255c';cx.lineWidth=nw+6;cx.lineCap='butt';
+  cx.beginPath();cx.moveTo(300,160);cx.lineTo(440,160);cx.stroke();
+  cx.strokeStyle='#ffd6e3';cx.lineWidth=nw;
+  cx.beginPath();cx.moveTo(300,160);cx.lineTo(440,160);cx.stroke();
+  cx.lineCap='round';
+  // 탱크
+  var wh=20+v.V/12*118;
+  cx.fillStyle='#fff';cx.strokeStyle='#2f9e44';cx.lineWidth=4;
+  cx.beginPath();cx.rect(40,30,130,145);cx.fill();cx.stroke();
+  cx.fillStyle='#74c0fc';cx.fillRect(42,173-wh,126,wh);
+  cx.fillStyle='#2f9e44';cx.font='bold 15px sans-serif';cx.textAlign='center';
+  cx.fillText('물탱크 높이 = 전압',105,22);
+  // 높이 화살표
+  cx.strokeStyle='#2f9e44';cx.lineWidth=2;cx.beginPath();cx.moveTo(30,173);cx.lineTo(30,173-wh);cx.stroke();
+  cx.beginPath();cx.moveTo(24,179-wh);cx.lineTo(30,171-wh);cx.lineTo(36,179-wh);cx.stroke();
+  cx.fillText(v.V+'V',105,100);
+  // 저항 라벨
+  cx.fillStyle='#c2255c';cx.fillText('좁은 관 = 저항 '+v.R+'Ω',370,130);
+  // 물레방아
+  var wx=652,wy=235,wr=48;
+  cx.save();cx.translate(wx,wy);cx.rotate(wheelA);
+  cx.strokeStyle='#1971c2';cx.lineWidth=4;cx.beginPath();cx.arc(0,0,wr,0,Math.PI*2);cx.stroke();
+  for(var k=0;k<8;k++){var an=k*Math.PI/4;cx.beginPath();cx.moveTo(0,0);cx.lineTo(Math.cos(an)*(wr+8),Math.sin(an)*(wr+8));cx.stroke();
+    cx.fillStyle='#1971c2';cx.fillRect(Math.cos(an)*(wr+4)-6,Math.sin(an)*(wr+4)-6,12,12);}
+  cx.restore();
+  cx.fillStyle='#1971c2';cx.fillText('물레방아 = 전력',665,165);cx.fillText(fmt(v.P,1)+'W',660,310);
+  // 펌프
+  cx.fillStyle='#e9ecef';cx.strokeStyle='#495057';cx.lineWidth=3;
+  cx.beginPath();cx.arc(105,255,26,0,Math.PI*2);cx.fill();cx.stroke();
+  cx.save();cx.translate(105,255);cx.rotate(pumpA);cx.strokeStyle='#495057';
+  for(var q=0;q<3;q++){cx.beginPath();cx.moveTo(0,0);cx.lineTo(Math.cos(q*2.094)*20,Math.sin(q*2.094)*20);cx.stroke();}
+  cx.restore();
+  cx.fillStyle='#495057';cx.textAlign='left';cx.fillText('펌프 = 전지',140,262);
+  cx.font='13px sans-serif';cx.fillText('(물을 다시 위로 올려 줌)',140,280);
+  // 물방울
+  cx.fillStyle='#7048e8';
+  for(var n=0;n<NP;n++){
+    var d=wOff+n*TOT/NP,p=ptAt(d),r=5;
+    if(p[1]===160&&p[0]>=300&&p[0]<=440) r=Math.max(2,Math.min(5,nw/2-1));
+    cx.beginPath();cx.arc(p[0],p[1],r,0,Math.PI*2);cx.fill();
+  }
+  cx.fillStyle='#7048e8';cx.textAlign='center';cx.font='bold 15px sans-serif';
+  cx.fillText('흐르는 물방울 = 전류 '+fmt(v.I,2)+'A',370,350);
+  // 흐름 방향
+  cx.fillStyle='#495057';cx.font='18px sans-serif';cx.fillText('→',520,150);cx.fillText('←',350,312);
+}
+function stepWater(dt){
+  var v=vals();
+  wOff+=v.I*26*dt;
+  wheelA+=(v.P/144)*5*dt;
+  pumpA-=v.I*0.6*dt;
+}
+['vS','rS'].forEach(function(id){$(id).addEventListener('input',function(){updRead();drawWater();});});
+updRead();
+
+/* ---------- 멀티탭 ---------- */
+var TAP=[['💡 LED 스탠드',10],['💻 노트북',50],['📺 TV',100],['🍲 전자레인지',1000],['🍚 전기밥솥',1000],['👕 다리미',1200],['💨 헤어드라이어',1500],['🔥 전기난로',2000]];
+(function(){
+  var box=$('tapList');
+  TAP.forEach(function(t,i){
+    var l=document.createElement('label');
+    l.innerHTML='<input type="checkbox" data-w="'+t[1]+'"> <span>'+t[0]+'<br><span class="small">'+fmt(t[1])+'W</span></span>';
+    box.appendChild(l);
+  });
+  box.addEventListener('change',function(e){
+    if(e.target.type==='checkbox') e.target.closest('label').classList.toggle('sel',e.target.checked);
+    tap();
+  });
+})();
+function tap(){
+  var W=0,c=0;
+  document.querySelectorAll('#tapList input').forEach(function(x){if(x.checked){W+=+x.dataset.w;c++;}});
+  var I=W/220,pct=Math.min(I/20,1)*100;
+  var bar=$('tapBar');bar.style.width=pct+'%';
+  bar.style.background=I>16?'#ff8787':I>12?'#ffc078':'#8ce99a';
+  $('tapTxt').textContent=fmt(W)+'W ÷ 220V = '+fmt(I,1)+'A';
+  var m=$('tapMsg');
+  if(!c){m.textContent='기계를 골라 보세요.';m.style.color='';}
+  else if(I>16){m.textContent='🚨 16A를 넘었어요! 멀티탭이 뜨거워지거나 차단기가 내려갈 수 있어요. 기계를 나눠서 다른 콘센트에 꽂아야 해요.';m.style.color='#c92a2a';}
+  else if(I>12){m.textContent='⚠️ 한계(16A)에 가까워요. 오래 쓰면 멀티탭이 뜨거워질 수 있어요.';m.style.color='#b45309';}
+  else {m.textContent='✅ 16A 안쪽이에요. 아직 여유가 있어요.';m.style.color='#237032';}
+}
+tap();
+
+/* ---------- 전기요금 계산기 ---------- */
+var BILL=[['💡 LED 전구 5개',50,5],['🧊 냉장고(평균)',40,24],['📺 TV',100,3],['💻 노트북',50,4],['🧺 세탁기',500,1],['🍲 전자레인지',1000,0.2],['💨 헤어드라이어',1500,0.2],['❄️ 에어컨',1800,0]];
+(function(){
+  var tb=document.querySelector('#billTbl tbody');
+  BILL.forEach(function(b,i){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+b[0]+'</td><td class="n"><input type="number" min="0" step="10" value="'+b[1]+'" aria-label="'+b[0]+' 와트" data-k="w"></td>'+
+      '<td class="n"><input type="number" min="0" max="24" step="0.1" value="'+b[2]+'" aria-label="'+b[0]+' 하루 사용 시간" data-k="h"></td><td class="n" data-k="o">0</td>';
+    tb.appendChild(tr);
+  });
+  tb.addEventListener('input',bill);
+})();
+function bill(){
+  var tot=0;
+  document.querySelectorAll('#billTbl tbody tr').forEach(function(tr){
+    var w=Math.max(0,+tr.querySelector('[data-k=w]').value||0);
+    var h=Math.min(24,Math.max(0,+tr.querySelector('[data-k=h]').value||0));
+    var k=w*h*30/1000;tot+=k;
+    tr.querySelector('[data-k=o]').textContent=fmt(k,1);
+  });
+  var t1=Math.min(tot,200),t2=Math.min(Math.max(tot-200,0),200),t3=Math.max(tot-400,0);
+  var won=t1*120+t2*214.6+t3*307.3;
+  $('billK').textContent=fmt(tot,1)+' kWh';
+  $('billJ').textContent='약 '+kor(tot*3.6e6)+' J';
+  $('billWon').textContent='약 '+fmt(Math.round(won/10)*10)+'원';
+  var s='계산: 와트 × 하루 시간 × 30일 ÷ 1,000 = kWh. 요금 = '+fmt(t1,1)+'kWh × 120원';
+  if(t2>0) s+=' + '+fmt(t2,1)+'kWh × 214.6원';
+  if(t3>0) s+=' + '+fmt(t3,1)+'kWh × 307.3원';
+  $('billHow').textContent=s+'.';
+}
+bill();
+
+/* ---------- 배터리 ---------- */
+function bat(){
+  var m=Math.max(0,+$('batM').value||0),v=+$('batV').value,wh=m*v/1000;
+  $('batWh').textContent=fmt(wh,1)+' Wh';
+  $('batJ').textContent='(= 약 '+kor(wh*3600)+' J)';
+  var p=$('batPlane');
+  if(wh<=100){p.textContent='✈️ 100Wh 이하: 보통 비행기 기내 반입 가능';p.style.color='#237032';}
+  else if(wh<=160){p.textContent='✈️ 100~160Wh: 항공사 허가가 필요해요';p.style.color='#b45309';}
+  else {p.textContent='✈️ 160Wh 초과: 보통 비행기에 가지고 탈 수 없어요';p.style.color='#c92a2a';}
+  $('batPhone').textContent='휴대폰(5,000mAh × 3.85V ≈ 19Wh)을 약 '+fmt(wh/19,1)+'번 채울 수 있는 에너지예요. 실제로는 충전할 때 새는 에너지 때문에 이보다 적게(보통 60~70% 정도) 충전돼요.';
+}
+$('batM').addEventListener('input',bat);$('batV').addEventListener('change',bat);bat();
+
+/* ---------- 칼로리 ---------- */
+var FOOD=[['🍚 밥 한 공기',300],['🍜 라면 1봉지',500],['🍎 사과 1개',100],['🍌 바나나 1개',90],['🍫 초콜릿 바',250]];
+(function(){
+  var b=$('foodBtns');
+  FOOD.forEach(function(f,i){var x=document.createElement('button');x.type='button';x.textContent=f[0]+' ('+f[1]+'kcal)';x.addEventListener('click',function(){food(i);});b.appendChild(x);});
+})();
+function food(i){
+  var f=FOOD[i],J=f[1]*4184,kwh=J/3.6e6,wh=kwh*1000;
+  document.querySelectorAll('#foodBtns button').forEach(function(x,k){x.classList.toggle('primary',k===i);x.setAttribute('aria-pressed',k===i?'true':'false');});
+  $('foodOut').innerHTML=
+    '<div class="card" style="margin:0;background:var(--jbg)">'+f[0]+' '+f[1]+'kcal<div class="out" style="color:var(--j)">약 '+kor(J)+' J</div><span class="small">'+f[1]+' × 4,184J</span></div>'+
+    '<div class="card" style="margin:0;background:var(--kbg)">전기로 바꾸면<div class="out" style="color:var(--k)">'+fmt(kwh,2)+' kWh</div><span class="small">💡 LED 10W를 약 '+fmt(wh/10,0)+'시간 켤 양</span></div>'+
+    '<div class="card" style="margin:0;background:var(--vbg)">이런 일도 할 수 있는 양<div class="out" style="color:var(--v)">📱 '+fmt(wh/19,0)+'번</div><span class="small">휴대폰 완전 충전(19Wh) 횟수 · 🍎 사과 1m 들기 약 '+kor(J)+'번</span></div>';
+}
+food(0);
+
+/* ---------- 퀴즈 ---------- */
+var QZ=[
+ ['헤어드라이어에 적힌 "1,500W"는 무엇을 뜻할까요?',['1초에 1,500J씩 쓰는 빠르기','모두 1,500J만 쓸 수 있다','1,500V로 민다'],0,'W는 빠르기예요. 1초에 1,500J씩 써요.'],
+ ['10W LED 전구를 10초 켜면 몇 J을 쓸까요?',['1J','100J','1,000J'],1,'W × 초 = J → 10 × 10 = 100J'],
+ ['전기요금은 어떤 단위로 계산할까요?',['W(와트)','V(볼트)','kWh(킬로와트시)'],2,'요금은 "쓴 양"인 kWh로 내요.'],
+ ['물 비유에서 "물탱크의 높이"는 무엇일까요?',['전압(V)','전류(A)','저항(Ω)'],0,'높을수록 세게 미는 힘 = 전압이에요.'],
+ ['1,000W 기계로 1kWh를 다 쓰려면 얼마나 걸릴까요?',['1분','1시간','10시간'],1,'1kW × 1시간 = 1kWh예요.'],
+ ['비행기 보조배터리 규칙은 어떤 단위로 정해져 있을까요?',['mAh','Wh','A'],1,'진짜 에너지 양인 Wh로 정해요.']
+];
+var score=0,answered=0;
+(function(){
+  var box=$('quiz');
+  QZ.forEach(function(q,i){
+    var d=document.createElement('div');d.className='q';
+    d.innerHTML='<p>Q'+(i+1)+'. '+q[0]+'</p><div class="opts"></div><div class="fb" aria-live="polite"></div>';
+    var o=d.querySelector('.opts');
+    q[1].forEach(function(t,k){
+      var b=document.createElement('button');b.type='button';b.textContent=t;
+      b.addEventListener('click',function(){
+        if(d.dataset.done) return; d.dataset.done='1';answered++;
+        var ok=k===q[2]; if(ok) score++;
+        b.classList.add(ok?'ok':'no');
+        o.children[q[2]].classList.add('ok');
+        Array.prototype.forEach.call(o.children,function(x){x.disabled=true;});
+        d.querySelector('.fb').textContent=(ok?'⭕ 정답! ':'❌ 아쉬워요. ')+q[3];
+        $('quizScore').textContent=answered===QZ.length?('🎉 '+QZ.length+'문제 중 '+score+'문제 맞았어요!'):('지금까지 '+answered+'문제 중 '+score+'문제 정답');
+      });
+      o.appendChild(b);
+    });
+    box.appendChild(d);
+  });
+})();
+
+/* ---------- 메인 루프 ---------- */
+var last=performance.now();
+function loop(now){
+  var dt=Math.min(0.1,(now-last)/1000);last=now;
+  if(A.joule){stepJoule(dt);drawJoule();}
+  if(A.heat){stepHeat(dt);drawHeat();}
+  if(A.water){stepWater(dt);drawWater();}
+  if(A.race){raceT+=dt; if(raceT>=60){raceT=60;A.race=false;refreshGlobal();} drawRace();}
+  requestAnimationFrame(loop);
+}
+drawJoule();drawHeat();drawWater();refreshGlobal();
+requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var vS=$('ohmV'),lS=$('ohmL');if(!vS)return;
+  function upd(){
+    var V=+vS.value,L=+lS.value,R=L,I=V/R;
+    var deg=Math.atan(I/3)*180/Math.PI;
+    var n=L*2,w=190/n/2,d='M47 196 H110';
+    for(var i=0;i<n;i++){d+=' l'+w.toFixed(2)+' -10 l'+w.toFixed(2)+' 10';}
+    d+=' H300';$('ohmCoil').setAttribute('d',d);
+    var Is=(Math.round(I*10)/10).toLocaleString('ko-KR');
+    $('ohmVv').textContent=V;$('ohmLv').textContent=L;$('ohmVt').textContent=V+'V';
+    $('ohmLt').textContent='전선 길이 '+L+'m (막는 정도 '+R+'Ω)';
+    $('ohmNeedle').style.transform='rotate('+deg.toFixed(1)+'deg)';
+    $('ohmDeg').textContent='바늘 '+Math.round(deg)+'°';
+    $('ohmBar').style.width=Math.min(100,I/12*100).toFixed(1)+'%';
+    $('ohmTxt').textContent='흐르는 양: '+V+' ÷ '+R+' = '+Is+' A';
+    var m;
+    if(I>=6)m='바늘이 크게 돌아요! 미는 힘이 크거나 전선이 짧아서(막는 정도가 작아서) 전기가 많이 흘러요.';
+    else if(I<1)m='바늘이 거의 안 돌아요. 전선이 길어서 막는 정도가 크니까 흐르는 양이 적어요. 미는 힘을 키워 보세요!';
+    else m='미는 힘을 키우면 바늘이 더 돌고, 전선을 길게 하면 덜 돌아요. 두 슬라이더를 번갈아 움직여 보세요.';
+    $('ohmMsg').textContent=m;
+  }
+  vS.addEventListener('input',upd);lS.addEventListener('input',upd);
+  document.querySelectorAll('#ohmCard .presets button').forEach(function(b){b.addEventListener('click',function(){vS.value=b.dataset.v;lS.value=b.dataset.l;upd();});});
+  upd();
+})();
+</script>
+<script>
+/* ===== 11장 노선도 ===== */
+(function(){
+'use strict';
+var ST=[{ic:'🧒',n:'이 페이지',s:'초등 눈높이'},{ic:'🏫',n:'중학교',s:'1~3학년 과학'},{ic:'🎒',n:'고1',s:'통합과학'},{ic:'🎓',n:'고2·3',s:'물리학 · 전자기와 양자 (고르는 과목)'}];
+var L=[
+ {id:'circuit',name:'전기 회로 선',col:'#237032',ch:'4·5장',stops:[
+  {sh:'V·A·Ω · W=V×A',go:'#vao',t:'"세다"를 미는 힘(V)·흐르는 양(A)·막는 정도(Ω)로 나눴어요. 흐르는 양 = 미는 힘 ÷ 막는 정도, 와트 = 볼트 × 암페어. 멀티탭 한계도 계산해 봤어요.',terms:['전압','전류','저항']},
+  {sh:'V=I×R · 직렬·병렬',t:'전류를 "전자들이 줄지어 움직이는 그림(모형)"으로 설명해요. 직접 재 보며 <b>V = I × R</b>(옴의 법칙)을 찾아요. 전구를 한 줄로 잇기(직렬)와 여러 갈래로 잇기(병렬)도 비교해요. 집 콘센트는 여러 갈래(병렬)라서 하나를 꺼도 다른 건 그대로 켜져 있어요.',terms:['옴의 법칙','직렬 연결','병렬 연결','소비 전력']},
+  {sh:'도체·부도체·반도체',t:'물질마다 전기가 잘 흐르는 정도(막는 정도)가 왜 다른지 배워요. 구리처럼 잘 흐르는 것(도체), 고무처럼 거의 안 흐르는 것(부도체), 그 중간이라 조절할 수 있는 것(반도체)으로 나눠요. 반도체는 휴대폰과 컴퓨터 칩의 재료예요.',terms:['도체','부도체','반도체']},
+  {sh:'P=VI · 반도체 부품',t:'(물리학) 저항을 어떻게 잇느냐에 따라 소비 전력이 어떻게 달라지는지 식으로 계산해요(<b>P = VI = I²R</b>). 멀티탭에 여러 개를 꽂으면 왜 위험한지 숫자로 설명할 수 있어요. (전자기와 양자) 다이오드·트랜지스터처럼 휴대폰과 컴퓨터 속 작은 부품의 원리도 배워요.',terms:['전력','전기 안전','다이오드','트랜지스터']}],
+  q:'크리스마스 전구 줄은 하나가 고장 나면 다 꺼지는 것도 있고, 나머지는 켜져 있는 것도 있어요. 왜 그럴까요?',
+  a:'한 줄로 이은 것(직렬)은 전기가 갈 길이 하나뿐이라서 한 곳이 끊기면 전체가 멈춰요. 여러 갈래로 이은 것(병렬)은 다른 길로 전기가 계속 흘러요. 중학교에서 직접 실험해 봐요.'},
+ {id:'energy',name:'에너지·열 선',col:'#c2410c',ch:'2·3·8장',stops:[
+  {sh:'쥴·와트·물 알갱이',go:'#joule',t:'줄의 실험에서 날개가 물 알갱이를 더 빨리 흔들면 물이 따뜻해졌어요. 쥴 = 얼마나 많이, 와트 = 얼마나 빨리. 음식 칼로리도 에너지였어요.',terms:['쥴(J)','와트(W)','칼로리']},
+  {sh:'열평형 · 소비 전력',t:'온도를 "알갱이가 얼마나 빨리 움직이나"로 설명해요. 뜨거운 물과 찬물이 만나면 같은 온도가 될 때까지 열이 옮겨 가요(열평형). 전기 에너지가 빛·열·소리·움직임으로 바뀌는 것도 소비 전력과 함께 배워요.',terms:['온도','열평형','입자 운동','에너지 전환','소비 전력']},
+  {sh:'발전기 · 효율',t:'발전기에서 움직임 에너지가 전기 에너지로 바뀌는 과정을 배워요. 넣은 에너지 중에서 쓸모 있게 쓴 비율인 <b>효율</b>도 배워요. 쓰는 동안 열이 조금씩 새어 나가서 효율은 100%가 될 수 없어요.',terms:['에너지 효율','발전기','신재생 에너지']},
+  {sh:'열 ↔ 움직임 에너지',t:'(물리학) 열과 움직임 에너지가 서로 바뀌는 규칙을 배워요. 그래서 "에너지를 공짜로 계속 만드는 기계(영구기관)"는 만들 수 없다는 것도 알게 돼요. 2장 줄의 실험이 가장 깊게 이어지는 곳이에요.',terms:['열과 일','열기관','영구기관은 불가능']}],
+  q:'휴대폰을 오래 쓰면 왜 따뜻해질까요?',
+  a:'전기 에너지 중 일부가 열로 바뀌기 때문이에요. 2장의 날개처럼, 흐르는 전기가 부품 속 알갱이를 더 빨리 흔들어요. 고등학교에서는 이렇게 새어 나간 열까지 따져서 효율을 구해요.'},
+ {id:'static',name:'정전기·전기장 선',col:'#7048e8',ch:'4·7장',stops:[
+  {sh:'풍선 · +와 −',go:'#pushCard',t:'풍선 실험으로 당기는 힘과 미는 힘을 봤어요. 같은 종류는 밀고 다른 종류는 당겨요. +와 − 이름, 쿨롱의 비틀림 저울도 나왔어요.',terms:['+전기, −전기','쿨롱']},
+  {sh:'원자 모형 · 정전기 유도',t:'원자를 "가운데 + 원자핵과 바깥의 − 전자"로 그려요. 문지르면 전자가 옮겨 가서 전기를 띠고(마찰 전기), 가까이 대기만 해도 전자가 한쪽으로 몰려요(정전기 유도). 검전기로 직접 확인해요.',terms:['원자 모형','마찰 전기','정전기 유도','검전기']},
+  {pass:1,t:'통합과학에서는 따로 다루지 않고, 고2·3 물리학으로 이어져요.'},
+  {sh:'전기장 · 전위차 · 축전기',t:'(물리학) 전기를 띤 물체는 주변에 보이지 않는 "힘이 미치는 공간(전기장)"을 만들어요. 전압의 정체가 "전기의 높이 차이(전위차)"라는 것도 배워요. 이 페이지에서 "미는 힘"이라고 부른 비유가 여기서 정확한 말로 바뀌어요. 7장 배터리처럼 전기를 잠깐 담아 두는 축전기도 배워요. (전자기와 양자) 전기장의 세기를 식으로 계산해요.',terms:['전기장','전위차','축전기','전기력선']}],
+  q:'4장에서 전압을 "미는 힘"이라고 불렀는데, 고등학교에서는 뭐라고 고쳐 부를까요?',
+  a:'"전위차", 쉽게 말해 전기의 높이 차이예요. 물이 높은 곳에서 낮은 곳으로 흐르듯, 전기도 높이 차이가 있어야 움직여요. 이 페이지의 "미는 힘"은 이해를 돕는 비유였어요.'},
+ {id:'mag',name:'자기·발전 선',col:'#1971c2',ch:'4·6장',stops:[
+  {sh:'나침반 · kWh',go:'#ohmCard',t:'외르스테드는 전선에 전기가 흐르면 나침반 바늘이 돈다는 걸 발견했어요. 옴도 이걸로 흐르는 양을 쟀어요. 전기요금은 kWh로 매겨요.',terms:['나침반 바늘','kWh']},
+  {sh:'전류의 자기 작용 · 전동기',t:'전기가 흐르면 자석의 힘이 생겨요. 자석 사이에 놓인 코일에 전기를 흘리면 코일이 힘을 받아 빙글 돌아요. 이게 전동기(모터)예요. 선풍기와 장난감 자동차 속에 들어 있어요.',terms:['전류의 자기 작용','자기장','전동기']},
+  {sh:'전자기 유도 · 발전소',t:'거꾸로 자석과 코일을 움직이면 전기가 생겨요(전자기 유도). 발전소는 석탄·가스·원자력의 열로 물을 끓이고, 그 증기로 발전기를 돌려요. 바람과 햇빛으로 만드는 방법도 비교해요.',terms:['전자기 유도','발전기','화력·핵발전','신재생 에너지']},
+  {sh:'스피커 · 무선 충전 · 변압기',t:'(물리학) 스피커가 소리를 내는 원리, 자석에 끌리는 정도가 물질마다 다른 까닭(자성체), 선 없이 충전하는 무선 충전의 원리를 배워요. (전자기와 양자) 변압기가 전압을 바꾸는 원리도 배워요.',terms:['스피커','자성체','무선 충전','변압기']}],
+  q:'송전탑 전선은 왜 수십만 볼트나 되는 높은 전압을 쓸까요?',
+  a:'같은 와트를 보낼 때 볼트를 10배 높이면 암페어는 10분의 1로 줄어요(5장 W = V × A). 흐르는 양이 줄면 전선이 덜 뜨거워져서 가는 길에 새는 에너지가 확 줄어요. 동네 가까이 오면 변압기로 220V까지 낮춰요.'},
+ {id:'unit',name:'단위·측정 선',col:'#495057',ch:'1·10장',stops:[
+  {sh:'뼘 싸움 · SI',go:'#why',t:'뼘처럼 사람마다 다른 자 때문에 다퉜어요. 그래서 누구나 같은 1미터 자를 만들고, 1881년 국제회의에서 전기 단위를 약속했어요. 1960년에는 전 세계 공통 단위 체계(SI)가 생겼어요.',terms:['단위','국제단위계(SI)']},
+  {sh:'재고 기록하기',t:'실험할 때 전압·전류·온도를 직접 재고, 숫자 뒤에 꼭 단위를 붙여 기록해요. 잰 값으로 그래프를 그려 규칙을 찾아요.',terms:['측정','그래프']},
+  {sh:'기본량 · 측정 표준',t:'세상을 재는 바탕이 되는 양인 <b>기본량</b>(시간·길이·질량·전류·온도 등)과, 모두가 똑같이 재기 위한 <b>측정 표준</b>이 왜 필요한지 배워요. 1장 뼘 싸움 이야기의 진짜 후속편이에요!',terms:['기본량','측정 표준','SI 기본 단위']},
+  {pass:1,t:'따로 배우는 단원은 없지만, 식을 쓸 때마다 단위를 맞춰 보며 답이 맞는지 확인해요. 예: V × A = W, W × 초 = J'}],
+  q:'세계 공통 기본 단위 7개 중에 전기 단위가 하나 들어 있어요. 무엇일까요?',
+  a:'암페어(A)예요! 7개 기본 단위는 초(s)·미터(m)·킬로그램(kg)·암페어(A)·켈빈(K)·몰(mol)·칸델라(cd)예요. 볼트·와트·쥴·옴은 이 기본 단위들을 조합해서 만든 단위예요. 2019년부터 1A는 "전자 하나가 가진 전기의 양"이라는 자연의 숫자로 정해요. 쇠로 만든 자처럼 닳거나 변하지 않는 기준이에요.'}
+];
+var btns=document.getElementById('routeBtns'), map=document.getElementById('rmap'), det=document.getElementById('rdetail');
+if(!btns||!map||!det)return;
+btns.innerHTML=L.map(function(l){return '<button type="button" data-l="'+l.id+'" style="--c:'+l.col+'" aria-pressed="false">'+l.name+'</button>';}).join('');
+var h='<div></div>'+ST.map(function(s){return '<div class="hd">'+s.ic+' '+s.n+'<span>'+s.s+'</span></div>';}).join('');
+L.forEach(function(l){
+  var idx=[];l.stops.forEach(function(s,i){if(!s.pass)idx.push(i);});
+  var first=idx[0],last=idx[idx.length-1];
+  h+='<div class="rname r-'+l.id+'" style="--c:'+l.col+'">'+l.name+'</div>';
+  l.stops.forEach(function(s,i){
+    var cls='rc r-'+l.id+(i<first||i>last?' none':'')+(i===first?' first':'')+(i===last?' last':'');
+    h+='<div class="'+cls+'" style="--c:'+l.col+'">'+(s.pass?'':'<button type="button" class="stp" data-l="'+l.id+'">'+s.sh+'</button>')+'</div>';
+  });
+});
+map.innerHTML=h;
+function show(id){
+  var l=L.filter(function(x){return x.id===id;})[0];if(!l)return;
+  btns.querySelectorAll('button').forEach(function(b){var on=b.getAttribute('data-l')===id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  L.forEach(function(x){map.querySelectorAll('.r-'+x.id).forEach(function(c){c.classList.toggle('dim',x.id!==id);});});
+  det.innerHTML='<h4 style="color:'+l.col+'">'+l.name+' <span class="small">· 이 페이지 '+l.ch+'에서 출발</span></h4><ol class="rsteps">'+l.stops.map(function(s,i){
+    return '<li class="'+(s.pass?'pass':'')+'" style="--c:'+l.col+'"><div class="rbadge">'+ST[i].ic+' <b>'+ST[i].n+'</b><span>'+ST[i].s+'</span></div><div class="rtx">'+(s.pass?'<span class="small">(이 단계는 지나가요)</span> ':'')+s.t+(s.terms?'<div class="terms">'+s.terms.map(function(t){return '<span>'+t+'</span>';}).join('')+'</div>':'')+(s.go?'<a class="rgo" href="'+s.go+'">👉 이 페이지에서 다시 보기</a>':'')+'</div></li>';
+  }).join('')+'</ol><details class="rq" style="--c:'+l.col+'"><summary>🤔 도전 질문: '+l.q+'</summary><p>'+l.a+'</p></details>';
+}
+document.getElementById('routeCard').addEventListener('click',function(e){var b=e.target.closest('button[data-l]');if(b)show(b.getAttribute('data-l'));});
+show('circuit');
+})();
+</script>
+</body>
+</html>
